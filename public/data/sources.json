@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-08T15:56:39.043Z",
+ "updated": "2026-12-08T16:03:00.691Z",
  "sources": [
+  {
+   "id": "bexco",
+   "label": "벡스코",
+   "group": "venue",
+   "home": "https://www.bexco.co.kr/kor/CMS/EventScheduleMgr/list.do?mCode=MN214",
+   "count": 638,
+   "fetchedAt": "2026-12-08T15:59:56.258Z",
+   "stale": null,
+   "kept": 222
+  },
   {
    "id": "ceco",
    "label": "창원컨벤션센터",
@@ -30,6 +40,16 @@
    "fetchedAt": "2026-12-08T15:56:01.142Z",
    "stale": null,
    "kept": 185
+  },
+  {
+   "id": "exco",
+   "label": "엑스코",
+   "group": "venue",
+   "home": "https://www.exco.co.kr/schedule/schedule_list.html",
+   "count": 694,
+   "fetchedAt": "2026-12-08T16:03:00.691Z",
+   "stale": null,
+   "kept": 117
   },
   {
    "id": "global",
@@ -70,6 +90,16 @@
    "fetchedAt": "2026-12-08T15:56:33.217Z",
    "stale": null,
    "kept": 26
+  },
+  {
+   "id": "seoulculture",
+   "label": "서울문화포털",
+   "group": "festival",
+   "home": "https://culture.seoul.go.kr/culture/culture/cultureEvent/list.do?searchCate=EXHIBITION&menuNo=200009",
+   "count": 124,
+   "fetchedAt": "2026-12-08T16:01:47.045Z",
+   "stale": null,
+   "kept": 124
   },
   {
    "id": "setec",
