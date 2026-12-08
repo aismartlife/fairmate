@@ -1,5 +1,5 @@
-# Cloudflare Pages `fairmate` (fair.pages.kr · fairmate.pages.dev · Cloudflare 계정 Smart Life AI) — 정적 파일만(public/). 함수 · D1 · 비밀값 없음.
-# 배포: main 에 push 하면 Pages Git 연결이 가져간다(빌드 명령 없음 — 자료는 collect 워크플로가 만들어 커밋). 로컬 확인: npx wrangler pages dev
+# Cloudflare Pages `fairmate` (fair.pages.kr · fairmate.pages.dev · Cloudflare 계정 Smart Life AI) — 정적 파일(public/) + 로그인용 함수 functions/api/*(구글 로그인 · 접근 토큰, DB 없음). 비밀값: AUTH_SECRET · GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET.
+# 배포: main 에 push 하면 Pages Git 연결이 가져간다(빌드 명령 없음 — 자료는 collect 워크플로가 만들어 커밋). 로컬 확인: node scripts/mock-google.mjs (흉내 구글) + npx wrangler pages dev --port 8792 (.dev.vars 에 GOOGLE_MOCK)
 name = "fairmate"
 compatibility_date = "2026-11-01"
 pages_build_output_dir = "./public"

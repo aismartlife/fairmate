@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://web-log.pages.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://web-log.pages.dev; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://web-log.pages.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://web-log.pages.dev https://www.googleapis.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
 /js/*
   Cache-Control: public, max-age=300, must-revalidate
 /css/*

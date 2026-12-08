@@ -41,12 +41,12 @@ export function dday(e, t = today()) {
 }
 export const STATUS_LABEL = { live: '진행 중', soon: '곧 시작', up: '예정', end: '종료' };
 
-// ── 내 기록 ──
+// ── 내 기록 ── 브라우저에만 둔다. saved: 찜(관심) · mine: 내 일정에 담은 것(참여 예정 · 참여 완료 · 참여 취소) · personal: 내가 만든 일정
 const KEY = 'fairmate.v1';
-const base = () => ({ saved: [], interests: { topics: [], forms: [], regions: [] }, checks: {}, filter: {}, seen: '' });
+const base = () => ({ saved: [], mine: {}, personal: [], interests: { topics: [], forms: [], regions: [] }, checks: {}, filter: {}, seen: '', cal: { show: [], remind: 1, on: true }, recent: [], notify: { on: false, read: [], sent: {} }, view: 'card', known: [], upd: '', gfav: [], goals: [] });
 let mem = null;
 export const store = {
-  get() { if (!mem) { try { mem = { ...base(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { mem = base(); } } return mem; },
+  get() { if (!mem) { try { mem = { ...base(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { mem = base(); } mem.cal = { ...base().cal, ...mem.cal }; mem.notify = { ...base().notify, ...mem.notify }; } return mem; },
   set(patch) { mem = { ...store.get(), ...patch }; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* 저장할 수 없는 곳 */ } for (const f of subs) f(); },
   reset() { mem = base(); try { localStorage.removeItem(KEY); } catch { /* 같음 */ } for (const f of subs) f(); },
   on(f) { subs.add(f); return () => subs.delete(f); },
@@ -54,9 +54,20 @@ export const store = {
 const subs = new Set();
 export const isSaved = (id) => store.get().saved.includes(id);
 export function toggleSave(id) { const s = store.get().saved; store.set({ saved: s.includes(id) ? s.filter((x) => x !== id) : [...s, id] }); return isSaved(id); }
+/** 내 일정 상태 — going 참여 예정 · done 참여 완료 · skip 참여 취소 · '' 담지 않음 */
+export const MINE_LABEL = { going: '참여 예정', done: '참여 완료', skip: '참여 취소' };
+export const mineOf = (id) => (store.get().mine[id] || {}).st || '';
+export function setMine(id, st, patch = {}) {
+  const m = { ...store.get().mine };
+  if (!st) delete m[id]; else m[id] = { ...(m[id] || { at: Date.now() }), ...patch, st };
+  store.set({ mine: m });
+}
+export const mineList = (sts = ['going', 'done']) => Object.entries(store.get().mine).filter(([, v]) => sts.includes(v.st)).map(([id, v]) => ({ e: DB.byId.get(id), v })).filter((x) => x.e);
+export function addPersonal(p) { const list = store.get().personal.slice(); const id = p.id || `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`; const i = list.findIndex((x) => x.id === id); const v = { ...p, id }; if (i >= 0) list[i] = v; else list.push(v); store.set({ personal: list }); return v; }
+export const removePersonal = (id) => store.set({ personal: store.get().personal.filter((x) => x.id !== id) });
 
 // ── 거르기 ──
-export const emptyFilter = () => ({ q: '', forms: [], topics: [], regions: [], aud: '', when: 'upcoming', online: false, ended: false });
+export const emptyFilter = () => ({ q: '', forms: [], topics: [], regions: [], aud: '', when: 'upcoming', online: false, ended: false, sort: 'start' });
 export function whenRange(w, t = today()) {
   const ym = t.slice(0, 7);
   switch (w) {
@@ -83,6 +94,15 @@ export function filterEvents(f, list = DB.events, t = today()) {
     if (q && !`${e.title} ${e.venue} ${e.addr || ''} ${e.host || ''} ${DB.form[e.form].name} ${e.topics.map((x) => DB.topic[x].name).join(' ')} ${e.region}`.toLowerCase().includes(q)) return false;
     return true;
   });
+}
+export const SORTS = [['start', '개최 임박순'], ['date', '시작일순'], ['pop', '추천순'], ['name', '이름순']];
+export function sortEvents(list, by = 'start', t = today()) {
+  const a = list.slice();
+  if (by === 'name') return a.sort((x, y) => x.title.localeCompare(y.title, 'ko'));
+  if (by === 'date') return a.sort((x, y) => x.start.localeCompare(y.start) || x.end.localeCompare(y.end));
+  if (by === 'pop') return a.sort((x, y) => (y.srcs.length - x.srcs.length) || (+!!y.image - +!!x.image) || x.start.localeCompare(y.start));
+  const key = (e) => (e.end < t ? 2 : e.start <= t ? 0 : 1);
+  return a.sort((x, y) => key(x) - key(y) || (key(x) === 1 ? x.start.localeCompare(y.start) : x.end.localeCompare(y.end)));
 }
 export const filterCount = (f) => f.forms.length + f.topics.length + f.regions.length + (f.aud ? 1 : 0) + (f.online ? 1 : 0) + (f.q ? 1 : 0);
 
@@ -129,12 +149,48 @@ export const nearby = (e, days = 3) => DB.events.filter((x) => x.id !== e.id && 
 // ── 바깥으로 ──
 export const mapUrl = (e) => `https://map.naver.com/p/search/${encodeURIComponent(e.addr || e.venue || e.title)}`;
 export const gcalUrl = (e) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${e.start.replace(/-/g, '')}/${addDays(e.end, 1).replace(/-/g, '')}&location=${encodeURIComponent([e.venue, e.addr].filter(Boolean).join(' '))}&details=${encodeURIComponent(e.url)}`;
-const icsEsc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const icsEsc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 export function toIcs(list, name = 'FairMate 내 일정') {
   const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FairMate//KR//', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${icsEsc(name)}`];
-  for (const e of list) L.push('BEGIN:VEVENT', `UID:${e.id}@fairmate.pages.dev`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${e.start.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(e.end, 1).replace(/-/g, '')}`, `SUMMARY:${icsEsc(e.title)}`, `LOCATION:${icsEsc([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
+  for (const e of list) L.push('BEGIN:VEVENT', `UID:${e.id}@fair.pages.kr`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${e.start.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(e.end, 1).replace(/-/g, '')}`, `SUMMARY:${icsEsc(e.title)}`, `LOCATION:${icsEsc([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
   L.push('END:VCALENDAR');
   return L.join('\r\n') + '\r\n';
 }
 export const shareUrl = (id) => `${location.origin}/#/e/${id}`;
+
+// ── 검색 도우미 — 자동완성 · 인기 검색어(많이 모인 분야·지역·형식) · 최근 검색어 ──
+export function popularTerms(n = 8, t = today()) {
+  const c = new Map();
+  for (const e of DB.events) { if (e.end < t) continue; for (const x of e.topics) { const k = DB.topic[x].name; c.set(k, (c.get(k) || 0) + 1); } if (e.region) c.set(e.region, (c.get(e.region) || 0) + 1); }
+  return [...c].sort((a, b) => b[1] - a[1]).slice(0, n).map((x) => x[0]);
+}
+export function suggest(q, n = 7) {
+  q = q.trim().toLowerCase(); if (!q) return [];
+  const out = [], seen = new Set();
+  const add = (kind, text, extra) => { const k = kind + text; if (!seen.has(k) && out.length < n) { seen.add(k); out.push({ kind, text, ...extra }); } };
+  for (const f of DB.tax.forms) if (f.name.toLowerCase().includes(q)) add('형식', f.name, { f: f.id });
+  for (const x of DB.tax.topics) if (x.name.toLowerCase().includes(q)) add('분야', x.name, { t: x.id });
+  for (const r of DB.tax.regions) if (r.toLowerCase().includes(q)) add('지역', r, { r });
+  for (const e of DB.events) { if (e.end >= today() && e.title.toLowerCase().includes(q)) add('행사', e.title, { id: e.id }); if (out.length >= n) break; }
+  return out;
+}
+export function rememberSearch(q) { q = q.trim(); if (!q) return; const r = [q, ...store.get().recent.filter((x) => x !== q)].slice(0, 8); store.set({ recent: r }); }
+
+// ── 알림 시각 · 일정 겹침 ──
+export const ALARMS = [[1, '하루 전'], [2, '이틀 전'], [7, '일주일 전'], [0, '알림 없음']];
+export const alarmMinutes = (days) => (days > 0 ? days * 1440 - 540 : 0);   // 시작 하루 전 오전 9시 = 900분
+export const alarmOf = (id) => { const m = store.get().mine[id]; return m && m.alarm != null ? m.alarm : store.get().cal.remind; };
+
+/** 자연어에 가까운 검색어 → 조건. '이번 달 서울 디자인 전시회' → 기간 · 지역 · 분야 · 형식 + 남은 글자 */
+export function parseQuery(q) {
+  const out = { forms: [], topics: [], regions: [], when: '', rest: '', hints: [] };
+  let s = ' ' + q.trim() + ' ';
+  const take = (word, fn, label) => { if (s.includes(word)) { s = s.replace(word, ' '); fn(); if (label) out.hints.push(label); return true; } return false; };
+  for (const [w, id, n] of [['이번 주', 'week', '이번 주'], ['이번주', 'week', '이번 주'], ['이번 달', 'month', '이번 달'], ['이번달', 'month', '이번 달'], ['다음 달', 'next', '다음 달'], ['다음달', 'next', '다음 달'], ['오늘', 'today', '오늘']]) if (!out.when) take(w, () => { out.when = id; }, n);
+  for (const r of DB.tax.regions) take(` ${r} `, () => out.regions.push(r), r) || take(r, () => out.regions.push(r), r);
+  for (const f of DB.tax.forms) for (const part of [f.name, ...f.name.split('·')].map((x) => x.trim()).filter((x) => x.length >= 2)) if (!out.forms.includes(f.id)) take(part, () => out.forms.push(f.id), f.name);
+  for (const x of DB.tax.topics) if (x.id !== 'etc') for (const part of [x.name, ...x.name.split('·')].map((y) => y.trim()).filter((y) => y.length >= 2)) if (!out.topics.includes(x.id)) take(part, () => out.topics.push(x.id), x.name);
+  out.rest = s.replace(/\s+/g, ' ').replace(/(에서|열리는|하는|찾아줘|찾아|보여줘|행사|일정)/g, ' ').replace(/\s+/g, ' ').trim();
+  return out;
+}

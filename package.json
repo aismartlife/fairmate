@@ -8,6 +8,8 @@
     "build": "node scripts/build-content.mjs",
     "validate": "node scripts/validate.mjs",
     "test": "node --test scripts/tests/*.test.mjs",
-    "dev": "npx wrangler pages dev"
+    "dev": "wrangler pages dev --port 8792",
+    "mock": "node scripts/mock-google.mjs",
+    "functions": "wrangler pages functions build --outdir /tmp/fairmate-fn"
   }
 }
