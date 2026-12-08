@@ -1,0 +1,38 @@
+# 수집 — 매일 한국 시간 06:20. 원천마다 모아 events.json 등을 다시 만들고, 자료가 바뀐 때만 커밋한다.
+# 커밋 = Pages 빌드 한 번이므로 하루 한 번만 돈다. 공공 API 키는 저장소 비밀값 DATA_SERVICE_KEY (없으면 그 원천만 건너뜀).
+name: collect
+on:
+  schedule:
+    - cron: "20 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: 수집
+        env:
+          DATA_SERVICE_KEY: ${{ secrets.DATA_SERVICE_KEY }}
+        run: node scripts/collect.mjs
+      - name: 만들기
+        run: node scripts/build-content.mjs
+      - name: 검사
+        run: npm run validate
+      - name: 바뀐 때만 커밋
+        run: |
+          git add public
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "fairmate-bot"
+          git config user.email "fairmate-bot@users.noreply.github.com"
+          git commit -m "data: 일정 갱신 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main

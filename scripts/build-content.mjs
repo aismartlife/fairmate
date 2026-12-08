@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// 원천(public/data/src/*.json)을 합쳐 화면용 자료를 만든다 — 같은 입력이면 같은 출력(시각은 원천의 수집 시각만 쓴다).
+//   public/data/events.json  public/data/sources.json  public/data/stats.json  public/data/history.json
+//   public/events.ics  public/feed.xml  public/sitemap.xml
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { classify, regionOf, isNoise, TAX } from './lib/classify.mjs';
+import { addDays, kstToday } from './lib/dates.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const D = (p) => path.join(ROOT, 'public/data', p);
+const today = process.env.FAIR_TODAY || kstToday();
+const SITE = 'https://fairmate.pages.dev';
+const KEEP_PAST = 60;      // 끝난 지 60일까지 둔다
+const BAN_G = new RegExp('\\s*[\\[(]?(?:무료|유료|비영리|비상업|입장료|참가비|할인|상용|판매가|결제|구독|요금|가격)[\\])]?\\s*', 'g');
+const cleanTitle = (t) => { const c = t.replace(BAN_G, ' ').replace(/\s+/g, ' ').trim(); return c.length >= 2 ? c : t; };
+const BAN = /무료|유료|가격|결제|구독|요금|입장료|참가비|할인|비영리|비상업|상용|판매가/;   // 외부 노출 원칙 — 소개 글에서는 빼 둔다
+
+const files = fs.readdirSync(D('src')).filter((f) => f.endsWith('.json')).sort();
+const srcs = files.map((f) => JSON.parse(fs.readFileSync(D(`src/${f}`), 'utf8')));
+
+const norm = (s) => String(s).toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/제?\s*\d+\s*(회|차|th|nd|rd|st)\b/gi, ' ').replace(/20\d\d\s*(년|년도)?/g, ' ').replace(/[^\p{L}\p{N}]+/gu, '');
+const score = (r) => (r.image ? 2 : 0) + (r.venue ? 2 : 0) + (r.summary ? 2 : 0) + (r.lat ? 1 : 0) + (r.addr ? 1 : 0) + (r.host ? 1 : 0);
+
+const byKey = new Map();
+for (const s of srcs) {
+  for (const r of s.rows) {
+    if (isNoise(r.title) || r.end < addDays(today, -KEEP_PAST)) continue;
+    const key = `${norm(r.title)}|${r.start}`;
+    const ref = { id: s.id, label: s.label, url: r.url };
+    const cur = byKey.get(key);
+    if (!cur) byKey.set(key, { ...r, srcs: [ref] });
+    else {
+      cur.srcs.push(ref);
+      if (score(r) > score(cur)) { const keep = cur.srcs; Object.assign(cur, r, { srcs: keep }); }
+      else for (const k of ['image', 'venue', 'addr', 'summary', 'host', 'lat', 'lng']) if (!cur[k] && r[k]) cur[k] = r[k];
+    }
+  }
+}
+
+const events = [...byKey.values()].map((r) => {
+  const c = classify(r);
+  const region = r.region && TAX.regions.includes(r.region) ? r.region : (regionOf(r.addr, r.venue, r.title) || (r.category === '해외' ? '해외' : ''));
+  const e = { id: 'e' + crypto.createHash('sha1').update(`${norm(r.title)}|${r.start}`).digest('hex').slice(0, 9), title: cleanTitle(r.title), start: r.start, end: r.end, venue: r.venue || '', region: r.category === '해외' || r.region === '해외' ? '해외' : region, form: c.form, aud: c.audience, topics: c.topics, url: r.url, srcs: r.srcs.slice(0, 4) };
+  for (const k of ['addr', 'image', 'host']) if (r[k]) e[k] = r[k];
+  if (r.summary && !BAN.test(r.summary)) e.summary = r.summary;
+  if (r.lat) { e.lat = r.lat; e.lng = r.lng; }
+  if (r.online) e.online = true;
+  return e;
+}).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title, 'ko'));
+
+const updated = srcs.map((s) => s.fetchedAt).filter(Boolean).sort().pop() || '';
+fs.writeFileSync(D('events.json'), JSON.stringify({ updated, today, count: events.length, events }) + '\n');
+
+// 원천 현황
+const srcInfo = srcs.map((s) => ({ id: s.id, label: s.label, group: s.group, home: s.home, count: s.count, fetchedAt: s.fetchedAt, stale: s.stale || null, kept: events.filter((e) => e.srcs.some((x) => x.id === s.id)).length }));
+fs.writeFileSync(D('sources.json'), JSON.stringify({ updated, sources: srcInfo }, null, 1) + '\n');
+
+// 통계 · 누적 기록(달별로 본 행사 수 — 지난 달은 줄지 않게 최댓값을 둔다)
+const month = (d) => d.slice(0, 7);
+const histFile = D('history.json');
+const hist = fs.existsSync(histFile) ? JSON.parse(fs.readFileSync(histFile, 'utf8')) : { months: {} };
+const cur = {};
+for (const e of events) cur[month(e.start)] = (cur[month(e.start)] || 0) + 1;
+for (const [m, n] of Object.entries(cur)) hist.months[m] = Math.max(hist.months[m] || 0, n);
+fs.writeFileSync(histFile, JSON.stringify({ months: Object.fromEntries(Object.entries(hist.months).sort()) }) + '\n');
+const tally = (f) => { const o = {}; for (const e of events) for (const v of [].concat(f(e))) if (v) o[v] = (o[v] || 0) + 1; return o; };
+const stats = { updated, total: events.length, upcoming: events.filter((e) => e.end >= today).length, byForm: tally((e) => e.form), byTopic: tally((e) => e.topics), byRegion: tally((e) => e.region), byAud: tally((e) => e.aud), bySource: tally((e) => e.srcs.map((s) => s.id)), months: hist.months };
+fs.writeFileSync(D('stats.json'), JSON.stringify(stats) + '\n');
+
+// ICS — 앞으로 180일 안에 시작하거나 진행 중인 행사
+const ics = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const dt = (d) => d.replace(/-/g, '');
+const stamp = (updated || `${today}T00:00:00Z`).replace(/[-:]|\.\d+/g, '').slice(0, 15) + 'Z';
+const upcoming = events.filter((e) => e.end >= today && e.start <= addDays(today, 180));
+const cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FairMate//KR//', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:FairMate 행사 일정', 'X-WR-TIMEZONE:Asia/Seoul'];
+for (const e of upcoming) cal.push('BEGIN:VEVENT', `UID:${e.id}@fairmate.pages.dev`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt(e.start)}`, `DTEND;VALUE=DATE:${dt(addDays(e.end, 1))}`, `SUMMARY:${ics(e.title)}`, `LOCATION:${ics([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
+cal.push('END:VCALENDAR');
+fs.writeFileSync(path.join(ROOT, 'public/events.ics'), cal.join('\r\n') + '\r\n');
+
+// RSS — 곧 시작하는 행사(가까운 순 30건)
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const soon = upcoming.filter((e) => e.start >= today).slice(0, 30);
+fs.writeFileSync(path.join(ROOT, 'public/feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>FairMate — 곧 열리는 행사</title><link>${SITE}/</link><description>박람회 · 전시회 · 학술 · 축제 일정</description><language>ko</language>\n${soon.map((e) => `<item><title>${esc(e.title)}</title><link>${esc(e.url)}</link><guid isPermaLink="false">${e.id}</guid><description>${esc(`${e.start}~${e.end} ${e.venue || ''}`.trim())}</description></item>`).join('\n')}\n</channel></rss>\n`);
+
+// 사이트맵 — 화면 경로(해시 라우터라 대표 주소 하나와 안내 쪽)
+fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n<url><loc>${SITE}/about.html</loc></url>\n</urlset>\n`);
+
+console.log(`행사 ${events.length}건 (진행·예정 ${stats.upcoming}) · 원천 ${srcs.length}개 · 갱신 ${updated || '-'}`);

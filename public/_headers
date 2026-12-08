@@ -1,0 +1,25 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://web-log.pages.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://web-log.pages.dev; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+/js/*
+  Cache-Control: public, max-age=300, must-revalidate
+/css/*
+  Cache-Control: public, max-age=86400
+/data/*
+  Cache-Control: public, max-age=1800
+/icons/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+/sw.js
+  Cache-Control: no-cache
+/events.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=1800
+/feed.xml
+  Cache-Control: public, max-age=1800

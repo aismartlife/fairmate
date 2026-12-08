@@ -1,0 +1,2536 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FairMate//KR//
+CALSCALE:GREGORIAN
+X-WR-CALNAME:FairMate 행사 일정
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:e61356a891@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20221101
+DTEND;VALUE=DATE:20270101
+SUMMARY:페인터즈
+LOCATION:경향신문사 1층 서울특별시 중구 정동길 3 (정동) 경향신문사 1층
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%8E%98%EC%9D%B8%ED%84%B0%EC%A6%88
+END:VEVENT
+BEGIN:VEVENT
+UID:e5b1200fdf@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 숭례문 파수의식
+LOCATION:서울특별시 중구 세종대로 서울특별시 중구 세종대로 40 (남대문로4가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EC%88%AD%EB%A1%80%EB%AC%B8%20%ED%8C%8C%EC%88%98%EC%9D%98%EC%8B%9D
+END:VEVENT
+BEGIN:VEVENT
+UID:eaef2e510a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20270101
+SUMMARY:광안리 M(Marvelous) 드론 × 레이저쇼
+LOCATION:부산광역시 수영구 광안해변로 부산광역시 수영구 광안해변로 219 (광안동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B4%91%EC%95%88%EB%A6%AC%20M(Marvelous)%20%EB%93%9C%EB%A1%A0%20%C3%97%20%EB%A0%88%EC%9D%B4%EC%A0%80%EC%87%BC
+END:VEVENT
+BEGIN:VEVENT
+UID:e396e9127d@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20270101
+SUMMARY:국악공연 진연
+LOCATION:서울특별시 종로구 인사동5길 서울특별시 종로구 인사동5길 10 (인사동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B5%AD%EC%95%85%EA%B3%B5%EC%97%B0%20%EC%A7%84%EC%97%B0
+END:VEVENT
+BEGIN:VEVENT
+UID:ed6c280f7e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20270101
+SUMMARY:남산봉수의식 등 전통문화행사
+LOCATION:서울특별시 종로구 종로 서울특별시 종로구 종로 54 (관철동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%82%A8%EC%82%B0%EB%B4%89%EC%88%98%EC%9D%98%EC%8B%9D%20%EB%93%B1%20%EC%A0%84%ED%86%B5%EB%AC%B8%ED%99%94%ED%96%89%EC%82%AC
+END:VEVENT
+BEGIN:VEVENT
+UID:e77e4b20ec@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20270101
+SUMMARY:서울 왕궁수문장 교대의식
+LOCATION:서울특별시 중구 세종대로 서울특별시 중구 세종대로 99 (정동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9C%EC%9A%B8%20%EC%99%95%EA%B6%81%EC%88%98%EB%AC%B8%EC%9E%A5%20%EA%B5%90%EB%8C%80%EC%9D%98%EC%8B%9D
+END:VEVENT
+BEGIN:VEVENT
+UID:e00a0e2db6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20270101
+SUMMARY:DDP 건축투어
+LOCATION:서울특별시 중구 을지로 서울특별시 중구 을지로 281 (을지로7가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=DDP%20%EA%B1%B4%EC%B6%95%ED%88%AC%EC%96%B4
+END:VEVENT
+BEGIN:VEVENT
+UID:e48f00dd3a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260105
+DTEND;VALUE=DATE:20270101
+SUMMARY:왕가의 산책
+LOCATION:(세종로) 인천광역시 영종구 공항로 272 (운서동) (세종로)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%99%95%EA%B0%80%EC%9D%98%20%EC%82%B0%EC%B1%85
+END:VEVENT
+BEGIN:VEVENT
+UID:e7028b1403@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 섬 방문의 해
+LOCATION:전남광주통합특별시 여수시 선어시장길 전남광주통합특별시 여수시 선어시장길 6 (중앙동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EC%84%AC%20%EB%B0%A9%EB%AC%B8%EC%9D%98%20%ED%95%B4
+END:VEVENT
+BEGIN:VEVENT
+UID:e1037752ef@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260312
+DTEND;VALUE=DATE:20261212
+SUMMARY:2026 문화가 있는 날 청춘마이크
+LOCATION:전남광주통합특별시 북구 하서로 전남광주통합특별시 북구 하서로 50 (운암동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EB%AC%B8%ED%99%94%EA%B0%80%20%EC%9E%88%EB%8A%94%20%EB%82%A0%20%EC%B2%AD%EC%B6%98%EB%A7%88%EC%9D%B4%ED%81%AC
+END:VEVENT
+BEGIN:VEVENT
+UID:ed6554b148@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20261227
+SUMMARY:2026 국립극장 쏙쏙들이페스티벌
+LOCATION:경기도 파주시 탄현면 경기도 파주시 탄현면 헤이리로 16
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EA%B5%AD%EB%A6%BD%EA%B7%B9%EC%9E%A5%20%EC%8F%99%EC%8F%99%EB%93%A4%EC%9D%B4%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C
+END:VEVENT
+BEGIN:VEVENT
+UID:ed5b15819b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260418
+DTEND;VALUE=DATE:20261216
+SUMMARY:컬처라운지 경기\, 장(場)
+LOCATION:지하 경기도 수원시 영통구 도청로 지하36 (이의동) 지하
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%BB%AC%EC%B2%98%EB%9D%BC%EC%9A%B4%EC%A7%80%20%EA%B2%BD%EA%B8%B0%2C%20%EC%9E%A5(%E5%A0%B4)
+END:VEVENT
+BEGIN:VEVENT
+UID:e969ba2189@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20270101
+SUMMARY:2026 서울거리공연 구석구석라이브
+LOCATION:서울특별시 종로구 세종대로 서울특별시 종로구 세종대로 지하172 (세종로)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EC%84%9C%EC%9A%B8%EA%B1%B0%EB%A6%AC%EA%B3%B5%EC%97%B0%20%EA%B5%AC%EC%84%9D%EA%B5%AC%EC%84%9D%EB%9D%BC%EC%9D%B4%EB%B8%8C
+END:VEVENT
+BEGIN:VEVENT
+UID:e4b29e8d34@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260506
+DTEND;VALUE=DATE:20270101
+SUMMARY:문화가 흐르는 서울광장
+LOCATION:서울특별시 중구 을지로 서울특별시 중구 을지로 지하12 (을지로1가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%AC%B8%ED%99%94%EA%B0%80%20%ED%9D%90%EB%A5%B4%EB%8A%94%20%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5
+END:VEVENT
+BEGIN:VEVENT
+UID:e818a2331d@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260604
+DTEND;VALUE=DATE:20270101
+SUMMARY:팔색찬란
+LOCATION:서울특별시 종로구 효자로13길 서울특별시 종로구 효자로13길 45 (효자동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%8C%94%EC%83%89%EC%B0%AC%EB%9E%80
+END:VEVENT
+BEGIN:VEVENT
+UID:e8cd0b98b1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20261227
+SUMMARY:부산국제매직페스티벌
+LOCATION:부산광역시 해운대구 수영강변대로 부산광역시 해운대구 수영강변대로 120 (우동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B6%80%EC%82%B0%EA%B5%AD%EC%A0%9C%EB%A7%A4%EC%A7%81%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C
+END:VEVENT
+BEGIN:VEVENT
+UID:e817a9746c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20260814
+DTEND;VALUE=DATE:20261212
+SUMMARY:유성온날
+LOCATION:대전광역시 유성구 온천로 대전광역시 유성구 온천로 89 (봉명동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%9C%A0%EC%84%B1%EC%98%A8%EB%82%A0
+END:VEVENT
+BEGIN:VEVENT
+UID:e2e4016881@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20270101
+SUMMARY:운정호수공원 불꽃축제
+LOCATION:운정호수공원 일대 경기도 파주시 소리천로 67 (와동동) 운정호수공원 일대
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%9A%B4%EC%A0%95%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90%20%EB%B6%88%EA%BD%83%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e6be2f1fe5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20270301
+SUMMARY:MATERIALISM｜비야케 잉겔스 그룹 기획 전시
+LOCATION:서울특별시 중구 세종대로 서울특별시 중구 세종대로 119 (태평로1가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=MATERIALISM%EF%BD%9C%EB%B9%84%EC%95%BC%EC%BC%80%20%EC%9E%89%EA%B2%94%EC%8A%A4%20%EA%B7%B8%EB%A3%B9%20%EA%B8%B0%ED%9A%8D%20%EC%A0%84%EC%8B%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:eff19b21bb@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20270329
+SUMMARY:20세기 사진 거장전 - 빛\, 시간을 멈추다
+LOCATION:서울특별시 중구 세종대로21길 서울특별시 중구 세종대로21길 30 (태평로1가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=20%EC%84%B8%EA%B8%B0%20%EC%82%AC%EC%A7%84%20%EA%B1%B0%EC%9E%A5%EC%A0%84%20-%20%EB%B9%9B%2C%20%EC%8B%9C%EA%B0%84%EC%9D%84%20%EB%A9%88%EC%B6%94%EB%8B%A4
+END:VEVENT
+BEGIN:VEVENT
+UID:ed04fa5b9c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261224
+SUMMARY:유성구 관광 전문인력 양성 사업
+LOCATION:대전컨벤션센터 제2전시장 중회의실 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5473&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e22236e076@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261226
+SUMMARY:크리스마스 빌리지 부산 2026
+LOCATION:부산광역시 해운대구 수영강변대로 부산광역시 해운대구 수영강변대로 120 (우동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EB%B9%8C%EB%A6%AC%EC%A7%80%20%EB%B6%80%EC%82%B0%202026
+END:VEVENT
+BEGIN:VEVENT
+UID:eebe6bf45d@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261227
+SUMMARY:울산 크리스마스 마켓
+LOCATION:울산광역시 남구 대공원로 울산광역시 남구 대공원로 94 (옥동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%9A%B8%EC%82%B0%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EB%A7%88%EC%BC%93
+END:VEVENT
+BEGIN:VEVENT
+UID:ee35ff8a7e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20270111
+SUMMARY:해운대 빛축제
+LOCATION:구남로\, 해운대해수욕장 일원 부산광역시 해운대구 중동 1411-14 구남로\, 해운대해수욕장 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B9%9B%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e88f8e41f0@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 강릉 로컬 푸드 팝업스토어
+LOCATION:강원특별자치도 강릉시 성남동 강원특별자치도 강릉시 성남동 109-1
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EA%B0%95%EB%A6%89%20%EB%A1%9C%EC%BB%AC%20%ED%91%B8%EB%93%9C%20%ED%8C%9D%EC%97%85%EC%8A%A4%ED%86%A0%EC%96%B4
+END:VEVENT
+BEGIN:VEVENT
+UID:e1821687bb@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20270111
+SUMMARY:2026 럭키칠곡 크리스마스 마켓
+LOCATION:경상북도 칠곡군 왜관읍 경상북도 칠곡군 왜관읍 중앙로8길 10
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EB%9F%AD%ED%82%A4%EC%B9%A0%EA%B3%A1%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EB%A7%88%EC%BC%93
+END:VEVENT
+BEGIN:VEVENT
+UID:e28071aac8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261228
+SUMMARY:강남아이즈 미디어 윈터페스타
+LOCATION:서울 강남구 삼성역(무역센터) 5번출구 서울특별시 강남구 테헤란로 지하538 (삼성동) 서울 강남구 삼성역(무역센터) 5번출구
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B0%95%EB%82%A8%EC%95%84%EC%9D%B4%EC%A6%88%20%EB%AF%B8%EB%94%94%EC%96%B4%20%EC%9C%88%ED%84%B0%ED%8E%98%EC%8A%A4%ED%83%80
+END:VEVENT
+BEGIN:VEVENT
+UID:ef1b575aaa@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261221
+SUMMARY:오슬로우 빈티지 크리스마스 마켓
+LOCATION:인천광역시 제물포구 월미로 인천광역시 제물포구 월미로 33 (북성동1가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%98%A4%EC%8A%AC%EB%A1%9C%EC%9A%B0%20%EB%B9%88%ED%8B%B0%EC%A7%80%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EB%A7%88%EC%BC%93
+END:VEVENT
+BEGIN:VEVENT
+UID:eddf218c1e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20270201
+SUMMARY:광복로 겨울빛 트리축제
+LOCATION:부산 광복로\, 광복중앙로 일원 부산광역시 중구 광복로 72-1 (광복동2가) 부산 광복로\, 광복중앙로 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B4%91%EB%B3%B5%EB%A1%9C%20%EA%B2%A8%EC%9A%B8%EB%B9%9B%20%ED%8A%B8%EB%A6%AC%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:eee757a198@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20270308
+SUMMARY:양평빙송어축제
+LOCATION:봉상2리 일원 경기도 양평군 곱다니길 55-2 봉상2리 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%96%91%ED%8F%89%EB%B9%99%EC%86%A1%EC%96%B4%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:ecfc765ca6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261209
+SUMMARY:서울한국춤페스티벌
+LOCATION:남산골한옥마을 서울특별시 중구 퇴계로34길 28 (필동2가) 남산골한옥마을
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9C%EC%9A%B8%ED%95%9C%EA%B5%AD%EC%B6%A4%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C
+END:VEVENT
+BEGIN:VEVENT
+UID:e9a6872f32@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261212
+SUMMARY:6G Vision Fest
+LOCATION:송도컨벤시아 109호\, 110호\, 111호\, 113호\, 114호\, 115호\, 116호\, 117호\, 118호\, 201호\, 202호\, 203호\, 2 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00015053&eventCd=M2026120003
+END:VEVENT
+BEGIN:VEVENT
+UID:e44a8a04d7@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:2026년 메가프로젝트 AIDC 정책․기술 컨퍼런스
+LOCATION:코엑스 컨퍼런스룸(남) 3F 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026%eb%85%84-%eb%a9%94%ea%b0%80%ed%94%84%eb%a1%9c%ec%a0%9d%ed%8a%b8-aidc-%ec%a0%95%ec%b1%85%e2%80%a4%ea%b8%b0%ec%88%a0-%ec%bb%a8%ed%8d%bc%eb%9f%b0%ec%8a%a4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e7059d3043@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:2026년 소상공인 협업활성화 공동사업 네트워킹데이
+LOCATION:창원컨벤션센터 602 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=16170
+END:VEVENT
+BEGIN:VEVENT
+UID:e6092eaddd@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:2026년 제1회 기술산업분과·융합분과 공동 워크샵
+LOCATION:대전컨벤션센터 제1전시장 소회의실 209호\, 제1전시장 소회의실 210+211호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5606&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e0143236b8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:초록우산 산타원정대
+LOCATION:창원컨벤션센터 700 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=16152
+END:VEVENT
+BEGIN:VEVENT
+UID:e5fee2c2c5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261212
+SUMMARY:K-DEX
+LOCATION:킨텍스 전시홀 6A\, 전시홀 6B\, 전시홀 6C\, 전시홀 7\, 전시홀 8\, 전시홀 9B 경기도 고양시 일산서구 킨텍스로 217-60
+URL:https://www.kintex.com/web/ko/event/view.do?seq=26101402
+END:VEVENT
+BEGIN:VEVENT
+UID:edb6b0071a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261213
+SUMMARY:OCC 선물상자 검수 봉사
+LOCATION:킨텍스 전시홀 1 (제 1 전시장) 경기도 고양시 일산서구 킨텍스로 217-60
+URL:https://www.kintex.com/web/ko/event/view.do?seq=26102307
+END:VEVENT
+BEGIN:VEVENT
+UID:e38030f1b4@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:기술사관육성사업_중소중견기업이해 특강(1차)
+LOCATION:송도컨벤시아 102호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017250&eventCd=M2026120072
+END:VEVENT
+BEGIN:VEVENT
+UID:ebb95984c9@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:신임무 우주구조물 기획연구 최종발표회
+LOCATION:대전컨벤션센터 제1전시장 컨퍼런스홀 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5576&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e3352ae77c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:오리엔탈뱀부협회 교육세미나
+LOCATION:대전컨벤션센터 제2전시장 소희의실 302호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5575&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e90a535b7f@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:한국전기연구원 전력반도체 전략연구사업 1차년도 워크샵
+LOCATION:창원컨벤션센터 601 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=16147
+END:VEVENT
+BEGIN:VEVENT
+UID:e22e3c0536@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261212
+SUMMARY:2026 코리아 테크 페스티벌
+LOCATION:코엑스 Hall B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ec%bd%94%eb%a6%ac%ec%95%84-%ed%85%8c%ed%81%ac-%ed%8e%98%ec%8a%a4%ed%8b%b0%eb%b2%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:eaae191cfd@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261212
+SUMMARY:6G 비전 페스트 2026
+LOCATION:송도컨벤시아 Hall 1\, Hall 2 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00015035&eventCd=E202612006
+END:VEVENT
+BEGIN:VEVENT
+UID:ef3d933fe5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261212
+SUMMARY:컴업 2026
+LOCATION:코엑스 Hall C 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%bb%b4%ec%97%85-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:ef9be82e71@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261212
+SUMMARY:CNSU 첨단기술학부-미래매칭 JOB FAIR 행사
+LOCATION:대전컨벤션센터 109호+110호+111호+112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5649&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e43d3a1faa@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:메트라이프금융서비스 매니저 미팅
+LOCATION:대전컨벤션센터 제2전시장 중회의실 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5629&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e7bf84ff7c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:모바일 코리아 2026_K-LEO Global Summit
+LOCATION:송도컨벤시아 311호\, VIP(G)\, 그랜드 C 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017007&eventCd=M2026120035
+END:VEVENT
+BEGIN:VEVENT
+UID:e60c133fd1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:인천광역시교육청 특수교육 수업 나눔
+LOCATION:송도컨벤시아 302호\, 303호\, 304호\, 305호\, 306호\, 307호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017173&eventCd=M2026120061
+END:VEVENT
+BEGIN:VEVENT
+UID:ea859409de@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:카페24 e:pand 2027 함께\, 어제의 성장 너머로
+LOCATION:코엑스 그랜드볼룸 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%b9%b4%ed%8e%9824-epand-2027-%ed%95%a8%ea%bb%98-%ec%96%b4%ec%a0%9c%ec%9d%98-%ec%84%b1%ec%9e%a5-%eb%84%88%eb%a8%b8%eb%a1%9c/
+END:VEVENT
+BEGIN:VEVENT
+UID:e9937c31bd@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261212
+SUMMARY:한서대학교 항공드론혁신융합사업단 제 4차 통합위원회
+LOCATION:대전컨벤션센터 제1전시장 소회의실 207+208호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5583&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e09f21536e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 대전맘아랑베이비페어
+LOCATION:대전컨벤션센터 제2전시장 1~4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=3356&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e285694b11@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 인천 베이비페어+유아교육전
+LOCATION:송도컨벤시아 Hall 3 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00016184&eventCd=E202612001
+END:VEVENT
+BEGIN:VEVENT
+UID:e48252e816@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:2026년 공급망 녹색전환을 위한 ESG경영 확산 포럼
+LOCATION:코엑스 컨퍼런스룸(북)/아셈볼룸 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026%eb%85%84-%ea%b3%b5%ea%b8%89%eb%a7%9d-%eb%85%b9%ec%83%89%ec%a0%84%ed%99%98%ec%9d%84-%ec%9c%84%ed%95%9c-esg%ea%b2%bd%ec%98%81-%ed%99%95%ec%82%b0-%ed%8f%ac%eb%9f%bc/
+END:VEVENT
+BEGIN:VEVENT
+UID:e04d2d1708@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:경남대학교 [앵커사업단] 2026학년도 2학기 스마트제조ICT 전공 캡스톤 종합설계 경진대회
+LOCATION:창원컨벤션센터 700 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=16160
+END:VEVENT
+BEGIN:VEVENT
+UID:ef54ccd8e4@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:국가연구개발혁신법 대상별 교육(대학) 2차
+LOCATION:대전컨벤션센터 제1전시장 컨퍼런스홀 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5554&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ef4b13a462@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:말레이시아 방산 바이어 초청 상담회
+LOCATION:창원컨벤션센터 600 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=16164
+END:VEVENT
+BEGIN:VEVENT
+UID:e420da3764@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:제65회 경상남도 문화상 시상 및 경남예술인의 밤
+LOCATION:창원컨벤션센터 컨벤션홀II+III 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=16165
+END:VEVENT
+BEGIN:VEVENT
+UID:e2bb3f461e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:GNI공유대학 취업 비전 박람회
+LOCATION:창원컨벤션센터 3전시장 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=16166
+END:VEVENT
+BEGIN:VEVENT
+UID:ebb9291821@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
+SUMMARY:춤춤5：Together
+LOCATION:서울특별시 중구 퇴계로34길 서울특별시 중구 퇴계로34길 28 (필동2가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%B6%A4%EC%B6%A45%EF%BC%9ATogether
+END:VEVENT
+BEGIN:VEVENT
+UID:e54f1ebf13@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
+SUMMARY:ACT EXAM
+LOCATION:코엑스 컨퍼런스룸(남) 4F 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/act-exam-%ec%bb%a8%ed%8d%bc%eb%9f%b0%ec%8a%a4%eb%a3%b8%eb%82%a8-403%ed%98%b8/
+END:VEVENT
+BEGIN:VEVENT
+UID:e410770774@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 이승윤 콘서트 [0]
+LOCATION:킨텍스 전시홀 10 경기도 고양시 일산서구 킨텍스로 217-60
+URL:https://www.kintex.com/web/ko/event/view.do?seq=26102811
+END:VEVENT
+BEGIN:VEVENT
+UID:eca3253f8a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 전국민 AI 페스티벌
+LOCATION:서울특별시 중구 을지로 서울특별시 중구 을지로 281 (을지로7가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EC%A0%84%EA%B5%AD%EB%AF%BC%20AI%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C
+END:VEVENT
+BEGIN:VEVENT
+UID:e973c2ce84@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 크리스마스 서울펫쇼
+LOCATION:세텍 제1전시실\, 제2전시실\, 제3전시실 서울특별시 강남구 남부순환로 3104
+URL:https://www.setec.or.kr/front/schedule/view.do?sIdx=2325
+END:VEVENT
+BEGIN:VEVENT
+UID:e67e894acd@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 한국국제치과의료기기 전시회 및 학술대회
+LOCATION:코엑스 Hall D\, 그랜드볼룸 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ed%95%9c%ea%b5%ad%ea%b5%ad%ec%a0%9c%ec%b9%98%ea%b3%bc%ec%9d%98%eb%a3%8c%ea%b8%b0%ea%b8%b0-%ec%a0%84%ec%8b%9c%ed%9a%8c-%eb%b0%8f-%ed%95%99%ec%88%a0%eb%8c%80%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:eb97687223@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:2027학년도 정시 대학입학정보박람회
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026%ed%95%99%eb%85%84%eb%8f%84-%ec%a0%95%ec%8b%9c-%eb%8c%80%ed%95%99%ec%9e%85%ed%95%99%ec%a0%95%eb%b3%b4%eb%b0%95%eb%9e%8c%ed%9a%8c-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:ee00b374eb@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261216
+SUMMARY:우수중소기업 및 농특산품선물박람회(하반기)
+LOCATION:창원컨벤션센터 1전시장 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=15657
+END:VEVENT
+BEGIN:VEVENT
+UID:ea2a9f7010@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261217
+SUMMARY:남규리 X 강남아트 게릴라 버스킹
+LOCATION:코엑스 광장 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%eb%82%a8%ea%b7%9c%eb%a6%ac-x-%ea%b0%95%eb%82%a8%ec%95%84%ed%8a%b8-%ea%b2%8c%eb%a6%b4%eb%9d%bc-%eb%b2%84%ec%8a%a4%ed%82%b9/
+END:VEVENT
+BEGIN:VEVENT
+UID:e652bbe809@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270101
+SUMMARY:청계천의 빛
+LOCATION:청계천 청계광장 일대 서울특별시 중구 태평로 1가 1 청계천 청계광장 일대
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%B2%AD%EA%B3%84%EC%B2%9C%EC%9D%98%20%EB%B9%9B
+END:VEVENT
+BEGIN:VEVENT
+UID:edd37cb9bc@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270111
+SUMMARY:광화문 마켓
+LOCATION:서울특별시 종로구 세종대로 서울특별시 종로구 세종대로 지하172 (세종로)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B4%91%ED%99%94%EB%AC%B8%20%EB%A7%88%EC%BC%93
+END:VEVENT
+BEGIN:VEVENT
+UID:ec833f7add@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270111
+SUMMARY:서울라이트 광화문
+LOCATION:광화문광장 일대 서울특별시 종로구 세종로 1-68 광화문광장 일대
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EA%B4%91%ED%99%94%EB%AC%B8
+END:VEVENT
+BEGIN:VEVENT
+UID:e4013817c3@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:2026 코리아 매나페스트
+LOCATION:송도컨벤시아 Hall 4 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00015608&eventCd=E202612008
+END:VEVENT
+BEGIN:VEVENT
+UID:e2320697e5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:발코니 뮤직쇼 앤 스트릿 페스타
+LOCATION:광복로 일원 부산광역시 중구 광복로 72-1 (광복동2가) 광복로 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B0%9C%EC%BD%94%EB%8B%88%20%EB%AE%A4%EC%A7%81%EC%87%BC%20%EC%95%A4%20%EC%8A%A4%ED%8A%B8%EB%A6%BF%20%ED%8E%98%EC%8A%A4%ED%83%80
+END:VEVENT
+BEGIN:VEVENT
+UID:ed74b0cc63@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:에브리맘 산모교실
+LOCATION:대전컨벤션센터 제2전시장 소희의실 302호\, 제2전시장 소희의실 303호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5547&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e24d2674aa@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:DevFest Incheon
+LOCATION:송도컨벤시아 102호\, 103호\, 104호\, 105호\, 106호\, 107호\, 110호\, 111호\, 113호\, 201호\, 202호\, 204호\, 2 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017003&eventCd=M2026120034
+END:VEVENT
+BEGIN:VEVENT
+UID:e490fb228c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:[2센터] 윈터페스타
+LOCATION:ICC 제주 제주특별자치도 서귀포시 중문관광로 224
+URL:https://www.iccjeju.co.kr/schedule/01_view.php?id=14653
+END:VEVENT
+BEGIN:VEVENT
+UID:edff8e6b37@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 공룡 & 파충류 박람회
+LOCATION:송도컨벤시아 Hall 1 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00016484&eventCd=E202612010
+END:VEVENT
+BEGIN:VEVENT
+UID:e98dee3b82@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:웨딩크라우드 웨딩박람회(12월 2차)
+LOCATION:송도컨벤시아 108호\, 109호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00016919&eventCd=M2026120027
+END:VEVENT
+BEGIN:VEVENT
+UID:eb870f35d4@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:제439회 웨덱스 웨딩박람회
+LOCATION:코엑스 3층 317~318호 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c439%ed%9a%8c-%ec%9b%a8%eb%8d%b1%ec%8a%a4-%ec%9b%a8%eb%94%a9%eb%b0%95%eb%9e%8c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:e54cc98b94@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:코믹월드 WINTER 2026
+LOCATION:경기도 고양시 일산서구 경기도 고양시 일산서구 킨텍스로 217-60 (대화동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%BD%94%EB%AF%B9%EC%9B%94%EB%93%9C%20WINTER%202026
+END:VEVENT
+BEGIN:VEVENT
+UID:e63208116b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20270111
+SUMMARY:웨딩박람회
+LOCATION:대전컨벤션센터 제1전시장 중회의장 101호\, 105호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5121&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e584a3464b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:2026 전국한의학학술대회 수도권역
+LOCATION:코엑스 오디토리움 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ec%a0%84%ea%b5%ad%ed%95%9c%ec%9d%98%ed%95%99%ed%95%99%ec%88%a0%eb%8c%80%ed%9a%8c-%ec%88%98%eb%8f%84%ea%b6%8c%ec%97%ad/
+END:VEVENT
+BEGIN:VEVENT
+UID:ece45e411e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:2차 모두의창업 재도전멘토링
+LOCATION:대전컨벤션센터 제1전시장 중회의장 103호\, 제1전시장 중회의장 104호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5438&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e4117a8809@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:MSPAC 2026 제8회 메디게이트 성공개원 정보&학술 컨퍼런스
+LOCATION:코엑스 컨퍼런스룸E 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/mspac-2026-%ec%a0%9c8%ed%9a%8c-%eb%a9%94%eb%94%94%ea%b2%8c%ec%9d%b4%ed%8a%b8-%ec%84%b1%ea%b3%b5%ea%b0%9c%ec%9b%90-%ec%a0%95%eb%b3%b4%ed%95%99%ec%88%a0-%ec%bb%a8%ed%8d%bc%eb%9f%b0%ec%8a%a4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e8691eef18@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261215
+SUMMARY:카카오 비즈니스 페어
+LOCATION:코엑스 Hall B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%b9%b4%ec%b9%b4%ec%98%a4-%eb%b9%84%ec%a6%88%eb%8b%88%ec%8a%a4-%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e43e9ac3f5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261217
+SUMMARY:2026년 KRMC-KAB-CB 워크샵
+LOCATION:대전컨벤션센터 제1전시장 중회의실 204호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5543&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ed0a136ca6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:2026 과학기술문화 컨퍼런스
+LOCATION:코엑스 컨퍼런스룸(북)/아셈볼룸 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ea%b3%bc%ed%95%99%ea%b8%b0%ec%88%a0%eb%ac%b8%ed%99%94-%ec%bb%a8%ed%8d%bc%eb%9f%b0%ec%8a%a4/
+END:VEVENT
+BEGIN:VEVENT
+UID:ee720bcdb8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:기술사관육성사업_중소중견기업이해 특강(2차)
+LOCATION:송도컨벤시아 102호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017251&eventCd=M2026120073
+END:VEVENT
+BEGIN:VEVENT
+UID:e0accdb000@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:크리에이터 서밋 2026
+LOCATION:코엑스 오디토리움 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ed%81%ac%eb%a6%ac%ec%97%90%ec%9d%b4%ed%84%b0-%ec%84%9c%eb%b0%8b-2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:ea1588dc80@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Gyeongju Global MICE Destination Forum
+LOCATION:경주화백컨벤션센터 2층 회의실 203+204호
+URL:https://www.hico.or.kr/events/detail/?idx=8233
+END:VEVENT
+BEGIN:VEVENT
+UID:e6e8887c52@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261218
+SUMMARY:대한민국 우주수송 컨퍼런스
+LOCATION:대전컨벤션센터 201호\, VIP 1호실\, 202호\, VIP 2호실
+URL:http://www.dcckorea.or.kr/event/view.do?id=5377&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e257f702e6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261228
+SUMMARY:쿼드\, 연극의 질문들：〈서안화차〉
+LOCATION:서울특별시 종로구 동숭길 서울특별시 종로구 동숭길 122 (동숭동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%BF%BC%EB%93%9C%2C%20%EC%97%B0%EA%B7%B9%EC%9D%98%20%EC%A7%88%EB%AC%B8%EB%93%A4%EF%BC%9A%E3%80%88%EC%84%9C%EC%95%88%ED%99%94%EC%B0%A8%E3%80%89
+END:VEVENT
+BEGIN:VEVENT
+UID:e3124690ee@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:기술사관육성사업_중소중견기업이해 특강(3차)
+LOCATION:송도컨벤시아 102호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017252&eventCd=M2026120074
+END:VEVENT
+BEGIN:VEVENT
+UID:e599f9a990@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261219
+SUMMARY:한국임업진흥원 경영평가 TF
+LOCATION:대전컨벤션센터 제2전시장 중회의실 301호\, 제2전시장 소희의실 302호\, 제2전시장 소희의실 303호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5565&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ead0e2a651@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 공예트렌드페어
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ea%b3%b5%ec%98%88%ed%8a%b8%eb%a0%8c%eb%93%9c%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e10252919e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 대전가구쇼
+LOCATION:대전컨벤션센터 제2전시장 1~4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=3358&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e00804c290@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 티& 크래프트 페어(하)
+LOCATION:세텍 제3전시실 서울특별시 강남구 남부순환로 3104
+URL:https://www.setec.or.kr/front/schedule/view.do?sIdx=2294
+END:VEVENT
+BEGIN:VEVENT
+UID:eebe3e7a8f@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 홈테이블데코페어
+LOCATION:코엑스 Hall C\, D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ed%99%88%ed%85%8c%ec%9d%b4%eb%b8%94%eb%8d%b0%ec%bd%94%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:ec99dcdaa2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 K-핸드메이드페어
+LOCATION:코엑스 Hall B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-k-%ed%95%b8%eb%93%9c%eb%a9%94%ec%9d%b4%eb%93%9c%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e64d78fa96@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:창원맘아랑 베이비페어(하반기)
+LOCATION:창원컨벤션센터 1전시장 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=15658
+END:VEVENT
+BEGIN:VEVENT
+UID:e39277059e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20270101
+SUMMARY:서울라이트 DDP 겨울
+LOCATION:동대문디자인플라자 서울특별시 중구 을지로 281 (을지로7가) 동대문디자인플라자
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%8A%B8%20DDP%20%EA%B2%A8%EC%9A%B8
+END:VEVENT
+BEGIN:VEVENT
+UID:e6c9e9e461@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:대한민국 우주수송 컨퍼런스(2일차)
+LOCATION:대전컨벤션센터 제1전시장 중회의장 104호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5469&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e98fcc6dcb@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:서울시교육청 체육건강과행사
+LOCATION:송도컨벤시아 204호\, 205호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017292&eventCd=M2026120094
+END:VEVENT
+BEGIN:VEVENT
+UID:eea003d2cf@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:쎈 엄마 토크쇼(12월18일)
+LOCATION:송도컨벤시아 202호\, 206호\, 207호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017249&eventCd=M2026120070
+END:VEVENT
+BEGIN:VEVENT
+UID:e221b82014@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:제13회 대한민국 편입학 박람회
+LOCATION:코엑스 컨퍼런스룸E 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c13%ed%9a%8c-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ed%8e%b8%ec%9e%85%ed%95%99-%eb%b0%95%eb%9e%8c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:e8f8331bbe@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 제2회 충청권 우수중소기업 & 로컬푸드박람회
+LOCATION:대전컨벤션센터 109호+110호+111호+112호\, 로비
+URL:http://www.dcckorea.or.kr/event/view.do?id=5499&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e15c6ecb12@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 히어로 락 페스티벌 - 인천
+LOCATION:송도컨벤시아 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00016743&eventCd=E202612017
+END:VEVENT
+BEGIN:VEVENT
+UID:e4a387bf60@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:제 13회 아트 글로벌&경남
+LOCATION:창원컨벤션센터 2+3전시장 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=15659
+END:VEVENT
+BEGIN:VEVENT
+UID:e955d3fa9d@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:Beaver Rocks 인디게임 & 컬처 페스티벌
+LOCATION:세텍 제1전시실\, 제2전시실 서울특별시 강남구 남부순환로 3104
+URL:https://www.setec.or.kr/front/schedule/view.do?sIdx=2264
+END:VEVENT
+BEGIN:VEVENT
+UID:ed96a08b2f@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261226
+SUMMARY:제3회 익산 크리스마스 마켓
+LOCATION:전북특별자치도 익산시 중앙로 전북특별자치도 익산시 중앙로 12-151 (중앙동2가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%A0%9C3%ED%9A%8C%20%EC%9D%B5%EC%82%B0%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%20%EB%A7%88%EC%BC%93
+END:VEVENT
+BEGIN:VEVENT
+UID:e862957184@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261228
+SUMMARY:횡성 트윙클 크리스마스가든 축제
+LOCATION:횡성문화체육공원 일원 (부대행사장: 횡성 3·1공원) 강원특별자치도 횡성군 횡성읍 문예로 75 횡성문화체육공원 일원 (부대행사장: 횡성 3·1공원)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%9A%A1%EC%84%B1%20%ED%8A%B8%EC%9C%99%ED%81%B4%20%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%EA%B0%80%EB%93%A0%20%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:ea5901e66c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270101
+SUMMARY:함평 겨울빛축제
+LOCATION:함평엑스포공원 및 읍 시가지 일원 전남광주통합특별시 함평군 함평읍 곤재로 27 함평엑스포공원 및 읍 시가지 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%95%A8%ED%8F%89%20%EA%B2%A8%EC%9A%B8%EB%B9%9B%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:ece700ec85@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270211
+SUMMARY:온천천 빛축제
+LOCATION:온천천(동래역 하부~수안초등학교 앞) 부산광역시 동래구 온천천로 151 (명륜동) 온천천(동래역 하부~수안초등학교 앞)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%98%A8%EC%B2%9C%EC%B2%9C%20%EB%B9%9B%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e5ebda6797@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:2026 All-in-One 미국 유학 박람회
+LOCATION:코엑스 컨퍼런스룸(남) 3F 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-all-in-one-%eb%af%b8%ea%b5%ad-%ec%9c%a0%ed%95%99-%eb%b0%95%eb%9e%8c%ed%9a%8c-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:ec8686ed73@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:2026년 창의융합 학생과제연구 페스티벌
+LOCATION:경주화백컨벤션센터 3층 컨벤션홀\, 2층 회의실
+URL:https://www.hico.or.kr/events/detail/?idx=7590
+END:VEVENT
+BEGIN:VEVENT
+UID:e0b33a8a99@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:대한테니스협회 테니스스포츠클럽디비전리그 평가회
+LOCATION:대전컨벤션센터 제1전시장 중회의장 107+108호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5638&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ea9c4fa8cf@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:안경투 강연회
+LOCATION:대전컨벤션센터 제1전시장 중회의장 105호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5517&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e2a9b2438d@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:제 23회 싱가폴 유학 박람회
+LOCATION:코엑스 컨퍼런스룸(남) 3F 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c-23%ed%9a%8c-%ec%8b%b1%ea%b0%80%ed%8f%b4-%ec%9c%a0%ed%95%99-%eb%b0%95%eb%9e%8c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:ea53c76d84@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:IDP 수능유학박람회
+LOCATION:코엑스 컨퍼런스룸(남) 3F 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/idp-%ec%88%98%eb%8a%a5%ec%9c%a0%ed%95%99%eb%b0%95%eb%9e%8c%ed%9a%8c-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:ed8f022fc4@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 렙타일페어 in 경주
+LOCATION:경주화백컨벤션센터 1층 전시장
+URL:https://www.hico.or.kr/events/detail/?idx=8177
+END:VEVENT
+BEGIN:VEVENT
+UID:ea5913135e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:2026 제5차 제물포웨이브마켓
+LOCATION:인천광역시 제물포구 월미로 인천광역시 제물포구 월미로 33 (북성동1가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EC%A0%9C5%EC%B0%A8%20%EC%A0%9C%EB%AC%BC%ED%8F%AC%EC%9B%A8%EC%9D%B4%EB%B8%8C%EB%A7%88%EC%BC%93
+END:VEVENT
+BEGIN:VEVENT
+UID:e200172b7e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:문구전 2026 겨울
+LOCATION:경기도 고양시 일산서구 경기도 고양시 일산서구 킨텍스로 217-59 (대화동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%AC%B8%EA%B5%AC%EC%A0%84%202026%20%EA%B2%A8%EC%9A%B8
+END:VEVENT
+BEGIN:VEVENT
+UID:ee220fb840@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:아이니웨딩&혼수박람회
+LOCATION:코엑스 THE PLATZ 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%95%84%ec%9d%b4%eb%8b%88%ec%9b%a8%eb%94%a9%ed%98%bc%ec%88%98%eb%b0%95%eb%9e%8c%ed%9a%8c-4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e7cbdab05b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:웨딩크라우드 웨딩박람회(12월 3차)
+LOCATION:송도컨벤시아 108호\, 109호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00016920&eventCd=M2026120028
+END:VEVENT
+BEGIN:VEVENT
+UID:e3c90897bd@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261228
+SUMMARY:한강페스티벌
+LOCATION:여의도한강공원 서울시 영등포구 여의도동 8 여의도한강공원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%95%9C%EA%B0%95%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C
+END:VEVENT
+BEGIN:VEVENT
+UID:eab0611acb@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261222
+SUMMARY:2026 PM Business Academy
+LOCATION:송도컨벤시아 VIP(G)\, 그랜드 A\, 그랜드 B 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00014874&eventCd=M2026120001
+END:VEVENT
+BEGIN:VEVENT
+UID:eb1d8c7b06@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261223
+SUMMARY:드론영상촬영 경진대회
+LOCATION:대전컨벤션센터 제1전시장 중회의실 204+205호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5644&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ec415c7865@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261223
+SUMMARY:재정지원 일자리사업 성과평가
+LOCATION:대전컨벤션센터 제1전시장 컨퍼런스홀 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5632&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ef8c4d2956@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261224
+SUMMARY:2026 한국소프트웨어종합학술대회(KSC2026)
+LOCATION:경주화백컨벤션센터 101~106 · 전시장 Hall 1·2 · 야외전시장 · 201~206 · S207·S208 · 300A~C · 1층 회의 
+URL:https://www.hico.or.kr/events/detail/?idx=7304
+END:VEVENT
+BEGIN:VEVENT
+UID:e1313c40f1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:쎈 엄마 토크쇼(12월 22일)
+LOCATION:송도컨벤시아 111호\, 113호\, 114호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017136&eventCd=M2026120058
+END:VEVENT
+BEGIN:VEVENT
+UID:e75e46161a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:TYM Future Drive 2026
+LOCATION:대전컨벤션센터 제1전시장 그랜드볼룸 201호
+URL:http://www.dcckorea.or.kr/event/view.do?id=4408&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ea668c72aa@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261224
+SUMMARY:2026 소공인 페스타
+LOCATION:서울특별시 강남구 남부순환로 서울특별시 강남구 남부순환로 3104 (대치동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EC%86%8C%EA%B3%B5%EC%9D%B8%20%ED%8E%98%EC%8A%A4%ED%83%80
+END:VEVENT
+BEGIN:VEVENT
+UID:e0b10db1f1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261225
+SUMMARY:설맞이 명절선물전
+LOCATION:코엑스 Hall B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%84%a4%eb%a7%9e%ec%9d%b4-%eb%aa%85%ec%a0%88%ec%84%a0%eb%ac%bc%ec%a0%84-4/
+END:VEVENT
+BEGIN:VEVENT
+UID:ea1bc5caf2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:2026 과학영재교육 페스티벌
+LOCATION:서울특별시 강남구 테헤란로7길 서울특별시 강남구 테헤란로7길 22 (역삼동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2026%20%EA%B3%BC%ED%95%99%EC%98%81%EC%9E%AC%EA%B5%90%EC%9C%A1%20%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C
+END:VEVENT
+BEGIN:VEVENT
+UID:e4f2f1fd5e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:대전심리지원포럼
+LOCATION:대전컨벤션센터 제1전시장 중회의장 101+102호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5510&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ea2e7e757a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:세바여X김종국 공연
+LOCATION:송도컨벤시아 VIP(112)\, 프리미어 A\, 프리미어 B 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017374&eventCd=M2026120115
+END:VEVENT
+BEGIN:VEVENT
+UID:e7b25964ee@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026서울아트쇼
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026%ec%84%9c%ec%9a%b8%ec%95%84%ed%8a%b8%ec%87%bc/
+END:VEVENT
+BEGIN:VEVENT
+UID:e6111f1f5f@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20270214
+SUMMARY:2027 코리아그랜드세일
+LOCATION:서울특별시 중구 명동길 서울특별시 중구 명동길 14 (명동2가)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2027%20%EC%BD%94%EB%A6%AC%EC%95%84%EA%B7%B8%EB%9E%9C%EB%93%9C%EC%84%B8%EC%9D%BC
+END:VEVENT
+BEGIN:VEVENT
+UID:ef291fd12c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20270302
+SUMMARY:2026 송도상상체험 키즈월드
+LOCATION:송도컨벤시아 Hall 1 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00015684&eventCd=E202612005
+END:VEVENT
+BEGIN:VEVENT
+UID:e5adec78e5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 경주 크리스마스페어
+LOCATION:경주화백컨벤션센터 1층 전시장
+URL:https://www.hico.or.kr/events/detail/?idx=8171
+END:VEVENT
+BEGIN:VEVENT
+UID:e2366c58b2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 창원가구쇼2
+LOCATION:창원컨벤션센터 1+2+3전시장 경상남도 창원시 성산구 원이대로 362
+URL:https://www.ceco.co.kr/bbx/board.php?bx_table=01_01&wr_id=15660
+END:VEVENT
+BEGIN:VEVENT
+UID:e2ec7dbbec@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:대천겨울바다사랑축제
+LOCATION:보령머드테마파크\, 머드광장 충청남도 보령시 고잠2길 55 (신흑동) 보령머드테마파크\, 머드광장
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%8C%80%EC%B2%9C%EA%B2%A8%EC%9A%B8%EB%B0%94%EB%8B%A4%EC%82%AC%EB%9E%91%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e933bfa202@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:서울일러스트레이션페어V.22
+LOCATION:코엑스 Hall C 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%84%9c%ec%9a%b8%ec%9d%bc%eb%9f%ac%ec%8a%a4%ed%8a%b8%eb%a0%88%ec%9d%b4%ec%85%98%ed%8e%98%ec%96%b4v-22/
+END:VEVENT
+BEGIN:VEVENT
+UID:e4ecfe03da@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:업라이징 페스타 Vol.2
+LOCATION:코엑스 THE PLATZ 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%97%85%eb%9d%bc%ec%9d%b4%ec%a7%95-%ed%8e%98%ec%8a%a4%ed%83%80-vol-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:ed72364ad9@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261228
+SUMMARY:울산 성남동 눈꽃축제
+LOCATION:젊음의거리 일원 울산광역시 중구 젊음의거리 15 (성남동) 젊음의거리 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%9A%B8%EC%82%B0%20%EC%84%B1%EB%82%A8%EB%8F%99%20%EB%88%88%EA%BD%83%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e413bf17e1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20270104
+SUMMARY:수성빛예술제
+LOCATION:수성못 대구광역시 수성구 무학로 112 (두산동) 수성못
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%88%98%EC%84%B1%EB%B9%9B%EC%98%88%EC%88%A0%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e9edb980b0@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20270210
+SUMMARY:포천백운계곡 동장군축제
+LOCATION:백운계곡관광단지 경기도 포천시 이동면 포화로 259 백운계곡관광단지
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%8F%AC%EC%B2%9C%EB%B0%B1%EC%9A%B4%EA%B3%84%EA%B3%A1%20%EB%8F%99%EC%9E%A5%EA%B5%B0%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:ed243a47da@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:2026 〈팬텀싱어 페스티벌〉- 인천
+LOCATION:송도컨벤시아 Hall 4 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017392&eventCd=E202612023
+END:VEVENT
+BEGIN:VEVENT
+UID:ee51524f78@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:세바여X오케스트라\, 가수 펀치 공연
+LOCATION:송도컨벤시아 VIP(112)\, 프리미어 A 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017400&eventCd=M2026120127
+END:VEVENT
+BEGIN:VEVENT
+UID:e5c9286fb4@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:FWI 세계프로복싱 랭킹전
+LOCATION:세텍 제1전시실 서울특별시 강남구 남부순환로 3104
+URL:https://www.setec.or.kr/front/schedule/view.do?sIdx=2323
+END:VEVENT
+BEGIN:VEVENT
+UID:e74bcf6e11@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261227
+SUMMARY:2026 코리아 뮤직 위드 클래식 [더 케이마스터] - 2026-27 박서진 전국투어 콘서트
+LOCATION:코엑스 Hall D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ec%bd%94%eb%a6%ac%ec%95%84-%eb%ae%a4%ec%a7%81-%ec%9c%84%eb%93%9c-%ed%81%b4%eb%9e%98%ec%8b%9d-%eb%8d%94-%ec%bc%80%ec%9d%b4%eb%a7%88%ec%8a%a4%ed%84%b0-2026-27-%eb%b0%95%ec%84%9c%ec%a7%84/
+END:VEVENT
+BEGIN:VEVENT
+UID:eec3ce4fd8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261228
+SUMMARY:부천대장 이편한세상 사전 소규모박람회 (가칭)
+LOCATION:송도컨벤시아 113호\, 114호\, 115호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017452&eventCd=M2026120151
+END:VEVENT
+BEGIN:VEVENT
+UID:ebb4583bd2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261228
+SUMMARY:비템포 코리아 2026
+LOCATION:킨텍스 전시홀 7\, 전시홀 8 경기도 고양시 일산서구 킨텍스로 217-60
+URL:https://www.kintex.com/web/ko/event/view.do?seq=26101305
+END:VEVENT
+BEGIN:VEVENT
+UID:e29b8d8052@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261228
+SUMMARY:제99회 국제친선을 위한 세계아동미술전시회
+LOCATION:킨텍스 전시홀 6A 경기도 고양시 일산서구 킨텍스로 217-60
+URL:https://www.kintex.com/web/ko/event/view.do?seq=26111207
+END:VEVENT
+BEGIN:VEVENT
+UID:e0d667a97f@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2026 조용필 콘서트
+LOCATION:대전컨벤션센터 제2전시장 1-4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=3391&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:eea9b42932@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:2026 X-MAS SUDDENLY FESTA - 인천
+LOCATION:송도컨벤시아 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017393&eventCd=E202612023
+END:VEVENT
+BEGIN:VEVENT
+UID:e7415409b3@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:HY 유학박람회
+LOCATION:코엑스 컨퍼런스 307호 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/hy-%ec%9c%a0%ed%95%99%eb%b0%95%eb%9e%8c%ed%9a%8c-5/
+END:VEVENT
+BEGIN:VEVENT
+UID:ecbbafebb2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261228
+SUMMARY:웨딩박람회(웨딩크라우드)_261226
+LOCATION:대전컨벤션센터 제1전시장 중회의장 101+102호
+URL:http://www.dcckorea.or.kr/event/view.do?id=3929&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e9170336d2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261230
+SUMMARY:제2회 서울 가구·인테리어 박람회
+LOCATION:세텍 제2전시실\, 제3전시실 서울특별시 강남구 남부순환로 3104
+URL:https://www.setec.or.kr/front/schedule/view.do?sIdx=2297
+END:VEVENT
+BEGIN:VEVENT
+UID:edab6ccd60@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:2026 코리아 뮤직 위드 클래식 [더 케이마스터] - 2026-27 백지영 전국투어 콘서트
+LOCATION:코엑스 Hall D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ec%bd%94%eb%a6%ac%ec%95%84-%eb%ae%a4%ec%a7%81-%ec%9c%84%eb%93%9c-%ed%81%b4%eb%9e%98%ec%8b%9d-%eb%8d%94-%ec%bc%80%ec%9d%b4%eb%a7%88%ec%8a%a4%ed%84%b0-2026-27-%eb%b0%b1%ec%a7%80%ec%98%81/
+END:VEVENT
+BEGIN:VEVENT
+UID:e08973b26e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261230
+SUMMARY:2027 구정 명절 선물 박람회
+LOCATION:세텍 제1전시실\, 제2전시실 서울특별시 강남구 남부순환로 3104
+URL:https://www.setec.or.kr/front/schedule/view.do?sIdx=2296
+END:VEVENT
+BEGIN:VEVENT
+UID:e046d0fc14@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261230
+SUMMARY:첨단분야 혁신융합대학사업 종합평가
+LOCATION:대전컨벤션센터 206호\, 207호\, 208호\, 209호\, 211호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5509&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e4c5c4c213@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:2026년 디아랩서비스 결산회의
+LOCATION:대전컨벤션센터 제1전시장 중회의실 204호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5619&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e3cc5ad0d8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:제4회 겨울엔 양평
+LOCATION:경기도 양평군 양평읍 경기도 양평군 양평읍 양평시장길 11-1
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%A0%9C4%ED%9A%8C%20%EA%B2%A8%EC%9A%B8%EC%97%94%20%EC%96%91%ED%8F%89
+END:VEVENT
+BEGIN:VEVENT
+UID:e4c244b53c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:GUMMY Tour Concert 2026 〈LOVE〉 -인천
+LOCATION:송도컨벤시아 Hall 4 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017200&eventCd=E202612020
+END:VEVENT
+BEGIN:VEVENT
+UID:eb22d4e6ab@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:2026 코리아 뮤직 위드 클래식 [더 케이마스터] - 2026-27 엠씨더맥스 이수 콘서트
+LOCATION:코엑스 Hall D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2026-%ec%bd%94%eb%a6%ac%ec%95%84-%eb%ae%a4%ec%a7%81-%ec%9c%84%eb%93%9c-%ed%81%b4%eb%9e%98%ec%8b%9d-%eb%8d%94-%ec%bc%80%ec%9d%b4%eb%a7%88%ec%8a%a4%ed%84%b0-2026-27-%ec%97%a0%ec%94%a8%eb%8d%94/
+END:VEVENT
+BEGIN:VEVENT
+UID:ebfc0c1f12@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:간절곶 해맞이
+LOCATION:간절곶 울산광역시 울주군 서생면 대송리 간절곶
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B0%84%EC%A0%88%EA%B3%B6%20%ED%95%B4%EB%A7%9E%EC%9D%B4
+END:VEVENT
+BEGIN:VEVENT
+UID:e276fbe3d6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:서천 마량진항 해넘이 해돋이 행사
+LOCATION:충청남도 서천군 서면 충청남도 서천군 서면 서인로 58
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%84%9C%EC%B2%9C%20%EB%A7%88%EB%9F%89%EC%A7%84%ED%95%AD%20%ED%95%B4%EB%84%98%EC%9D%B4%20%ED%95%B4%EB%8F%8B%EC%9D%B4%20%ED%96%89%EC%82%AC
+END:VEVENT
+BEGIN:VEVENT
+UID:eb1e79633e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:정미년 해맞이 행사 with 주문진 도깨비 불꽃 축제
+LOCATION:주문진 도깨비 방파제\, 경포해변\, 정동진 모래시계공원 강원특별자치도 강릉시 경포로 515 (안현동) 주문진 도깨비 방파제\, 경포해변\, 정동진 모래시계공원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%A0%95%EB%AF%B8%EB%85%84%20%ED%95%B4%EB%A7%9E%EC%9D%B4%20%ED%96%89%EC%82%AC%20with%20%EC%A3%BC%EB%AC%B8%EC%A7%84%20%EB%8F%84%EA%B9%A8%EB%B9%84%20%EB%B6%88%EA%BD%83%20%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:eeea7d0aa9@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:카운트다운 부산
+LOCATION:광안리해수욕장 일원 부산광역시 수영구 광안해변로 219 (광안동) 광안리해수욕장 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%B9%B4%EC%9A%B4%ED%8A%B8%EB%8B%A4%EC%9A%B4%20%EB%B6%80%EC%82%B0
+END:VEVENT
+BEGIN:VEVENT
+UID:ed25463b19@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:2027 선양 맨몸마라톤
+LOCATION:대전광역시 유성구 대덕대로 대전광역시 유성구 대덕대로 480 (도룡동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=2027%20%EC%84%A0%EC%96%91%20%EB%A7%A8%EB%AA%B8%EB%A7%88%EB%9D%BC%ED%86%A4
+END:VEVENT
+BEGIN:VEVENT
+UID:ee42a305f2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270201
+SUMMARY:평창송어축제
+LOCATION:강원특별자치도 평창군 진부면 강원특별자치도 평창군 진부면 경강로 3562
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%ED%8F%89%EC%B0%BD%EC%86%A1%EC%96%B4%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:ed1b695427@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270108
+SUMMARY:2026년 대학부설 과학영재교육원 사사연구과정 성과발표대회
+LOCATION:대전컨벤션센터 제1전시장 중회의장 105호\, 제1전시장 중회의장 106호\, 제1전시장 중회의장 107호\, 제1전시장 중회의장 108...
+URL:http://www.dcckorea.or.kr/event/view.do?id=5504&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:eebdf822f0@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270110
+SUMMARY:CES 2027
+LOCATION:Las Vegas\, 미국
+URL:https://www.ces.tech/
+END:VEVENT
+BEGIN:VEVENT
+UID:e06c1e1089@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:한국농아인협회 임시대의원총회
+LOCATION:대전컨벤션센터 제1전시장 컨퍼런스홀 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5643&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e07167b7c8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:K-뉴딜 L.L.M Academy
+LOCATION:대전컨벤션센터 제1전시장 소회의실 207+208호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5666&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e856089a7c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:NST 융합연구단 이차전지 BDX
+LOCATION:대전컨벤션센터 제1전시장 101호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5651&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e334ed8045@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:2027 조용필&위대한탄생 콘서트
+LOCATION:송도컨벤시아 Hall 2\, Hall 3\, Hall 4 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017440&eventCd=E202701011
+END:VEVENT
+BEGIN:VEVENT
+UID:e5ab71f036@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:니오라 레전드그룹 리저널 이벤트
+LOCATION:대전컨벤션센터 제1전시장 컨퍼런스홀 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5432&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e8393438b6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:별별우주체험
+LOCATION:대전컨벤션센터 제1전시장 중회의장 106호\, 제1전시장 중회의장 107+108호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5673&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e3e8d526c0@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:암웨이프리덤 OSR 2027 (1월)
+LOCATION:송도컨벤시아 VIP(G)\, 그랜드 A\, 그랜드 B 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017050&eventCd=M2027010012
+END:VEVENT
+BEGIN:VEVENT
+UID:eb7d98da8a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:웨딩크라우드 웨딩박람회(1월 1차)
+LOCATION:송도컨벤시아 108호\, 109호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017157&eventCd=M2027010017
+END:VEVENT
+BEGIN:VEVENT
+UID:ed8fb7eaee@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:edm세계유학박람회
+LOCATION:코엑스 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/edm%ec%84%b8%ea%b3%84%ec%9c%a0%ed%95%99%eb%b0%95%eb%9e%8c%ed%9a%8c-5/
+END:VEVENT
+BEGIN:VEVENT
+UID:e29d43fd12@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270201
+SUMMARY:얼음나라화천 산천어축제
+LOCATION:메인 축제장 - 화천천 강원특별자치도 화천군 화천읍 산천어길 79 메인 축제장 - 화천천
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%96%BC%EC%9D%8C%EB%82%98%EB%9D%BC%ED%99%94%EC%B2%9C%20%EC%82%B0%EC%B2%9C%EC%96%B4%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e7be6269bd@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:대한민국 이륜차 정비 협회 창립총회
+LOCATION:대전컨벤션센터 제1전시장 컨퍼런스홀 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5628&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ef1dc46301@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270116
+SUMMARY:2026 대학혁신포럼
+LOCATION:대전컨벤션센터 109호+110호+111호+112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=4974&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ebfe9738bb@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270118
+SUMMARY:2027 맘스홀릭베이비 페어
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%eb%a7%98%ec%8a%a4%ed%99%80%eb%a6%ad%eb%b2%a0%ec%9d%b4%eb%b9%84-%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:ef220f651e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270125
+SUMMARY:코리아보드게임즈 패밀리 파크 2027
+LOCATION:킨텍스 전시홀 10A 경기도 고양시 일산서구 킨텍스로 217-60
+URL:https://www.kintex.com/web/ko/event/view.do?seq=26091610
+END:VEVENT
+BEGIN:VEVENT
+UID:e45b4bfef3@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:2027 전국 주산과암산 대회
+LOCATION:대전컨벤션센터 제1전시장 그랜드볼룸 201+202호\, 제1전시장 중회의실 204호
+URL:http://www.dcckorea.or.kr/event/view.do?id=4283&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:eae8e13677@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:월드패밀리 클럽 쇼 (1월)
+LOCATION:송도컨벤시아 201호\, 202호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017185&eventCd=M2027010021
+END:VEVENT
+BEGIN:VEVENT
+UID:ee95c90349@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:웨딩크라우드 웨딩박람회(1월 2차)
+LOCATION:송도컨벤시아 108호\, 109호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017158&eventCd=M2027010018
+END:VEVENT
+BEGIN:VEVENT
+UID:e5abfc7d0e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270215
+SUMMARY:철원 한탄강 얼음트레킹 축제
+LOCATION:철원 한탄강 물윗길트레킹 코스 일원 강원특별자치도 철원군 동송읍 장흥리 725 철원 한탄강 물윗길트레킹 코스 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%B2%A0%EC%9B%90%20%ED%95%9C%ED%83%84%EA%B0%95%20%EC%96%BC%EC%9D%8C%ED%8A%B8%EB%A0%88%ED%82%B9%20%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:ed97680f3b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:2027 로어그릿 송도
+LOCATION:송도컨벤시아 Hall 3\, Hall 4 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017489&eventCd=E202701012
+END:VEVENT
+BEGIN:VEVENT
+UID:e40e8d1b76@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270123
+SUMMARY:2027 호텔페어
+LOCATION:코엑스 Hall D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%ed%98%b8%ed%85%94%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:eb7168406b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270125
+SUMMARY:겨울공주 군밤축제
+LOCATION:공주금강신관공원 및 미르섬 충청남도 공주시 금벽로 368 (신관동) 공주금강신관공원 및 미르섬
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EA%B2%A8%EC%9A%B8%EA%B3%B5%EC%A3%BC%20%EA%B5%B0%EB%B0%A4%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e91879b9f8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270125
+SUMMARY:2027 대한민국 조경*정원 박람회
+LOCATION:코엑스 Hall B1 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ec%a1%b0%ea%b2%bd%ec%a0%95%ec%9b%90-%eb%b0%95%eb%9e%8c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:e111c0be76@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270125
+SUMMARY:2027 하우징브랜드페어/서울 툴&세이프티쇼
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%ed%95%98%ec%9a%b0%ec%a7%95%eb%b8%8c%eb%9e%9c%eb%93%9c%ed%8e%98%ec%96%b4-%ec%84%9c%ec%9a%b8-%ed%88%b4%ec%84%b8%ec%9d%b4%ed%94%84%ed%8b%b0%ec%87%bc/
+END:VEVENT
+BEGIN:VEVENT
+UID:e3a3bfd0b4@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270125
+SUMMARY:월드 아트페스타
+LOCATION:코엑스 Hall C 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%9b%94%eb%93%9c-%ec%95%84%ed%8a%b8%ed%8e%98%ec%8a%a4%ed%83%80/
+END:VEVENT
+BEGIN:VEVENT
+UID:e17d71fbbc@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270125
+SUMMARY:제11회 서울 건강산업 박람회
+LOCATION:코엑스 Hall B2 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c11%ed%9a%8c-%ec%84%9c%ec%9a%b8-%ea%b1%b4%ea%b0%95%ec%82%b0%ec%97%85-%eb%b0%95%eb%9e%8c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:edc74679c7@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270124
+SUMMARY:우성명헌 배포전2: 근하신년
+LOCATION:대전컨벤션센터 제1전시장 그랜드볼룸 202호
+URL:http://www.dcckorea.or.kr/event/view.do?id=4851&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:eb49976fbe@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:상주곶감축제
+LOCATION:태평성대 경상감영공원 경상북도 상주시 삼백로 323 (복룡동) 태평성대 경상감영공원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%83%81%EC%A3%BC%EA%B3%B6%EA%B0%90%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e8b23e30a1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:영동곶감축제
+LOCATION:영동천 하상주차장 일원 충청북도 영동군 영동읍 영동천2길 1 영동천 하상주차장 일원
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EC%98%81%EB%8F%99%EA%B3%B6%EA%B0%90%EC%B6%95%EC%A0%9C
+END:VEVENT
+BEGIN:VEVENT
+UID:e59dd57f37@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:인천웨딩박람회(1월)
+LOCATION:송도컨벤시아 207호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017287&eventCd=M2027010025
+END:VEVENT
+BEGIN:VEVENT
+UID:e02081c82c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:힐스테이트 가장 더 퍼스트 1차입주박람회
+LOCATION:대전컨벤션센터 109호+110호+111호+112호\, 로비
+URL:http://www.dcckorea.or.kr/event/view.do?id=5584&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e2d146aa54@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:뮤지컬&캐롤OST 콘서트
+LOCATION:대전컨벤션센터 제1전시장 컨퍼런스홀 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5682&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e0855f0e38@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:웨딩크라우드 웨딩박람회(1월 3차)
+LOCATION:송도컨벤시아 108호\, 109호 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017159&eventCd=M2027010019
+END:VEVENT
+BEGIN:VEVENT
+UID:e63d7baa4c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270125
+SUMMARY:제52회 호주유학박람회
+LOCATION:코엑스 컨퍼런스룸(남) 4층\, 402호 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c52%ed%9a%8c-%ed%98%b8%ec%a3%bc%ec%9c%a0%ed%95%99%eb%b0%95%eb%9e%8c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:e8e5f6ad45@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:2027 개원및경영정보박람회&컨퍼런스
+LOCATION:코엑스 Hall D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%ea%b0%9c%ec%9b%90%eb%b0%8f%ea%b2%bd%ec%98%81%ec%a0%95%eb%b3%b4%eb%b0%95%eb%9e%8c%ed%9a%8c%ec%bb%a8%ed%8d%bc%eb%9f%b0%ec%8a%a4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e9baee65e1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:유성구체스연맹 회장배 올림피아드 대회 (가칭)
+LOCATION:대전컨벤션센터 제1전시장 중회의장 105+106호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5659&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e1f62abeb5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270130
+SUMMARY:2027 대한민국 교육박람회
+LOCATION:코엑스 Hall A\, B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ea%b5%90%ec%9c%a1%eb%b0%95%eb%9e%8c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:ecb456364b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270201
+SUMMARY:제16회 서울국제조각페스타2027
+LOCATION:코엑스 Hall C 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c16%ed%9a%8c-%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ec%a1%b0%ea%b0%81%ed%8e%98%ec%8a%a4%ed%83%802027/
+END:VEVENT
+BEGIN:VEVENT
+UID:e4fd948525@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270201
+SUMMARY:K-일러스트레이션페어 서울 2027
+LOCATION:코엑스 Hall D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/k-%ec%9d%bc%eb%9f%ac%ec%8a%a4%ed%8a%b8%eb%a0%88%ec%9d%b4%ec%85%98%ed%8e%98%ec%96%b4-%ec%84%9c%ec%9a%b8-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:e46fa67e73@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270201
+SUMMARY:2027 인천 고카프
+LOCATION:송도컨벤시아 Hall 3\, Hall 4 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00016610&eventCd=E202702004
+END:VEVENT
+BEGIN:VEVENT
+UID:ec4e25aa8a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270201
+SUMMARY:2027 케이펫페어 대전
+LOCATION:대전컨벤션센터 1홀+2홀+3홀+4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5048&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ed1e20afa6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270201
+SUMMARY:도마포레나해모로 입주박람회
+LOCATION:대전컨벤션센터 109호+110호+111호+112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5035&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ebacddb4a7@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270205
+SUMMARY:일렉스 코리아
+LOCATION:코엑스 Hall A\, Hall B1 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%9d%bc%eb%a0%89%ec%8a%a4-%ec%bd%94%eb%a6%ac%ec%95%84-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:e91d197c34@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270205
+SUMMARY:코리아 스마트 그리드 엑스포
+LOCATION:코엑스 Hall A\, B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%bd%94%eb%a6%ac%ec%95%84-%ec%8a%a4%eb%a7%88%ed%8a%b8-%ea%b7%b8%eb%a6%ac%eb%93%9c-%ec%97%91%ec%8a%a4%ed%8f%ac/
+END:VEVENT
+BEGIN:VEVENT
+UID:e3797d85a0@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270215
+SUMMARY:2027 대전맘아랑베이비페어
+LOCATION:대전컨벤션센터 1홀+2홀+3홀+4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5049&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e7731cb1d1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270214
+SUMMARY:2027년 대한요로생식기감염학회 동계워크샵
+LOCATION:대전컨벤션센터 제1전시장 중회의장 103+104호\, 제1전시장 중회의장 107+108호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5503&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ee8e60656c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270215
+SUMMARY:웨딩박람회
+LOCATION:대전컨벤션센터 제1전시장 중회의장 101호\, 제1전시장 중회의장 102호
+URL:http://www.dcckorea.or.kr/event/view.do?id=4550&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:efc6d33fb9@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270215
+SUMMARY:웨딩크라우드 웨딩박람회(20270213)
+LOCATION:대전컨벤션센터 제1전시장 중회의장 105+106호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5260&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e1cc6df9a6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270220
+SUMMARY:세미콘 코리아 2027
+LOCATION:코엑스 전관 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/semicon-korea-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:e999bff4a0@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270222
+SUMMARY:2027대전가구쇼(시즌1)
+LOCATION:대전컨벤션센터 1홀+2홀+3홀+4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5050&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ea98465e4e@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270222
+SUMMARY:집집 in 대전
+LOCATION:대전컨벤션센터 109호\, 110호\, 111호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5039&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:eb6d766fc0@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:한남피부과학회
+LOCATION:대전컨벤션센터 제1전시장 그랜드볼룸 201호\, 제1전시장 그랜드볼룸 202호
+URL:http://www.dcckorea.or.kr/event/view.do?id=4749&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e55680ee47@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270308
+SUMMARY:웨딩박람회
+LOCATION:대전컨벤션센터 제1전시장 중회의장 101호\, 제1전시장 중회의장 105호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5011&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e944d87cb3@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270228
+SUMMARY:제32회 서울리빙디자인페어
+LOCATION:코엑스 전관 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c32%ed%9a%8c-%ec%84%9c%ec%9a%b8%eb%a6%ac%eb%b9%99%eb%94%94%ec%9e%90%ec%9d%b8%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:e77ad0c943@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270301
+SUMMARY:2027 대전밀리언쇼
+LOCATION:대전컨벤션센터 1홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5051&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e9881c7f0b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270301
+SUMMARY:파충류동반자
+LOCATION:대전컨벤션센터 109호+110호+111호+112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5040&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ee564b362c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:2027년 전국 주산암산 경기대회
+LOCATION:대전컨벤션센터 201호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5340&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e3151b49c2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270301
+SUMMARY:웨딩크라우드 웨딩박람회(20270227)
+LOCATION:대전컨벤션센터 제1전시장 중회의장 101+102호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5261&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e1b4c792bf@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270305
+SUMMARY:MWC Barcelona 2027
+LOCATION:Fira Gran Via\, Barcelona\, 스페인
+URL:https://www.mwcbarcelona.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e18d58ef18@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:계룡 펠리피아 공식 입주박람회
+LOCATION:대전컨벤션센터 1홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5596&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e156d9b5d4@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270308
+SUMMARY:웨딩크라우드 웨딩박람회(20270306)
+LOCATION:대전컨벤션센터 제1전시장 중회의장 103+104호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5282&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e62958f008@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270313
+SUMMARY:인터배터리 2027
+LOCATION:코엑스 전관 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%9d%b8%ed%84%b0%eb%b0%b0%ed%84%b0%eb%a6%ac-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:e9ad421d3f@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270315
+SUMMARY:2027 더골프쇼 in 대전 with 파크골프
+LOCATION:대전컨벤션센터 109호~111호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5639&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ed15eeccd7@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270315
+SUMMARY:쌍용 더 플래티넘 네이처 공식 입주박람회
+LOCATION:대전컨벤션센터 109호+110호+111호+112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5595&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:eb79b44eaa@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270315
+SUMMARY:힐스테이트 가장 더퍼스트 2차 입주박람회
+LOCATION:대전컨벤션센터 1홀\, 2홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5585&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e1bcd1051d@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270319
+SUMMARY:ITB Berlin 2027
+LOCATION:Messe Berlin\, Berlin\, 독일
+URL:https://www.itb.com/en/
+END:VEVENT
+BEGIN:VEVENT
+UID:e327ec862b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270321
+SUMMARY:제15회 제일창업박람회 IN 대전
+LOCATION:대전컨벤션센터 3홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5069&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e7b096c78c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270321
+SUMMARY:GS25 상품전략공유회
+LOCATION:대전컨벤션센터 109호\, 110호\, 111호\, 112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5588&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e2a0cd05b1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270322
+SUMMARY:제42회 국제 의료기기 및 병원설비 전시회
+LOCATION:코엑스 전관 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c42%ed%9a%8c-%ea%b5%ad%ec%a0%9c-%ec%9d%98%eb%a3%8c%ea%b8%b0%ea%b8%b0-%eb%b0%8f-%eb%b3%91%ec%9b%90%ec%84%a4%eb%b9%84-%ec%a0%84%ec%8b%9c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:e0164bfd3d@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:웨딩크라우드 웨딩박람회(20270320)
+LOCATION:대전컨벤션센터 제1전시장 중회의장 101+102호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5262&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e3bd074301@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:힐스테이트 도안리버파크 2단지 입주박람회(1차)
+LOCATION:대전컨벤션센터 1홀+2홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5046&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ea8ef39f69@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:2027 서울국제스포츠레저산업전
+LOCATION:코엑스 Hall A\, B\, C 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ec%8a%a4%ed%8f%ac%ec%b8%a0%eb%a0%88%ec%a0%80%ec%82%b0%ec%97%85%ec%a0%84/
+END:VEVENT
+BEGIN:VEVENT
+UID:ee62050a70@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:대전 쌍용더플래티넘 입주박람회
+LOCATION:대전컨벤션센터 109호+110호+111호+112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5591&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ece82a61a1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270403
+SUMMARY:한국분말재료학회 2027 춘계학술대회
+LOCATION:경주화백컨벤션센터 201~206 · S207·S208 · 300A~C · 2층 회의 라운지 · 210 · VIP 301 · VIP 302
+URL:https://www.hico.or.kr/events/detail/?idx=6939
+END:VEVENT
+BEGIN:VEVENT
+UID:ed614253c7@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270404
+SUMMARY:The 5th Iconicity Seminar
+LOCATION:대전컨벤션센터 제2전시장 중회의실 301호
+URL:http://www.dcckorea.or.kr/event/view.do?id=4713&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e9faa5ccc6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270405
+SUMMARY:문화자이SKVIEW 입주박람회
+LOCATION:대전컨벤션센터 1홀\, 2홀\, 3홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5036&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ebd0de2254@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270405
+SUMMARY:제51회 베페 베이비페어
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c51%ed%9a%8c-%eb%b2%a0%ed%8e%98-%eb%b2%a0%ec%9d%b4%eb%b9%84%ed%8e%98%ec%96%b4/
+END:VEVENT
+BEGIN:VEVENT
+UID:ef7feaaea8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270405
+SUMMARY:오토에코카케어디테일링페스티벌(전국자동차외장관리기능경기대회)
+LOCATION:대전컨벤션센터 109호+110호+111호+112호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5042&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ebad67aa5a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270409
+SUMMARY:Bologna Children's Book Fair 2027
+LOCATION:Bologna\, 이탈리아
+URL:https://www.bolognachildrensbookfair.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:e9bc3b2922@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270409
+SUMMARY:HANNOVER MESSE 2027
+LOCATION:Hannover\, 독일
+URL:https://www.hannovermesse.de/en/
+END:VEVENT
+BEGIN:VEVENT
+UID:e77fd02132@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270412
+SUMMARY:힐스테이트 도안리버파크 1단지 입주박람회
+LOCATION:대전컨벤션센터 1홀+2홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5037&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e2992f8eb3@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270411
+SUMMARY:2027 라이온스클럽 356-E 지구 연차대회
+LOCATION:경주화백컨벤션센터 201\, 202\, 203 · S207·S208 · 300A~C · 2층 회의 라운지 · VIP 301 · VIP 302
+URL:https://www.hico.or.kr/events/detail/?idx=7666
+END:VEVENT
+BEGIN:VEVENT
+UID:eb8b47b4d8@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:궁디팡팡 캣페스타
+LOCATION:대전컨벤션센터 3~4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5052&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e09b4ac905@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:웨딩크라우드 웨딩박람회(20270410)
+LOCATION:대전컨벤션센터 제1전시장 중회의실 204+205호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5263&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ec49ae9fb9@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270417
+SUMMARY:제14회국제야금.금속가공및열처리.공업로설비산업전시회
+LOCATION:송도컨벤시아 인천광역시 연수구 센트럴로 123
+URL:https://www.songdoconvensia.com/page/schedule.do?ac=view&addNo=ADD00017239&eventCd=E202704002
+END:VEVENT
+BEGIN:VEVENT
+UID:e4d47b1b1a@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270418
+SUMMARY:대한민국 맥주박람회 및 드링크서울 2027
+LOCATION:코엑스 Hall B1 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%eb%a7%a5%ec%a3%bc%eb%b0%95%eb%9e%8c%ed%9a%8c-%eb%b0%8f-%eb%93%9c%eb%a7%81%ed%81%ac%ec%84%9c%ec%9a%b8-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:e4debfc126@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270424
+SUMMARY:2027년 봄학술논문발표회 및 제103회 정기총회
+LOCATION:대전컨벤션센터 101호\, 203호\, 102호\, 204호\, 103호\, 205호\, 104호\, 105호\, 206호+207호+208호\, 106호\, 10
+URL:http://www.dcckorea.or.kr/event/view.do?id=5694&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e914ac26c3@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270424
+SUMMARY:한국전자제조산업전x오토모티브월드코리아
+LOCATION:코엑스 Hall D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ed%95%9c%ea%b5%ad%ec%a0%84%ec%9e%90%ec%a0%9c%ec%a1%b0%ec%82%b0%ec%97%85%ec%a0%84x%ec%98%a4%ed%86%a0%eb%aa%a8%ed%8b%b0%eb%b8%8c%ec%9b%94%eb%93%9c%ec%bd%94%eb%a6%ac%ec%95%84/
+END:VEVENT
+BEGIN:VEVENT
+UID:ea32253fde@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270426
+SUMMARY:웨딩크라우드 웨딩박람회(20270424)
+LOCATION:대전컨벤션센터 제1전시장 중회의실 204+205호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5264&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e6bae8fae6@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270426
+SUMMARY:제20회 한밭풍란회 회원전
+LOCATION:대전컨벤션센터 110호
+URL:http://www.dcckorea.or.kr/event/view.do?id=5594&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:eaeb94df46@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270501
+SUMMARY:바이오코리아 2027 국제컨벤션
+LOCATION:코엑스 Hall C 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%eb%b0%94%ec%9d%b4%ec%98%a4%ec%bd%94%eb%a6%ac%ec%95%84-2027-%ea%b5%ad%ec%a0%9c%ec%bb%a8%eb%b2%a4%ec%85%98/
+END:VEVENT
+BEGIN:VEVENT
+UID:eff2443d9b@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270502
+SUMMARY:2027 서울커피엑스포
+LOCATION:코엑스 Hall A\, B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%ec%84%9c%ec%9a%b8%ec%bb%a4%ed%94%bc%ec%97%91%ec%8a%a4%ed%8f%ac/
+END:VEVENT
+BEGIN:VEVENT
+UID:e77a801104@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270509
+SUMMARY:2027 대한신경외과학회 춘계학술대회
+LOCATION:대전컨벤션센터 101~108호\, 201~211호\,301호 등
+URL:http://www.dcckorea.or.kr/event/view.do?id=3692&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e97f406a58@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270509
+SUMMARY:2027 서울머니쇼
+LOCATION:코엑스 Hall B 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%ec%84%9c%ec%9a%b8%eb%a8%b8%eb%8b%88%ec%87%bc/
+END:VEVENT
+BEGIN:VEVENT
+UID:e1f3895458@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270510
+SUMMARY:대전iok베이비&키즈페어
+LOCATION:대전컨벤션센터 1홀+2홀+3홀+4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5070&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:ec85b80965@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270515
+SUMMARY:제35회 국제 방송·미디어·음향·조명 전시회
+LOCATION:코엑스 Hall B1\, C\, D 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%a0%9c35%ed%9a%8c-%ea%b5%ad%ec%a0%9c-%eb%b0%a9%ec%86%a1%c2%b7%eb%af%b8%eb%94%94%ec%96%b4%c2%b7%ec%9d%8c%ed%96%a5%c2%b7%ec%a1%b0%eb%aa%85-%ec%a0%84%ec%8b%9c%ed%9a%8c/
+END:VEVENT
+BEGIN:VEVENT
+UID:ea4cfdd1db@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270517
+SUMMARY:2027 대전건축박람회
+LOCATION:대전컨벤션센터 1홀+2홀+3홀+4홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5060&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:edcd97ee18@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270515
+SUMMARY:2027 베지노믹스-비건페어 인 서울
+LOCATION:코엑스 Hall B2 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%eb%b2%a0%ec%a7%80%eb%85%b8%eb%af%b9%ec%8a%a4-%eb%b9%84%ea%b1%b4%ed%8e%98%ec%96%b4-%ec%9d%b8-%ec%84%9c%ec%9a%b8/
+END:VEVENT
+BEGIN:VEVENT
+UID:e7665a908c@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270515
+SUMMARY:비건·할랄뷰티페어
+LOCATION:서울특별시 강남구 영동대로 서울특별시 강남구 영동대로 513 (삼성동)
+URL:https://korean.visitkorea.or.kr/search/search_list.do?keyword=%EB%B9%84%EA%B1%B4%C2%B7%ED%95%A0%EB%9E%84%EB%B7%B0%ED%8B%B0%ED%8E%98%EC%96%B4
+END:VEVENT
+BEGIN:VEVENT
+UID:e541b9bc54@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270522
+SUMMARY:2027 코스모뷰티서울\, 헬스&뷰티위크(서울국제화장품·미용산업박람회\, 국제건강산업박람회)
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/2027-%ec%bd%94%ec%8a%a4%eb%aa%a8%eb%b7%b0%ed%8b%b0%ec%84%9c%ec%9a%b8-%ed%97%ac%ec%8a%a4%eb%b7%b0%ed%8b%b0%ec%9c%84%ed%81%ac%ec%84%9c%ec%9a%b8%ea%b5%ad%ec%a0%9c%ed%99%94%ec%9e%a5%ed%92%88%c2%b7/
+END:VEVENT
+BEGIN:VEVENT
+UID:efde40dfcd@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270522
+SUMMARY:2027 한국에너지기후변화학회 춘계학술대회
+LOCATION:경주화백컨벤션센터 201~206 · S207·S208 · 2층 회의 라운지 · 210
+URL:https://www.hico.or.kr/events/detail/?idx=7864
+END:VEVENT
+BEGIN:VEVENT
+UID:ed1ab6a345@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270522
+SUMMARY:이초석 목사 대전 전도집회
+LOCATION:대전컨벤션센터 2홀\, 3홀
+URL:http://www.dcckorea.or.kr/event/view.do?id=5660&menuKey=154
+END:VEVENT
+BEGIN:VEVENT
+UID:e0e33d29b5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270529
+SUMMARY:2027 한국자동차공학회 춘계학술대회
+LOCATION:경주화백컨벤션센터 101~106 · 전시장 Hall 1·2 · 야외전시장 · 201~206 · S207·S208 · 300A~C · 1층 회의 
+URL:https://www.hico.or.kr/events/detail/?idx=7216
+END:VEVENT
+BEGIN:VEVENT
+UID:e721716041@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270605
+SUMMARY:COMPUTEX Taipei 2027
+LOCATION:Taipei\, 대만
+URL:https://www.computex.biz/
+END:VEVENT
+BEGIN:VEVENT
+UID:efc865a1f5@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270605
+SUMMARY:스마트테크코리아_글로벌공급망혁신대전(AI FACTORY EXPO)
+LOCATION:코엑스 Hall B2 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%85%8c%ed%81%ac%ec%bd%94%eb%a6%ac%ec%95%84_%ea%b8%80%eb%a1%9c%eb%b2%8c%ea%b3%b5%ea%b8%89%eb%a7%9d%ed%98%81%ec%8b%a0%eb%8c%80%ec%a0%84ai-factory-expo/
+END:VEVENT
+BEGIN:VEVENT
+UID:ec7d5d2273@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270605
+SUMMARY:스마트테크코리아_디지털유통 물류대전_로보테크쇼
+LOCATION:코엑스 Hall C 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%85%8c%ed%81%ac%ec%bd%94%eb%a6%ac%ec%95%84_%eb%94%94%ec%a7%80%ed%84%b8%ec%9c%a0%ed%86%b5-%eb%ac%bc%eb%a5%98%eb%8c%80%ec%a0%84_%eb%a1%9c%eb%b3%b4%ed%85%8c%ed%81%ac/
+END:VEVENT
+BEGIN:VEVENT
+UID:e519e43ab2@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270605
+SUMMARY:스마트테크코리아_스마트테크쇼_시큐테크쇼
+LOCATION:코엑스 Hall B1 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%85%8c%ed%81%ac%ec%bd%94%eb%a6%ac%ec%95%84_%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%85%8c%ed%81%ac%ec%87%bc_%ec%8b%9c%ed%81%90%ed%85%8c%ed%81%ac%ec%87%bc/
+END:VEVENT
+BEGIN:VEVENT
+UID:eb36013aa1@fairmate.pages.dev
+DTSTAMP:20261208T132925Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270605
+SUMMARY:스마트테크코리아_인공지능&빅데이터쇼
+LOCATION:코엑스 Hall A 서울특별시 강남구 영동대로 513
+URL:https://www.coex.co.kr/exhibitions/%ec%8a%a4%eb%a7%88%ed%8a%b8%ed%85%8c%ed%81%ac%ec%bd%94%eb%a6%ac%ec%95%84_%ec%9d%b8%ea%b3%b5%ec%a7%80%eb%8a%a5%eb%b9%85%eb%8d%b0%ec%9d%b4%ed%84%b0%ec%87%bc/
+END:VEVENT
+END:VCALENDAR

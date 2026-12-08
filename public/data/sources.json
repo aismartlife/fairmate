@@ -1,0 +1,105 @@
+{
+ "updated": "2026-12-08T13:29:25.824Z",
+ "sources": [
+  {
+   "id": "ceco",
+   "label": "창원컨벤션센터",
+   "group": "venue",
+   "home": "https://www.ceco.co.kr/bbx/board.php?bx_table=01_01",
+   "count": 117,
+   "fetchedAt": "2026-12-08T13:28:25.847Z",
+   "stale": null,
+   "kept": 72
+  },
+  {
+   "id": "coex",
+   "label": "코엑스",
+   "group": "venue",
+   "home": "https://www.coex.co.kr/event/full-schedules/",
+   "count": 129,
+   "fetchedAt": "2026-12-08T13:28:35.918Z",
+   "stale": null,
+   "kept": 128
+  },
+  {
+   "id": "dcc",
+   "label": "대전컨벤션센터",
+   "group": "venue",
+   "home": "http://www.dcckorea.or.kr/event/calendar.do?menuKey=154",
+   "count": 244,
+   "fetchedAt": "2026-12-08T13:28:47.666Z",
+   "stale": null,
+   "kept": 185
+  },
+  {
+   "id": "global",
+   "label": "해외 주요 박람회(공식 사이트)",
+   "group": "portal",
+   "home": "https://www.ces.tech/",
+   "count": 10,
+   "fetchedAt": "2026-12-08T13:29:05.790Z",
+   "stale": null,
+   "kept": 10
+  },
+  {
+   "id": "hico",
+   "label": "경주화백컨벤션센터",
+   "group": "venue",
+   "home": "https://www.hico.or.kr/events/all/",
+   "count": 44,
+   "fetchedAt": "2026-12-08T13:29:06.141Z",
+   "stale": null,
+   "kept": 35
+  },
+  {
+   "id": "iccjeju",
+   "label": "ICC 제주",
+   "group": "venue",
+   "home": "https://www.iccjeju.co.kr/schedule/01.php",
+   "count": 12,
+   "fetchedAt": "2026-12-08T13:29:17.941Z",
+   "stale": null,
+   "kept": 11
+  },
+  {
+   "id": "kintex",
+   "label": "킨텍스",
+   "group": "venue",
+   "home": "https://www.kintex.com/web/ko/event/list.do",
+   "count": 28,
+   "fetchedAt": "2026-12-08T13:29:23.444Z",
+   "stale": null,
+   "kept": 28
+  },
+  {
+   "id": "setec",
+   "label": "세텍(SETEC)",
+   "group": "venue",
+   "home": "https://www.setec.or.kr/front/schedule/list.do",
+   "count": 19,
+   "fetchedAt": "2026-12-08T13:29:25.271Z",
+   "stale": null,
+   "kept": 18
+  },
+  {
+   "id": "songdo",
+   "label": "송도컨벤시아",
+   "group": "venue",
+   "home": "https://www.songdoconvensia.com/page/schedule.do",
+   "count": 66,
+   "fetchedAt": "2026-12-08T13:29:25.824Z",
+   "stale": null,
+   "kept": 61
+  },
+  {
+   "id": "tourapi",
+   "label": "한국관광공사 TourAPI",
+   "group": "api",
+   "home": "https://korean.visitkorea.or.kr/kfes/list/wntyFstvlList.do",
+   "count": 76,
+   "fetchedAt": "2026-12-08T13:15:01.584Z",
+   "stale": null,
+   "kept": 76
+  }
+ ]
+}
