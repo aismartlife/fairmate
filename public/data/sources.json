@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-08T13:29:25.824Z",
+ "updated": "2026-12-08T15:56:39.043Z",
  "sources": [
   {
    "id": "ceco",
    "label": "창원컨벤션센터",
    "group": "venue",
    "home": "https://www.ceco.co.kr/bbx/board.php?bx_table=01_01",
-   "count": 117,
-   "fetchedAt": "2026-12-08T13:28:25.847Z",
+   "count": 123,
+   "fetchedAt": "2026-12-08T15:55:37.911Z",
    "stale": null,
-   "kept": 72
+   "kept": 77
   },
   {
    "id": "coex",
    "label": "코엑스",
    "group": "venue",
    "home": "https://www.coex.co.kr/event/full-schedules/",
-   "count": 129,
-   "fetchedAt": "2026-12-08T13:28:35.918Z",
+   "count": 127,
+   "fetchedAt": "2026-12-08T15:55:48.576Z",
    "stale": null,
-   "kept": 128
+   "kept": 126
   },
   {
    "id": "dcc",
@@ -27,7 +27,7 @@
    "group": "venue",
    "home": "http://www.dcckorea.or.kr/event/calendar.do?menuKey=154",
    "count": 244,
-   "fetchedAt": "2026-12-08T13:28:47.666Z",
+   "fetchedAt": "2026-12-08T15:56:01.142Z",
    "stale": null,
    "kept": 185
   },
@@ -37,7 +37,7 @@
    "group": "portal",
    "home": "https://www.ces.tech/",
    "count": 10,
-   "fetchedAt": "2026-12-08T13:29:05.790Z",
+   "fetchedAt": "2026-12-08T15:56:14.748Z",
    "stale": null,
    "kept": 10
   },
@@ -46,10 +46,10 @@
    "label": "경주화백컨벤션센터",
    "group": "venue",
    "home": "https://www.hico.or.kr/events/all/",
-   "count": 44,
-   "fetchedAt": "2026-12-08T13:29:06.141Z",
+   "count": 43,
+   "fetchedAt": "2026-12-08T15:56:16.190Z",
    "stale": null,
-   "kept": 35
+   "kept": 34
   },
   {
    "id": "iccjeju",
@@ -57,7 +57,7 @@
    "group": "venue",
    "home": "https://www.iccjeju.co.kr/schedule/01.php",
    "count": 12,
-   "fetchedAt": "2026-12-08T13:29:17.941Z",
+   "fetchedAt": "2026-12-08T15:56:28.667Z",
    "stale": null,
    "kept": 11
   },
@@ -66,10 +66,10 @@
    "label": "킨텍스",
    "group": "venue",
    "home": "https://www.kintex.com/web/ko/event/list.do",
-   "count": 28,
-   "fetchedAt": "2026-12-08T13:29:23.444Z",
+   "count": 26,
+   "fetchedAt": "2026-12-08T15:56:33.217Z",
    "stale": null,
-   "kept": 28
+   "kept": 26
   },
   {
    "id": "setec",
@@ -77,7 +77,7 @@
    "group": "venue",
    "home": "https://www.setec.or.kr/front/schedule/list.do",
    "count": 19,
-   "fetchedAt": "2026-12-08T13:29:25.271Z",
+   "fetchedAt": "2026-12-08T15:56:36.226Z",
    "stale": null,
    "kept": 18
   },
@@ -86,20 +86,20 @@
    "label": "송도컨벤시아",
    "group": "venue",
    "home": "https://www.songdoconvensia.com/page/schedule.do",
-   "count": 66,
-   "fetchedAt": "2026-12-08T13:29:25.824Z",
+   "count": 64,
+   "fetchedAt": "2026-12-08T15:56:37.782Z",
    "stale": null,
-   "kept": 61
+   "kept": 59
   },
   {
    "id": "tourapi",
    "label": "한국관광공사 TourAPI",
    "group": "api",
    "home": "https://korean.visitkorea.or.kr/kfes/list/wntyFstvlList.do",
-   "count": 76,
-   "fetchedAt": "2026-12-08T13:15:01.584Z",
+   "count": 72,
+   "fetchedAt": "2026-12-08T15:56:39.043Z",
    "stale": null,
-   "kept": 76
+   "kept": 72
   }
  ]
 }
