@@ -1,5 +1,5 @@
 // 수집용 HTTP — 예의 있게(요청 간격 · 재시도 · 시간 제한). 로봇 배제(robots.txt)가 막는 경로는 가져오지 않는다.
-const UA = 'Mozilla/5.0 (compatible; FairMateBot/1.0; +https://fairmate.pages.dev/about)';
+const UA = 'Mozilla/5.0 (compatible; FairMateBot/1.0; +https://fair.pages.kr/about)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const last = new Map();
 

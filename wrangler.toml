@@ -1,4 +1,4 @@
-# Cloudflare Pages `fairmate` (fairmate.pages.dev · Cloudflare 계정 Smart Life AI) — 정적 파일만(public/). 함수 · D1 · 비밀값 없음.
+# Cloudflare Pages `fairmate` (fair.pages.kr · fairmate.pages.dev · Cloudflare 계정 Smart Life AI) — 정적 파일만(public/). 함수 · D1 · 비밀값 없음.
 # 배포: main 에 push 하면 Pages Git 연결이 가져간다(빌드 명령 없음 — 자료는 collect 워크플로가 만들어 커밋). 로컬 확인: npx wrangler pages dev
 name = "fairmate"
 compatibility_date = "2026-11-01"

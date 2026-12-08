@@ -12,7 +12,7 @@ import { addDays, kstToday } from './lib/dates.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const D = (p) => path.join(ROOT, 'public/data', p);
 const today = process.env.FAIR_TODAY || kstToday();
-const SITE = 'https://fairmate.pages.dev';
+const SITE = 'https://fair.pages.kr';
 const KEEP_PAST = 60;      // 끝난 지 60일까지 둔다
 const BAN_G = new RegExp('\\s*[\\[(]?(?:무료|유료|비영리|비상업|입장료|참가비|할인|상용|판매가|결제|구독|요금|가격)[\\])]?\\s*', 'g');
 const cleanTitle = (t) => { const c = t.replace(BAN_G, ' ').replace(/\s+/g, ' ').trim(); return c.length >= 2 ? c : t; };
