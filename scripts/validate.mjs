@@ -49,6 +49,9 @@ for (const f of fs.readdirSync(P('js'))) if (/\b(alert|confirm|prompt)\s*\(/.tes
 const vs = new Set([...rd('index.html').matchAll(/pages-install\.js\?v=(\w+)/g)].map((m) => m[1]));
 if (vs.size !== 1) bad(`설치 키트 ?v= 가 하나가 아님 ${[...vs]}`);
 
+const man = js('manifest.webmanifest');
+if (!man.description || !(man.screenshots || []).length) bad('매니페스트 description · screenshots 없음(설치 시트에 쓰인다)');
+for (const s of man.screenshots || []) if (!fs.existsSync(P(s.src.slice(1)))) bad(`스크린샷 파일 없음 ${s.src}`);
 for (const f of ['events.ics', 'feed.xml', 'sitemap.xml', 'data/stats.json', 'data/sources.json', 'data/history.json']) if (!fs.existsSync(P(f))) bad(`파일 없음 ${f}`);
 
 if (errs.length) { console.error(errs.slice(0, 40).join('\n')); console.error(`검사 실패 ${errs.length}건`); process.exit(1); }
