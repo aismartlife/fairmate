@@ -10,7 +10,7 @@ import { get, getJson } from './lib/http.mjs';
 import { kstToday, valid } from './lib/dates.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'public/data/src');
+const SRC = process.env.FAIRMATE_OUT ? path.join(process.env.FAIRMATE_OUT, 'src') : path.join(ROOT, 'public/data/src');
 fs.mkdirSync(SRC, { recursive: true });
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : '';
 

@@ -10,7 +10,10 @@ import { classify, regionOf, isNoise, TAX } from './lib/classify.mjs';
 import { addDays, kstToday } from './lib/dates.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const D = (p) => path.join(ROOT, 'public/data', p);
+// 로컬 worker 는 FAIRMATE_OUT(데이터 볼륨 fairmate/)에 쓴다 — 저장소 public/ 은 건드리지 않는다
+const OUT = process.env.FAIRMATE_OUT || '';
+const D = (p) => OUT ? path.join(OUT, p) : path.join(ROOT, 'public/data', p);
+const F = (p) => OUT ? path.join(OUT, p) : path.join(ROOT, 'public', p);
 const today = process.env.FAIR_TODAY || kstToday();
 const SITE = 'https://fair.pages.kr';
 const KEEP_PAST = 60;      // 끝난 지 60일까지 둔다
@@ -78,14 +81,14 @@ const upcoming = events.filter((e) => e.end >= today && e.start <= addDays(today
 const cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FairMate//KR//', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:FairMate 행사 일정', 'X-WR-TIMEZONE:Asia/Seoul'];
 for (const e of upcoming) cal.push('BEGIN:VEVENT', `UID:${e.id}@fairmate.pages.dev`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt(e.start)}`, `DTEND;VALUE=DATE:${dt(addDays(e.end, 1))}`, `SUMMARY:${ics(e.title)}`, `LOCATION:${ics([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
 cal.push('END:VCALENDAR');
-fs.writeFileSync(path.join(ROOT, 'public/events.ics'), cal.join('\r\n') + '\r\n');
+fs.writeFileSync(F('events.ics'), cal.join('\r\n') + '\r\n');
 
 // RSS — 곧 시작하는 행사(가까운 순 30건)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const soon = upcoming.filter((e) => e.start >= today).slice(0, 30);
-fs.writeFileSync(path.join(ROOT, 'public/feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>FairMate — 곧 열리는 행사</title><link>${SITE}/</link><description>박람회 · 전시회 · 학술 · 축제 일정</description><language>ko</language>\n${soon.map((e) => `<item><title>${esc(e.title)}</title><link>${esc(e.url)}</link><guid isPermaLink="false">${e.id}</guid><description>${esc(`${e.start}~${e.end} ${e.venue || ''}`.trim())}</description></item>`).join('\n')}\n</channel></rss>\n`);
+fs.writeFileSync(F('feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>FairMate — 곧 열리는 행사</title><link>${SITE}/</link><description>박람회 · 전시회 · 학술 · 축제 일정</description><language>ko</language>\n${soon.map((e) => `<item><title>${esc(e.title)}</title><link>${esc(e.url)}</link><guid isPermaLink="false">${e.id}</guid><description>${esc(`${e.start}~${e.end} ${e.venue || ''}`.trim())}</description></item>`).join('\n')}\n</channel></rss>\n`);
 
 // 사이트맵 — 화면 경로(해시 라우터라 대표 주소 하나와 안내 쪽)
-fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n<url><loc>${SITE}/about.html</loc></url>\n</urlset>\n`);
+if (!OUT) fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n<url><loc>${SITE}/about.html</loc></url>\n</urlset>\n`);
 
 console.log(`행사 ${events.length}건 (진행·예정 ${stats.upcoming}) · 원천 ${srcs.length}개 · 갱신 ${updated || '-'}`);

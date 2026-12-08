@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { valid } from './lib/dates.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const P = (f) => path.join(ROOT, 'public', f);
+const OUT = process.env.FAIRMATE_OUT || '';   // 로컬 worker 산출물 검사 — 자료 파일만 그쪽에서 읽는다
+const P = (f) => OUT && /^(data\/(events|stats|sources|history)\.json|events\.ics|feed\.xml)$/.test(f) ? path.join(OUT, f.replace(/^data\//, '')) : path.join(ROOT, 'public', f);
 const errs = [];
 const bad = (m) => errs.push(m);
 const rd = (f) => fs.readFileSync(P(f), 'utf8');

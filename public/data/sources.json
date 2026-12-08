@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:07:51.931Z",
+ "updated": "2026-12-08T16:30:37.805Z",
  "sources": [
   {
    "id": "bexco",
@@ -92,6 +92,16 @@
    "kept": 26
   },
   {
+   "id": "linkareer",
+   "label": "링커리어",
+   "group": "portal",
+   "home": "https://linkareer.com/list/contest",
+   "count": 338,
+   "fetchedAt": "2026-12-08T16:30:37.805Z",
+   "stale": null,
+   "kept": 316
+  },
+  {
    "id": "seoulculture",
    "label": "서울문화포털",
    "group": "festival",
@@ -130,6 +140,16 @@
    "fetchedAt": "2026-12-08T16:07:51.931Z",
    "stale": null,
    "kept": 72
+  },
+  {
+   "id": "wevity",
+   "label": "위비티",
+   "group": "portal",
+   "home": "https://www.wevity.com/?c=find&s=1",
+   "count": 210,
+   "fetchedAt": "2026-12-08T16:29:55.356Z",
+   "stale": null,
+   "kept": 207
   }
  ]
 }

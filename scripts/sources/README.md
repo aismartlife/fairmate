@@ -9,6 +9,7 @@ export default {
   group: 'venue',             // venue(전시장·컨벤션) | portal(포털·협회) | api(공공 API) | academic(학술) | festival(축제·지역)
   home: 'https://…',          // 출처 대표 주소(출처 목록·원문 링크 대체)
   needsKey: 'DATA_SERVICE_KEY', // (선택) 환경 변수 키가 없으면 건너뛴다 — 오류가 아니다
+  //                            공공데이터는 키 대신 공개 묶음을 읽는다: `lib/publicdata.mjs` readTable(표 이름, {keys})
   async collect({ get, getJson, today, env, log }) { return rows },
 }
 ```
@@ -25,7 +26,7 @@ export default {
 | `image` | 대표 그림 **주소만**(파일을 가져오지 않는다), 없으면 비움 |
 | `summary` | 한 줄 사실 소개(100자 이내, 원문 문장을 길게 베끼지 않는다), 없으면 비움 |
 | `host` | 주최 · 주관 |
-| `category` | 원천이 붙인 분류 글(예: '전시회', '컨벤션', '식음료') — 유형 분류의 힌트 |
+| `category` | 원천이 붙인 분류 글(예: '전시회', '컨벤션', '식음료') — 유형 분류의 힌트. '공모전'·'대외활동' 으로 시작하면 공모전·대회로 분류한다 |
 | `lat` · `lng` | 좌표(숫자), 모르면 비움 |
 | `online` | 온라인 · 하이브리드면 true |
 

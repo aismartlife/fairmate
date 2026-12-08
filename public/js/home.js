@@ -12,8 +12,10 @@ const head = (t, more) => `<div class="hd"><h2>${t}</h2>${more ? `<a class="more
 export function home(root) {
   const t = today(), S = store.get();
   const nonLong = (e) => !isLong(e);
-  const live = DB.events.filter((e) => status(e, t) === 'live' && nonLong(e)).sort((a, b) => a.end.localeCompare(b.end));
-  const soon = DB.events.filter((e) => e.start > t && diff(t, e.start) <= 45).sort((a, b) => a.start.localeCompare(b.start));
+  const isContest = (e) => e.form === 'contest';
+  const live = DB.events.filter((e) => status(e, t) === 'live' && nonLong(e) && !isContest(e)).sort((a, b) => a.end.localeCompare(b.end));
+  const soon = DB.events.filter((e) => e.start > t && diff(t, e.start) <= 45 && !isContest(e)).sort((a, b) => a.start.localeCompare(b.start));
+  const due = DB.events.filter((e) => isContest(e) && e.end >= t && diff(t, e.end) <= 30).sort((a, b) => a.end.localeCompare(b.end));   // 접수 마감이 가까운 공모전·대회
   const rec = recommend(8, t);
   const monthCount = DB.events.filter((e) => e.end >= monthStart(t.slice(0, 7)) && e.start <= monthEnd(t.slice(0, 7)) && nonLong(e)).length;
   const dt = new Date(Date.now() + 9 * 3600e3);
@@ -25,7 +27,7 @@ export function home(root) {
   const slideHtml = (s) => {
     if (s.k === 'hi') return `<div class="hd"><div class="dt">${icon('cal')} ${dt.getUTCFullYear()}.${pad(dt.getUTCMonth() + 1)}.${pad(dt.getUTCDate())} ${DOW[dt.getUTCDay()]}요일</div>
       <h1>${me.user ? greet.replace(/^(.+?)님/, '<em>$1</em>님') : '<em>행사</em>를 발견하고<br>내 일정으로'}</h1>
-      <p>박람회 · 전시 · 학술 · 축제 ${live.length + soon.length}건을 한곳에서. 마음에 드는 행사는 내 캘린더에 담아 두세요.</p>
+      <p>박람회 · 전시 · 축제 · 공모전 ${live.length + soon.length}건을 한곳에서. 마음에 드는 행사는 내 캘린더에 담아 두세요.</p>
       <a class="btn pri" href="#/explore">행사 둘러보기 ${icon('right')}</a></div>
       <div class="poster"><div class="em" aria-hidden="true">🎪</div></div>
       <div class="fl" style="pointer-events:none"><span class="ico">${icon('target')}</span><span><small>지금 진행 중</small><b>${live.length}건</b></span></div>`;
@@ -42,6 +44,7 @@ export function home(root) {
     <section class="hero" id="hero" aria-roledescription="carousel" aria-label="추천 배너"><div id="slide">${slideHtml(slides[0])}</div><div class="dots" role="tablist">${slides.map((_, i) => `<button type="button" role="tab" data-s="${i}" aria-label="${i + 1}번째 배너" class="${i === 0 ? 'on' : ''}"></button>`).join('')}</div></section>
     <div class="stats" id="stats"></div>
     <section class="sec">${head('지금 진행 중', ['#/explore?when=today', '전체 보기'])}${live.length ? `<div class="hrow">${live.slice(0, 10).map((e) => evCard(e)).join('')}</div>` : '<div class="empty"><b>지금 진행 중인 행사가 없어요</b>곧 시작하는 행사를 둘러보세요.</div>'}</section>
+    ${due.length ? `<section class="sec">${head('마감 임박 공모전·대회', ['#/explore?f=contest', `전체 ${DB.events.filter(isContest).length}건`])}<div class="hrow">${due.slice(0, 12).map((e) => evCard(e)).join('')}</div></section>` : ''}
     <section class="sec">${head('곧 시작해요', ['#/explore?when=d30', '전체 보기'])}${soon.length ? `<div class="hrow">${soon.slice(0, 12).map((e) => evCard(e)).join('')}</div>` : '<div class="empty"><b>45일 안에 시작하는 행사가 없어요</b></div>'}</section>
     <section class="sec">${head(rec.personal ? '나를 위한 추천' : '이런 행사는 어때요', ['#/settings', rec.personal ? '관심 분야 바꾸기' : '관심 분야 고르기'])}
      ${rec.items.length ? `<div class="hrow">${rec.items.map((x) => evCard(x.e, { why: x.why.join(' · ') })).join('')}</div>` : '<div class="empty"><b>추천할 행사가 아직 없어요</b></div>'}

@@ -2,8 +2,15 @@
 export const DB = { tax: null, events: [], stats: null, sources: null, updated: '', byId: new Map() };
 
 async function j(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url); return r.json(); }
+// 자료는 두 곳 — 저장소에 든 것(배포 때 묶임)과, 로컬 수집이 하루 몇 번 올리는 data.pages.kr/data/fairmate/. 가진 쪽 가운데 새것(updated)을 쓴다.
+const LIVE = 'https://data.pages.kr/data/fairmate';
+async function newer(name, stamp) {
+  const [own, live] = await Promise.all([j(`/data/${name}`).catch(() => null), j(`${LIVE}/${name}`).catch(() => null)]);
+  if (!live) return own;
+  return !own || String(live[stamp] || '') > String(own[stamp] || '') ? live : own;
+}
 export async function load() {
-  const [tax, ev, st, so] = await Promise.all([j('/data/taxonomy.json'), j('/data/events.json'), j('/data/stats.json').catch(() => null), j('/data/sources.json').catch(() => null)]);
+  const [tax, ev, st, so] = await Promise.all([j('/data/taxonomy.json'), newer('events.json', 'updated'), newer('stats.json', 'updated'), newer('sources.json', 'updated')]);
   DB.tax = tax; DB.events = ev.events; DB.updated = ev.updated; DB.stats = st; DB.sources = so;
   DB.byId = new Map(ev.events.map((e) => [e.id, e]));
   DB.form = Object.fromEntries(tax.forms.map((f) => [f.id, f]));
@@ -21,7 +28,7 @@ export const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 export const md = (d) => `${+d.slice(5, 7)}.${+d.slice(8)}`;
 export const fmtDate = (d) => `${d.slice(0, 4)}.${pad(+d.slice(5, 7))}.${pad(+d.slice(8))}(${DOW[dow(d)]})`;
 export const isLong = (e) => diff(e.start, e.end) > 120;
-export const range = (e) => (e.start === e.end ? fmtDate(e.start) : isLong(e) ? `상시·장기 운영 · ${fmtDate(e.end)}까지` : `${e.start.slice(0, 4) === e.end.slice(0, 4) ? md(e.start) : fmtDate(e.start)} ~ ${e.start.slice(0, 4) === e.end.slice(0, 4) ? md(e.end) : fmtDate(e.end)} (${diff(e.start, e.end) + 1}일)`);
+export const range = (e) => (e.form === 'contest' ? `접수 ${md(e.start)} ~ ${e.start.slice(0, 4) === e.end.slice(0, 4) ? md(e.end) : fmtDate(e.end)} 마감` : e.start === e.end ? fmtDate(e.start) : isLong(e) ? `상시·장기 운영 · ${fmtDate(e.end)}까지` : `${e.start.slice(0, 4) === e.end.slice(0, 4) ? md(e.start) : fmtDate(e.start)} ~ ${e.start.slice(0, 4) === e.end.slice(0, 4) ? md(e.end) : fmtDate(e.end)} (${diff(e.start, e.end) + 1}일)`);
 export const monthStart = (ym) => `${ym}-01`;
 export const monthEnd = (ym) => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
 export const addMonth = (ym, n) => { const [y, m] = ym.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`; };

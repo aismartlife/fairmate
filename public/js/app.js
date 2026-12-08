@@ -137,7 +137,7 @@ async function route() {
   main.classList.remove('busy');
   try { await fn(root, q); } catch (e) { console.error(e); root.innerHTML = '<div class="empty"><b>화면을 그리지 못했어요</b>잠시 뒤 다시 열어 주세요.<br><button type="button" class="btn pri" onclick="location.reload()">새로 고침</button></div>'; }
   if (!location.hash.includes('keep')) window.scrollTo(0, 0);
-  document.title = name === 'home' ? 'FairMate · 박람회 · 전시 · 학술 · 축제 일정' : `${TITLE[name] || 'FairMate'} · FairMate`;
+  document.title = name === 'home' ? 'FairMate · 박람회 · 전시 · 축제 · 공모전 일정' : `${TITLE[name] || 'FairMate'} · FairMate`;
 }
 
 async function boot() {

@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ymd, range, addDays, valid } from '../lib/dates.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
 import { classify, regionOf, isNoise } from '../lib/classify.mjs';
+import { readTable } from '../lib/publicdata.mjs';
 
 test('날짜 읽기', () => {
   assert.equal(ymd('2026.12.08'), '2026-12-08');
@@ -33,4 +38,24 @@ test('지역 · 잡음', () => {
   assert.equal(regionOf('인천광역시 연수구 송도'), '인천');
   assert.ok(isNoise('시설 점검으로 휴관'));
   assert.ok(!isNoise('2027 서울 모터쇼'));
+});
+
+test('공모전·대회 분류', () => {
+  assert.equal(classify({ title: '2026 사회연대경제 AI뮤직비디오 공모전' }).form, 'contest');
+  assert.equal(classify({ title: '대학생 해커톤 2027' }).form, 'contest');
+  assert.equal(classify({ title: '제3회 전국 청소년 경진대회' }).form, 'contest');
+  assert.equal(classify({ title: '아무 이름', category: '대외활동' }).form, 'contest');   // 포털 분류가 우선
+  assert.equal(classify({ title: '대한신경외과학회 춘계학술대회' }).form, 'conference');   // 학술대회는 대회로 오인하지 않는다
+  assert.equal(classify({ title: '서울국제식품산업대전' }).form, 'trade');
+});
+
+test('공개 데이터 묶음 읽기 — 같은 키는 늦게 모은 것만', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pd-'));
+  fs.mkdirSync(path.join(dir, 't'));
+  const rows = [{ k: '1', v: 'old', collected_at: '2026-11-01' }, { k: '1', v: 'new', collected_at: '2026-12-01' }, { k: '2', v: 'x', collected_at: '2026-12-01' }];
+  fs.writeFileSync(path.join(dir, 't', 'a.jsonl.gz'), zlib.gzipSync(rows.map((r) => JSON.stringify(r)).join('\n')));
+  fs.writeFileSync(path.join(dir, 't', 'index.json'), JSON.stringify({ partitions: { '2026-12': { parts: [{ file: 'a.jsonl.gz' }] } } }));
+  const out = await readTable('t', { dir, keys: ['k'] });
+  assert.equal(out.length, 2);
+  assert.equal(out.find((r) => r.k === '1').v, 'new');
 });

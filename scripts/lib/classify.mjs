@@ -31,7 +31,8 @@ export function classify(r) {
   const text = `${title} ${r.category || ''} ${r.summary || ''} ${r.host || ''}`;
   // 형식: 제목에 낱말이 있으면 그것을, 없으면 원천이 붙인 분류와 장소(전시장이면 전시회)로
   let form = '';
-  for (const f of FORM) if (f.re.test(title)) { form = f.id; break; }
+  if (/^(공모전|대외활동|경진대회)/.test(r.category || '')) form = 'contest';   // 공모전 포털이 붙인 분류가 우선
+  if (!form) for (const f of FORM) if (f.re.test(title)) { form = f.id; break; }
   if (!form) for (const f of FORM) if (f.re.test(r.category || '')) { form = f.id; break; }
   if (!form) {
     if (/지역 ?축제|축제·행사/.test(r.category || '')) form = 'festival';
@@ -39,7 +40,8 @@ export function classify(r) {
     else form = 'exhibition';
   }
   // 분야: 점수가 높은 것부터 최대 3개
-  const scored = TOPIC.filter((t) => t.id !== 'etc').map((t) => { const m = text.match(new RegExp(t.re.source, 'gi')); return [t.id, m ? m.length + (t.re.test(title) ? 2 : 0) : 0]; }).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id);
+  const topicText = form === 'contest' ? `${title} ${r.host || ''}` : text;   // 공모전의 분야 나열(기타·예체능…)은 분야 점수에 섞지 않는다
+  const scored = TOPIC.filter((t) => t.id !== 'etc').map((t) => { const m = topicText.match(new RegExp(t.re.source, 'gi')); return [t.id, m ? m.length + (t.re.test(title) ? 2 : 0) : 0]; }).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => id);
   const topics = scored.length ? scored : [form === 'festival' ? 'local' : 'etc'];
   // 대상
   const fm = FORM.find((f) => f.id === form);
