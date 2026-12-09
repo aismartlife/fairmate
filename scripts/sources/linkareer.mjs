@@ -1,4 +1,4 @@
-// 링커리어 — 공모전 · 대외활동 목록(robots 허용). 목록 쪽의 __NEXT_DATA__ 에 든 Activity 를 읽는다. 시작일은 알려 주지 않아 오늘부터 마감까지로 둔다.
+// 링커리어 — 공모전 · 대외활동 목록. 목록 쪽의 __NEXT_DATA__ 에 든 Activity 를 읽는다. 시작일은 알려 주지 않아 오늘부터 마감까지로 둔다.
 import { addDays, ymd } from '../lib/dates.mjs';
 
 const LISTS = [['contest', '공모전'], ['activity', '대외활동']];

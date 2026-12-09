@@ -46,7 +46,7 @@ scripts/sources/*.mjs  →  collect.mjs  →  public/data/src/<id>.json
 - 원천 하나가 실패하거나 비면 이전 파일을 두고 `stale` 로 표시한다. 사실을 지어내지 않는다(날짜 · 주소 · 이름은 원천 값 그대로).
 - 분류의 정본은 `public/data/taxonomy.json` 하나(수집기와 화면이 함께 읽는다).
 - 같은 제목 + 시작일은 하나로 합치고(원천 목록은 `srcs`), 끝난 지 60일이 넘은 행사는 뺀다. 180일 넘게 이어지는 상시 · 장기 행사는 달력 칸 대신 목록에서만 보인다.
-- 요청 예절: 호스트별 0.9초 간격 · UA `FairMateBot/1.0 (+https://fair.pages.kr/about)`. 원천 추가 방법은 `scripts/sources/README.md`.
+- 요청: 호스트별 0.9초 간격 · 일반 크롬 브라우저 UA(`scripts/lib/http.mjs` `UA`) · robots.txt 로 거르지 않는다. 원천 추가 방법은 `scripts/sources/README.md`.
 
 ## 명령
 

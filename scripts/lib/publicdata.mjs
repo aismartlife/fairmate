@@ -2,12 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { UA } from './http.mjs';
 
 const CDN = 'https://public.pages.kr/publicdata';
 const lines = (buf) => zlib.gunzipSync(buf).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 
 async function bytes(url) {
-  const r = await fetch(url, { headers: { 'user-agent': 'FairMateBot/1.0 (+https://fair.pages.kr/about)' } });
+  const r = await fetch(url, { headers: { 'user-agent': UA } });
   if (!r.ok) throw new Error(`${url} — HTTP ${r.status}`);
   return Buffer.from(await r.arrayBuffer());
 }

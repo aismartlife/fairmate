@@ -1,5 +1,5 @@
 // 서울문화포털(culture.seoul.go.kr) — 문화행사 목록(쪽마다 POST, 기간은 sdate · edate). 전시 · 축제만 가져온다(공연 · 교육은 행사 일정 성격이 달라 뺀다).
-// robots.txt 가 /culture/culture/ 를 허용한다. 서울시 자료라 지역은 서울로 둔다.
+// 서울시 자료라 지역은 서울로 둔다.
 import { strip, abs } from '../lib/http.mjs';
 import { addDays, valid } from '../lib/dates.mjs';
 

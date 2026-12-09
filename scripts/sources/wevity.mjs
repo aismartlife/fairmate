@@ -1,4 +1,4 @@
-// 위비티 — 공모전 · 대외활동 목록(robots 허용). 목록의 D-day 와 상세의 접수기간으로 기간을 만든다.
+// 위비티 — 공모전 · 대외활동 목록. 목록의 D-day 와 상세의 접수기간으로 기간을 만든다.
 import { addDays, valid } from '../lib/dates.mjs';
 import { strip } from '../lib/http.mjs';
 
