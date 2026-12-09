@@ -21,8 +21,8 @@ export async function loadMe() {
 // 돌아올 주소 — 서버가 받는 글자만(한글 · 공백이 든 검색 주소는 그 쪽 첫 화면으로)
 const RET = /^\/(?!\/)[\w\-./?=&%#]{0,120}$/;
 export const loginUrl = (hash = location.hash) => {
-  const ret = `/${hash || '#/home'}`;
-  return `/api/auth/google/begin?ret=${encodeURIComponent(RET.test(ret) ? ret : '/#/home')}`;
+  const ret = `/${hash || ''}`;
+  return `/api/auth/google/begin?ret=${encodeURIComponent(RET.test(ret) ? ret : '/')}`;
 };
 export const login = (hash) => { location.href = loginUrl(hash); };
 

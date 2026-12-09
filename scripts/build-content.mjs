@@ -27,26 +27,38 @@ const srcs = files.map((f) => JSON.parse(fs.readFileSync(D(`src/${f}`), 'utf8'))
 const norm = (s) => String(s).toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/제?\s*\d+\s*(회|차|th|nd|rd|st)\b/gi, ' ').replace(/20\d\d\s*(년|년도)?/g, ' ').replace(/[^\p{L}\p{N}]+/gu, '');
 const score = (r) => (r.image ? 2 : 0) + (r.venue ? 2 : 0) + (r.summary ? 2 : 0) + (r.lat ? 1 : 0) + (r.addr ? 1 : 0) + (r.host ? 1 : 0);
 
+// 공모전은 포털마다 시작일이 달라도 접수 마감이 같으니 (제목 + 마감일)로 겹침을 합친다. 시작일을 모르는 원천은 처음 본 날로 고정해 두고(seen.json) 날마다 바뀌지 않게 한다
+const isContest = (r) => /^(공모전|대외활동)/.test(r.category || '');
+const seenFile = D('seen.json');
+const seen = fs.existsSync(seenFile) ? JSON.parse(fs.readFileSync(seenFile, 'utf8')) : {};
+const KEEP_SEEN = addDays(today, -400);
+const keyOf = (r) => (isContest(r) ? `${norm(r.title)}|c|${r.end}` : `${norm(r.title)}|${r.start}`);
 const byKey = new Map();
 for (const s of srcs) {
   for (const r of s.rows) {
     if (isNoise(r.title) || r.end < addDays(today, -KEEP_PAST)) continue;
-    const key = `${norm(r.title)}|${r.start}`;
+    if (r.startOpen) { const k = keyOf(r); seen[k] = seen[k] || today; r.start = seen[k] < r.end ? seen[k] : r.end; }
+    const key = keyOf(r);
     const ref = { id: s.id, label: s.label, url: r.url };
     const cur = byKey.get(key);
     if (!cur) byKey.set(key, { ...r, srcs: [ref] });
     else {
       cur.srcs.push(ref);
+      const first = r.start < cur.start ? r.start : cur.start;
       if (score(r) > score(cur)) { const keep = cur.srcs; Object.assign(cur, r, { srcs: keep }); }
       else for (const k of ['image', 'venue', 'addr', 'summary', 'host', 'lat', 'lng']) if (!cur[k] && r[k]) cur[k] = r[k];
+      cur.start = first;
     }
   }
 }
 
+for (const k of Object.keys(seen)) if (k.split('|').pop() < KEEP_SEEN) delete seen[k];   // 마감이 오래 지난 기록은 버린다
+fs.writeFileSync(seenFile, JSON.stringify(Object.fromEntries(Object.entries(seen).sort())) + '\n');
+
 const events = [...byKey.values()].map((r) => {
   const c = classify(r);
   const region = r.region && TAX.regions.includes(r.region) ? r.region : (regionOf(r.addr, r.venue, r.title) || (r.category === '해외' ? '해외' : ''));
-  const e = { id: 'e' + crypto.createHash('sha1').update(`${norm(r.title)}|${r.start}`).digest('hex').slice(0, 9), title: cleanTitle(r.title), start: r.start, end: r.end, venue: r.venue || '', region: r.category === '해외' || r.region === '해외' ? '해외' : region, form: c.form, aud: c.audience, topics: c.topics, url: r.url, srcs: r.srcs.slice(0, 4) };
+  const e = { id: 'e' + crypto.createHash('sha1').update(keyOf(r)).digest('hex').slice(0, 9), title: cleanTitle(r.title), start: r.start, end: r.end, venue: r.venue || '', region: r.category === '해외' || r.region === '해외' ? '해외' : region, form: c.form, aud: c.audience, topics: c.topics, url: r.url, srcs: r.srcs.slice(0, 4) };
   for (const k of ['addr', 'image', 'host']) if (r[k]) e[k] = r[k];
   if (r.summary && !BAN.test(r.summary)) e.summary = r.summary;
   if (r.lat) { e.lat = r.lat; e.lng = r.lng; }
@@ -79,7 +91,7 @@ const dt = (d) => d.replace(/-/g, '');
 const stamp = (updated || `${today}T00:00:00Z`).replace(/[-:]|\.\d+/g, '').slice(0, 15) + 'Z';
 const upcoming = events.filter((e) => e.end >= today && e.start <= addDays(today, 180));
 const cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FairMate//KR//', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:FairMate 행사 일정', 'X-WR-TIMEZONE:Asia/Seoul'];
-for (const e of upcoming) cal.push('BEGIN:VEVENT', `UID:${e.id}@fairmate.pages.dev`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt(e.start)}`, `DTEND;VALUE=DATE:${dt(addDays(e.end, 1))}`, `SUMMARY:${ics(e.title)}`, `LOCATION:${ics([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
+for (const e of upcoming) cal.push('BEGIN:VEVENT', `UID:${e.id}@fair.pages.kr`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt(e.start)}`, `DTEND;VALUE=DATE:${dt(addDays(e.end, 1))}`, `SUMMARY:${ics(e.title)}`, `LOCATION:${ics([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
 cal.push('END:VCALENDAR');
 fs.writeFileSync(F('events.ics'), cal.join('\r\n') + '\r\n');
 

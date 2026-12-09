@@ -23,6 +23,7 @@ function clean(r) {
   const o = { sid: t(r.sid, 80), title: t(r.title, 140), start: t(r.start, 10), end: t(r.end || r.start, 10), venue: t(r.venue, 80), addr: t(r.addr, 120), region: t(r.region, 12), url: t(r.url, 400), image: t(r.image, 400), summary: t(r.summary, 110), host: t(r.host, 80), category: t(r.category, 60) };
   if (Number.isFinite(+r.lat) && Number.isFinite(+r.lng) && +r.lat && +r.lng) { o.lat = +(+r.lat).toFixed(5); o.lng = +(+r.lng).toFixed(5); }
   if (r.online) o.online = true;
+  if (r.startOpen) o.startOpen = true;   // 시작일을 알려 주지 않는 원천 — 빌더가 처음 본 날로 고정한다
   return o;
 }
 

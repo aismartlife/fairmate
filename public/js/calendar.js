@@ -17,7 +17,7 @@ function span(view, d) {
 }
 const colorOf = (x) => (x.k === 'fair' ? fc(x.e) : x.k === 'g' ? '#4285f4' : 'var(--pri)');
 const cls = (x) => (x.k === 'g' ? ' g' : x.k === 'me' ? ' me' : x.st === 'going' || x.st === 'done' ? ' me' : '');
-const label = (x) => `${x.k === 'fair' && (x.st === 'going' || x.st === 'done') ? '✓ ' : ''}${x.time ? `${x.time.slice(0, 5)} ` : ''}${x.title}`;
+const label = (x) => `${x.deadline ? '⏰ 마감 ' : ''}${x.k === 'fair' && (x.st === 'going' || x.st === 'done') ? '✓ ' : ''}${x.time ? `${x.time.slice(0, 5)} ` : ''}${x.title}`;
 
 export function calendar(root, q) {
   const t = today();
@@ -31,7 +31,7 @@ export function calendar(root, q) {
     const [a, b] = span(CS.view, CS.d);
     let pool = DB.events;
     if (CS.forms.length) pool = pool.filter((e) => CS.forms.includes(e.form));
-    return { a, b, items: gather(a, b, { only: CS.only, g, all: pool }) };
+    return { a, b, items: gather(a, b, { only: CS.only, g, all: pool, lean: !CS.forms.length && !CS.only }) };
   };
   const loadG = async () => {
     if (!me.calendar || !store.get().cal.on) { g = []; return; }
@@ -55,7 +55,8 @@ export function calendar(root, q) {
   };
   const chipHtml = (x, n = 3) => `<span class="pl${cls(x)}" style="--fc:${colorOf(x)}" title="${esc(x.title)}">${esc(label(x))}</span>`;
 
-  const prio = (x, y) => own(x) - own(y);
+  // 한 칸에 셋만 보이니 내 것 → 그날 시작하는 짧은 행사 → 마감 표시 → 긴 행사 순
+  const prio = (x, y) => own(x) - own(y) || (x.deadline ? 1 : 0) - (y.deadline ? 1 : 0) || diff(x.start, x.end) - diff(y.start, y.end);
   const own = (x) => (x.k === 'fair' && !x.st ? 1 : 0);
   const dayItems = (items, d) => items.filter((x) => x.start <= d && x.end >= d);
   function monthHtml(items) {
@@ -108,7 +109,7 @@ export function calendar(root, q) {
     <div class="chips" aria-label="행사 형식으로 거르기">${DB.tax.forms.map((f) => `<button type="button" class="chip${CS.forms.includes(f.id) ? ' on' : ''}" data-f="${f.id}" aria-pressed="${CS.forms.includes(f.id)}" style="${CS.forms.includes(f.id) ? '' : `border-color:var(--f-${f.id})`}">${f.emoji} ${esc(f.name.split('·')[0])}</button>`).join('')}</div>
     ${feed.err ? `<div class="notice bad" style="margin:8px 0">${icon('info')}<div>구글 캘린더를 읽지 못했어요 — ${esc(feed.err)} ${feed.code === 'relink' || feed.code === 'scope' || feed.code === 'signin' ? '<a href="#/settings">설정에서 다시 연결</a>' : ''}</div></div>` : ''}
     <div class="cal-wrap${CS.sel && (CS.view === 'month') ? ' sel' : ''}" style="margin-top:10px"><div style="min-width:0">${CS.view === 'month' ? monthHtml(items) : CS.view === 'week' ? weekHtml(items) : CS.view === 'day' ? `<div class="agenda">${dayItems(items, CS.d).length ? dayItems(items, CS.d).map(rowHtml).join('') : emptyBox()}</div>` : CS.view === 'gantt' ? ganttHtml(items) : listHtml(items)}
-     ${CS.view === 'month' && CS.only === false ? '<p class="note">행사는 일주일을 넘게 이어지는 상시 · 장기 행사를 빼고 보여요. 목록에서는 모두 볼 수 있어요.</p>' : ''}</div>
+     ${CS.only === false && !CS.forms.length ? '<p class="note">공모전은 접수 마감일에만 ⏰ 로 보여 주고, 45일을 넘게 이어지는 상시 · 장기 행사는 뺐어요. 위의 형식을 누르면 그 형식의 행사를 모두 볼 수 있어요.</p>' : ''}</div>
      ${CS.view === 'month' ? selPanel(items) : ''}</div>`;
     if (CS.view === 'month' && CS.sel && matchMedia('(max-width:1179px)').matches) { const p = $('.dayp', root); if (p) p.style.marginTop = '4px'; }
   }

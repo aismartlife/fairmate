@@ -56,12 +56,39 @@ export function home(root) {
   bindCards(root, { onSave: paintStats });
 
   // 배너 넘기기 — 눈에 띄는 움직임을 줄이는 설정이면 자동으로 넘기지 않는다
-  const show = (i) => { cur = (i + slides.length) % slides.length; $('#slide', root).innerHTML = slideHtml(slides[cur]); $$('.dots button', root).forEach((b, k) => b.classList.toggle('on', k === cur)); };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const show = (i, dir = 0) => {
+    cur = (i + slides.length) % slides.length;
+    const el = $('#slide', root); el.innerHTML = slideHtml(slides[cur]);
+    $$('.dots button', root).forEach((b, k) => b.classList.toggle('on', k === cur));
+    if (dir && !calm && el.animate) el.animate([{ transform: `translateX(${dir * 36}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  };
   $('.dots', root).addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { show(+b.dataset.s); restart(); } });
   root.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) openEvent(o.dataset.open); });
   const restart = () => { clearInterval(timer); if (slides.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setInterval(() => { if (!root.isConnected) clearInterval(timer); else if (!document.hidden) show(cur + 1); }, 6500); };
   restart();
   const hero = $('#hero', root); hero.addEventListener('mouseenter', () => clearInterval(timer)); hero.addEventListener('mouseleave', restart);
+  // 끌어서 넘기기 — 옆으로 끌면 이전 · 다음 배너(세로로 끄는 것은 그대로 쪽 스크롤). 끈 뒤에는 눌림으로 치지 않는다
+  let sx = 0, dx = 0, drag = false, moved = false;
+  const slideEl = $('#slide', root);
+  hero.style.touchAction = 'pan-y';
+  hero.addEventListener('pointerdown', (e) => { if (slides.length < 2 || e.target.closest('.dots') || (e.pointerType === 'mouse' && e.button)) return; sx = e.clientX; dx = 0; drag = true; moved = false; clearInterval(timer); });
+  hero.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 8) { moved = true; try { hero.setPointerCapture(e.pointerId); } catch { /* 캡처 없이도 동작 */ } }
+    if (moved) { slideEl.style.transform = `translateX(${dx * 0.6}px)`; slideEl.style.opacity = String(1 - Math.min(0.5, Math.abs(dx) / 400)); }
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    drag = false;
+    slideEl.style.transform = ''; slideEl.style.opacity = '';
+    if (moved && Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    restart();
+  };
+  hero.addEventListener('pointerup', endDrag); hero.addEventListener('pointercancel', endDrag);
+  hero.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  hero.addEventListener('dragstart', (e) => e.preventDefault());
 
   // 내 숫자 · 오늘의 일정 · 미니 달력 — 구글 일정은 나중에 와서 다시 그린다
   let ym = t.slice(0, 7), gItems = [];

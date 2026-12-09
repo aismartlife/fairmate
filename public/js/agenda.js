@@ -1,5 +1,5 @@
 // 내 일정 모으기 — 담은 행사(참여 예정 · 완료) + 내가 만든 일정 + 구글 캘린더 일정을 한 줄로. 달력 · 내 일정 · 전체 계획 · 홈이 함께 쓴다.
-import { DB, store, today, addDays, isLong, mineOf, alarmMinutes, alarmOf, setMine, addPersonal } from './data.js';
+import { DB, store, today, addDays, diff, isLong, mineOf, alarmMinutes, alarmOf, setMine, addPersonal } from './data.js';
 import { me } from './account.js';
 import * as G from './gcal.js';
 
@@ -17,14 +17,21 @@ const fairItem = (e, st) => ({ key: `f:${e.id}`, k: 'fair', e, title: e.title, s
  * 기간 안의 일정. only=true 면 '내 것'만(담은 행사 · 내가 만든 일정 · 구글), 아니면 모든 행사에 내 것을 얹는다.
  * g: loadGoogle 의 결과
  */
-export function gather(from, to, { only = false, g = [], all = null } = {}) {
+export function gather(from, to, { only = false, g = [], all = null, lean = false } = {}) {
   const S = store.get(), out = [], mineIds = new Set();
   const inR = (s, e) => e >= from && s <= to;
   const pool = all || DB.events;
   if (only) {
     for (const [id, v] of Object.entries(S.mine)) { if (v.st === 'skip') continue; const e = DB.byId.get(id); if (e && inR(e.start, e.end)) { out.push(fairItem(e, v.st)); mineIds.add(id); } }
   } else {
-    for (const e of pool) { if (!inR(e.start, e.end) || isLong(e)) continue; const st = mineOf(e.id); out.push(fairItem(e, st === 'skip' ? '' : st)); mineIds.add(e.id); }
+    for (const e of pool) {
+      if (!inR(e.start, e.end) || isLong(e)) continue;
+      const st = mineOf(e.id);
+      // lean(달력 기본 보기): 공모전은 접수 마감일에만 한 칸, 45일을 넘는 긴 행사는 형식 칩으로 고를 때만 — 그렇지 않으면 하루 수백 건이 칸을 덮는다
+      if (lean && !st && e.form === 'contest') { if (inR(e.end, e.end)) out.push({ ...fairItem(e, ''), start: e.end, end: e.end, deadline: true }); continue; }
+      if (lean && !st && diff(e.start, e.end) > 45) continue;
+      out.push(fairItem(e, st === 'skip' ? '' : st)); mineIds.add(e.id);
+    }
   }
   const pIds = new Set(S.personal.map((p) => p.id));
   for (const p of S.personal) if (inR(p.start, p.end || p.start)) out.push({ key: `p:${p.id}`, k: 'me', p, title: p.title, start: p.start, end: p.end || p.start, time: p.time ? p.time.replace('-', '–') : '' });

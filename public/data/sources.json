@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:30:37.805Z",
+ "updated": "2026-12-09T13:49:40.516Z",
  "sources": [
   {
    "id": "bexco",
@@ -96,10 +96,10 @@
    "label": "링커리어",
    "group": "portal",
    "home": "https://linkareer.com/list/contest",
-   "count": 338,
-   "fetchedAt": "2026-12-08T16:30:37.805Z",
+   "count": 339,
+   "fetchedAt": "2026-12-09T13:49:40.516Z",
    "stale": null,
-   "kept": 316
+   "kept": 322
   },
   {
    "id": "seoulculture",

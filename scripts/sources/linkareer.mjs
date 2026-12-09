@@ -26,7 +26,7 @@ export default {
           const end = kst(a.recruitCloseAt);
           if (end < addDays(today, -3)) continue;
           const img = a.thumbnailImage && a.thumbnailImage.__ref ? (cache[a.thumbnailImage.__ref] || {}).url : '';
-          rows.push({ sid: a.id, title: a.title, start: today, end, venue: '온라인·주최처 안내', host: a.organizationName || '', online: true, url: `https://linkareer.com/activity/${a.id}`, image: img || '', category: kind });
+          rows.push({ sid: a.id, title: a.title, start: today, end, venue: '온라인·주최처 안내', host: a.organizationName || '', online: true, startOpen: true, url: `https://linkareer.com/activity/${a.id}`, image: img || '', category: kind });
         }
         log(`${kind} ${page}쪽: ${acts.length}건 (새 ${fresh})`);
         if (!fresh) break;

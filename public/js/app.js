@@ -1,4 +1,6 @@
 // FairMate — 해시 라우터 · 틀(왼쪽 메뉴 · 위 줄 · 아래 탭) · 로그인 · 알림 · 첫 화면
+// 공식 주소는 fair.pages.kr 하나 — 구글 로그인 리디렉션도 여기만 등록돼 있다. 기본 주소(fairmate.pages.dev)로 오면 그쪽으로 보낸다
+if (location.hostname === 'fairmate.pages.dev') location.replace(`https://fair.pages.kr${location.pathname}${location.search}${location.hash}`);
 import { $, $$, esc, icon, h, toast, closeAll, overlay, GLOGO, LOGO } from './ui.js';
 import { load, DB, store, popularTerms, suggest, rememberSearch, diff, today } from './data.js';
 import { openEvent } from './parts.js';
@@ -25,17 +27,17 @@ const bell = () => { const n = unread().length; return `<button type="button" cl
 
 function shell() {
   const app = $('#app');
-  app.innerHTML = `<aside class="side" aria-label="주 메뉴"><a class="logo" href="#/home">${LOGO}FairMate</a>
-   ${[...MENU, ...MORE].map(([id, n, ic]) => `<a class="nv" href="#/${id}" data-r="${id}">${icon(ic)}${n}</a>`).join('')}
+  app.innerHTML = `<aside class="side" aria-label="주 메뉴"><a class="logo" href="/">${LOGO}FairMate</a>
+   ${[...MENU, ...MORE].map(([id, n, ic]) => `<a class="nv" href="${id === 'home' ? '/' : `#/${id}`}" data-r="${id}">${icon(ic)}${n}</a>`).join('')}
    <a class="nv" href="#/settings" data-r="settings">${icon('gear')}설정</a>
    <span class="gap"></span>
    <div class="promo" id="promo"></div>
    <small>일정·장소는 바뀔 수 있어요. 가기 전에 공식 안내를 꼭 확인하세요.</small></aside>
-  <div class="wrap"><header class="top"><a class="logo" href="#/home">${LOGO}FairMate</a>
+  <div class="wrap"><header class="top"><a class="logo" href="/">${LOGO}FairMate</a>
    <div class="sbox" id="sbox" role="search"><div class="sin">${icon('search')}<input id="gq" type="search" placeholder="행사명 · 장소 · 주최 · 분야로 검색" autocomplete="off" aria-label="행사 검색" enterkeyhint="search"></div><div class="sug" id="sug" hidden></div></div>
    <span class="sp"></span><a class="ib w" id="msearch" href="#/explore?focus=1" aria-label="검색">${icon('search')}</a><span id="bellw">${bell()}</span><span id="accw" style="position:relative">${accountBtn()}</span></header>
   <main id="main" tabindex="-1"></main></div>
-  <nav class="tabs" aria-label="하단 메뉴">${MENU.map(([id, n, ic]) => `<a href="#/${id}" data-r="${id}">${icon(ic)}<span>${n}</span></a>`).join('')}<button type="button" id="morebtn" aria-label="더보기">${icon('more')}<span>더보기</span></button></nav>`;
+  <nav class="tabs" aria-label="하단 메뉴">${MENU.map(([id, n, ic]) => `<a href="${id === 'home' ? '/' : `#/${id}`}" data-r="${id}">${icon(ic)}<span>${n}</span></a>`).join('')}<button type="button" id="morebtn" aria-label="더보기">${icon('more')}<span>더보기</span></button></nav>`;
   $('#msearch').style.display = 'none';
   const mq = matchMedia('(max-width:1023px)'); const fit = () => { $('#msearch').style.display = mq.matches ? '' : 'none'; }; fit(); mq.addEventListener('change', fit);
   paintPromo();
@@ -150,6 +152,15 @@ async function boot() {
   shell();
   await loadMe();
   window.addEventListener('hashchange', route);
+  // 홈 링크(/)는 쪽을 새로 읽지 않고 해시만 비워 첫 화면으로 — 새 창·수식 키는 그대로 둔다
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="/"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+    e.preventDefault();
+    if (location.hash || location.search) history.pushState(null, '', '/');
+    route();
+  });
+  window.addEventListener('popstate', () => { if (!location.hash) route(); });
   await route();
   if (res) loginNotice(res);
   else if (me.calendar) quietSync();
@@ -160,7 +171,7 @@ async function loginNotice(res) {
   if (res === 'ok') {
     toast('로그인했어요 · 구글 캘린더가 연결됐어요', 3000);
     try { const n = await syncUp(); if (n) toast(`담아 둔 일정 ${n}건을 구글 캘린더에 넣었어요`, 4500); } catch { /* 설정에서 다시 */ }
-    if (location.hash.startsWith('#/calendar') || location.hash.startsWith('#/mine') || location.hash.startsWith('#/home') || !location.hash) route();
+    if (location.hash.startsWith('#/calendar') || location.hash.startsWith('#/mine') || !location.hash) route();
   } else if (res === 'nocal') toast('로그인은 됐지만 캘린더 권한이 빠졌어요. 설정에서 다시 연결해 주세요', 6000, { label: '설정', fn: () => { location.hash = '#/settings'; } });
   else if (res === 'cancel') toast('로그인을 취소했어요');
   else toast('로그인하지 못했어요. 잠시 뒤 다시 해 주세요', 5000);

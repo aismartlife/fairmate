@@ -31,7 +31,7 @@ photo(`workers/cdn-photo`)와 같은 구조 · 같은 구글 OAuth 클라이언�
 - 로그인 한 번에 받는 권한: `openid email profile` + `calendar.events`(일정 읽기 · 쓰기) + `calendar.calendarlist.readonly`(캘린더 목록). 목록 권한이 빠져도 기본 캘린더로 동작한다.
 - 캘린더 API 는 브라우저가 접근 토큰으로 직접 부른다(`public/js/gcal.js`). 담은 행사는 `extendedProperties.private.fairmateId`, 내가 만든 일정은 `fairmatePersonal` 로 표시해 중복 · '담김'을 가린다.
 - 비밀 변수(Pages): `AUTH_SECRET`(사이트 전용) · `GOOGLE_CLIENT_ID` · `GOOGLE_CLIENT_SECRET`(공용) — `python3 ../scripts/cf-project.py fairmate secrets --new`.
-- 구글 콘솔: 승인된 리디렉션 URI 에 `https://fair.pages.kr/api/auth/google/callback` · `https://fairmate.pages.dev/api/auth/google/callback`, Calendar API 사용, 동의 화면에 위 두 캘린더 범위.
+- 구글 콘솔: 승인된 리디렉션 URI 는 `https://fair.pages.kr/api/auth/google/callback` 하나(공식 주소 — 기본 주소 fairmate.pages.dev 로 오면 화면이 fair.pages.kr 로 보낸다), Calendar API 사용, 동의 화면에 위 두 캘린더 범위.
 - 로컬 확인: `node scripts/mock-google.mjs`(흉내 구글) + `npx wrangler pages dev --port 8792`(`.dev.vars` 에 `GOOGLE_MOCK=http://127.0.0.1:8799`, `AUTH_SECRET`, `GOOGLE_CLIENT_ID=mock`, `GOOGLE_CLIENT_SECRET=mock`).
 
 ## 자료 흐름

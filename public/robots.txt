@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fairmate.pages.dev/sitemap.xml
+Sitemap: https://fair.pages.kr/sitemap.xml
