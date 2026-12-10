@@ -120,8 +120,12 @@ function openBell() {
 
 // ── 라우터 ──
 let token = 0;
+// 마지막으로 그린 주소 — 창을 닫는 뒤로 가기처럼 주소가 그대로인 popstate 는 다시 그리지 않는다(쪽이 맨 위로 튀지 않게)
+const here = () => location.pathname + location.search + location.hash;
+let drawn = '';
 async function route() {
   const my = ++token;
+  drawn = here();
   closeAll();
   const raw = location.hash.replace(/^#\/?/, '') || 'home';
   const [path, qs] = raw.split('?');
@@ -160,7 +164,7 @@ async function boot() {
     if (location.hash || location.search) history.pushState(null, '', '/');
     route();
   });
-  window.addEventListener('popstate', () => { if (!location.hash) route(); });
+  window.addEventListener('popstate', () => { if (!location.hash && here() !== drawn) route(); });
   await route();
   if (res) loginNotice(res);
   else if (me.calendar) quietSync();

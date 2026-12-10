@@ -213,11 +213,11 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
 
   /* ── 모양 ── */
   var CSS = '' +
-    '.pi-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,42,.5);overscroll-behavior:contain;touch-action:pan-x pan-y}' +
+    '.pi-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,42,.5);overscroll-behavior:contain;touch-action:none}' +
     '.pi-inl,.pi-box{--pi:' + cfg.accent + '}.pi-inl{display:block}.pi-inl .pi-cap small,.pi-inl .pi-gains li{color:inherit;opacity:.72}.pi-inl .pi-gains{border-color:rgba(127,127,127,.25)}.pi-box{width:min(420px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#fff;color:#111827;border-radius:18px;box-shadow:0 20px 60px rgba(15,23,42,.35);overflow:hidden;font:14px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif;animation:pi-up .22s ease-out}' +
     '.pi-hd{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;border-bottom:1px solid #eef0f4}.pi-hd img{width:34px;height:34px;border-radius:9px;flex:none}.pi-hd b{flex:1;min-width:0;font-size:15px;line-height:1.3}.pi-hd small{display:block;font-weight:400;color:#6b7280;font-size:12px}' +
     '.pi-x{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#6b7280;font-size:20px;line-height:1;cursor:pointer}.pi-x:hover{background:#f1f3f7}' +
-    '.pi-bd{flex:1;min-height:0;overflow:auto;padding:12px 14px 6px;-webkit-overflow-scrolling:touch}' +
+    '.pi-bd{flex:1;min-height:0;overflow:auto;padding:12px 14px 6px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}' +
     '.pi-box *,.pi-bar *{box-sizing:border-box}' +
     '.pi-art{display:block;width:100%;height:auto;max-height:min(30dvh,190px);border-radius:12px;background:#eef1f6;border:1px solid #e5e8ee;color:var(--pi)}' +
     '.pi-ring{fill:none;stroke:var(--pi,currentColor);stroke-width:2.4;animation:pi-pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}' +
@@ -250,6 +250,26 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
   }
   var layers = [];
   function closeAll() { layers.slice().reverse().forEach(function (l) { l.close(true); }); }
+
+  /* 창이 떠 있는 동안 뒤쪽 쪽을 그 자리에 묶는다 — 뒤쪽이 스크롤되면 주소창이 숨었다 나오며 창이 흔들린다.
+     body 를 position:fixed 로 세우고(iOS 도 막힌다) 닫을 때 같은 자리로 돌려놓는다. */
+  var locked = null;
+  function lockScroll() {
+    if (locked) return;
+    var de = document.documentElement, b = document.body, y = window.scrollY || de.scrollTop || 0, gap = window.innerWidth - de.clientWidth;
+    var set = [[de, 'overflow', 'hidden'], [b, 'position', 'fixed'], [b, 'top', -y + 'px'], [b, 'left', '0'], [b, 'right', '0'], [b, 'width', '100%'], [b, 'overflow', 'hidden']];
+    if (gap > 0) set.push([b, 'paddingRight', gap + 'px']);
+    locked = { y: y, old: set.map(function (x) { return [x[0], x[1], x[0].style[x[1]]]; }) };
+    set.forEach(function (x) { x[0].style[x[1]] = x[2]; });
+  }
+  function unlockScroll() {
+    if (!locked || layers.length) return;
+    var de = document.documentElement, y = locked.y;
+    locked.old.forEach(function (x) { x[0].style[x[1]] = x[2]; });
+    locked = null;
+    var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y); de.style.scrollBehavior = sb;
+  }
 
   /* ── 단계 안내(창 안 · 설정 쪽 어디든 같은 모양) ── */
   function mount(el, opt) {
@@ -304,10 +324,22 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
     });
     box.querySelector('.pi-x').addEventListener('click', function () { layer.close(); });
     ov.addEventListener('mousedown', function (e) { if (e.target === ov) layer.close(); });
+    // 본문이 넘길 것이 없거나 끝에 닿았을 때의 끌기는 여기서 멈춘다(뒤쪽으로 번지지 않게)
+    var ty = 0;
+    ov.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+    ov.addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1) { e.preventDefault(); return; }
+      var dy = e.touches[0].clientY - ty;
+      if (!bd.contains(e.target) || bd.scrollHeight <= bd.clientHeight + 1) { e.preventDefault(); return; }
+      if ((dy > 0 && bd.scrollTop <= 0) || (dy < 0 && bd.scrollTop + bd.clientHeight >= bd.scrollHeight - 1)) e.preventDefault();
+    }, { passive: false });
+    ov.addEventListener('wheel', function (e) {
+      if (!bd.contains(e.target) || bd.scrollHeight <= bd.clientHeight + 1) e.preventDefault();
+    }, { passive: false });
     var layer = { close: function (fromPop) {
       var k = layers.indexOf(layer); if (k < 0) return; layers.splice(k, 1);
       document.removeEventListener('keydown', onKey, true); window.removeEventListener('popstate', onPop);
-      ov.remove(); if (prev && prev.focus) try { prev.focus(); } catch (e) { /* 사라진 요소 */ }
+      ov.remove(); unlockScroll(); if (prev && prev.focus) try { prev.focus({ preventScroll: true }); } catch (e) { /* 사라진 요소 */ }
       if (!fromPop && history.state && history.state.pagesInstall === layer.id) history.back();
     } };
     layer.id = now();
@@ -322,6 +354,7 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
     try { history.pushState(Object.assign({}, history.state, { pagesInstall: layer.id }), '', location.href); } catch (e) { /* 막힌 곳 */ }
     window.addEventListener('popstate', onPop);
     document.addEventListener('keydown', onKey, true);
+    lockScroll();
     document.body.appendChild(ov);
     var go = box.querySelector('.pri') || box.querySelector('button'); if (go) go.focus({ preventScroll: true });
     return layer;
