@@ -8,8 +8,8 @@ export default {
   label: '코엑스',             // 화면에 보이는 출처 이름
   group: 'venue',             // venue(전시장·컨벤션) | portal(포털·협회) | api(공공 API) | academic(학술) | festival(축제·지역)
   home: 'https://…',          // 출처 대표 주소(출처 목록·원문 링크 대체)
-  needsKey: 'DATA_SERVICE_KEY', // (선택) 환경 변수 키가 없으면 건너뛴다 — 오류가 아니다
-  //                            공공데이터는 키 대신 공개 묶음을 읽는다: `lib/publicdata.mjs` readTable(표 이름, {keys})
+  needsKey: 'SOME_API_KEY',   // (선택) 환경 변수 키가 없으면 건너뛴다 — 오류가 아니다
+  //                            공공데이터는 원천을 부르지 않고 공개 묶음을 읽는다: `lib/publicdata.mjs` readTable(표 이름, {keys})
   async collect({ get, getJson, today, env, log }) { return rows },
 }
 ```

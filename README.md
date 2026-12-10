@@ -42,7 +42,7 @@ scripts/sources/*.mjs  →  collect.mjs  →  public/data/src/<id>.json
                                                               events.ics · feed.xml · sitemap.xml
 ```
 
-- 원천: 전시장 일정(코엑스 · 킨텍스 · 세텍 · 송도컨벤시아 · 대전컨벤션센터 · 경주화백 · 제주 ICC · 벡스코 · 엑스코 등) + 해외 주요 전시 + 서울문화포털(전시·축제) + 공모전 포털(위비티 · 링커리어) + 한국관광공사 TourAPI(축제, `DATA_SERVICE_KEY` 필요).
+- 원천: 전시장 일정(코엑스 · 킨텍스 · 세텍 · 송도컨벤시아 · 대전컨벤션센터 · 경주화백 · 제주 ICC · 벡스코 · 엑스코 등) + 해외 주요 전시 + 서울문화포털(전시·축제) + 공모전 포털(위비티 · 링커리어) + 한국관광공사 TourAPI · 전국문화축제표준데이터(축제 — 공공데이터 공개 묶음 public.pages.kr/publicdata 에서 읽는다, 키 없음).
 - 원천 하나가 실패하거나 비면 이전 파일을 두고 `stale` 로 표시한다. 사실을 지어내지 않는다(날짜 · 주소 · 이름은 원천 값 그대로).
 - 분류의 정본은 `public/data/taxonomy.json` 하나(수집기와 화면이 함께 읽는다).
 - 같은 제목 + 시작일은 하나로 합치고(원천 목록은 `srcs`), 끝난 지 60일이 넘은 행사는 뺀다. 180일 넘게 이어지는 상시 · 장기 행사는 달력 칸 대신 목록에서만 보인다.
@@ -51,7 +51,7 @@ scripts/sources/*.mjs  →  collect.mjs  →  public/data/src/<id>.json
 ## 명령
 
 ```bash
-npm run collect     # 원천 수집 (공개 묶음 PUBLICDATA_DIR → public.pages.kr → DATA_SERVICE_KEY 순으로 TourAPI 를 읽음)
+npm run collect     # 원천 수집 (공공데이터는 공개 묶음 PUBLICDATA_DIR → public.pages.kr 순으로 읽음)
 npm run build       # events.json 등 만들기
 npm run validate    # 자료 · 문구 · 설치 키트 · web-log 검사
 npm test            # 단위 시험
@@ -64,7 +64,6 @@ npm run mock && npm run dev   # 로컬 확인(흉내 구글 + Pages 개발 서�
 - data.go.kr 축제(TourAPI · 전국문화축제표준데이터)는 스마트라이프 공공데이터 수집기가 모아 공개 데이터 묶음(public.pages.kr)으로 내보낸 것을 읽는다(`scripts/lib/publicdata.mjs`).
 - `.github/workflows/collect.yml` — 손으로만 돌리는 예비(workflow_dispatch). 스케줄 없음.
 - `.github/workflows/ci.yml` — push · PR 마다 문법 · 시험 · 검사.
-- 저장소 비밀값: `DATA_SERVICE_KEY`(공공데이터포털 인증키) — `gh secret set DATA_SERVICE_KEY -R aismartlife/fairmate`.
 
 ## 배포
 
