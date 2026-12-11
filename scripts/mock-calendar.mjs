@@ -1,13 +1,12 @@
-/* 로컬 확인용 구글 흉내 서버 — 로그인(OAuth) · 토큰 · 캘린더 API 의 쓰는 부분만. 운영과는 관계없다.
- *   node scripts/mock-google.mjs            (기본 포트 8799)
- *   .dev.vars: GOOGLE_CLIENT_ID=mock  GOOGLE_CLIENT_SECRET=mock  AUTH_SECRET=<아무 글>  GOOGLE_MOCK=http://127.0.0.1:8799
+/* 로컬 확인용 구글 캘린더 흉내 서버 — 캘린더 API 의 쓰는 부분만. 운영과는 관계없다. 로그인은 scripts/mock-sla.mjs 가 흉내 낸다.
+ *   node scripts/mock-calendar.mjs          (기본 포트 8799)
+ *   .dev.vars: AUTH_SECRET=<아무 글>  SLA_MOCK=1  SLA_ORIGIN=http://localhost:8843  CALENDAR_MOCK=http://127.0.0.1:8799
  * 캘린더에는 '기본' 캘린더(내 일정 몇 개)와 '가족' 캘린더가 들어 있다. 만든 일정은 메모리에만 둔다.
  */
 import http from 'node:http';
 
 const PORT = +(process.env.PORT || 8799);
 const SELF = `http://127.0.0.1:${PORT}`;
-const b64u = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const body = (req) => new Promise((res) => { const c = []; req.on('data', (d) => c.push(d)); req.on('end', () => res(Buffer.concat(c))); });
 const json = (res, o, status = 200) => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
 const day = (n) => new Date(Date.now() + 9 * 3600e3 + n * 864e5).toISOString().slice(0, 10);
@@ -26,13 +25,6 @@ const endOf = (e) => (e.end.date ? e.end.date : e.end.dateTime.slice(0, 10));
 http.createServer(async (req, res) => {
   const u = new URL(req.url, SELF);
   const p = u.pathname;
-  if (p === '/o/oauth2/v2/auth') { const to = new URL(u.searchParams.get('redirect_uri')); to.searchParams.set('code', 'mock-code'); to.searchParams.set('state', u.searchParams.get('state')); res.writeHead(302, { location: to.toString() }); return res.end(); }
-  if (p === '/token') {
-    const f = new URLSearchParams((await body(req)).toString());
-    if (f.get('refresh_token') === 'revoked') return json(res, { error: 'invalid_grant' }, 400);
-    const id = `x.${b64u({ iss: 'https://accounts.google.com', aud: f.get('client_id'), sub: '1000000001', email: 'me@example.com', email_verified: true, name: '김행사', picture: '', exp: Math.floor(Date.now() / 1000) + 3600 })}.y`;
-    return json(res, { access_token: 'mock-access-' + Date.now(), expires_in: 3600, scope: process.env.MOCK_SCOPE || 'openid email profile https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.calendarlist.readonly', id_token: id, refresh_token: 'mock-refresh' });
-  }
   if (!/^Bearer mock-access-/.test(req.headers.authorization || '')) return json(res, { error: { code: 401, message: 'Invalid Credentials' } }, 401);
   if (p === '/calendar/v3/users/me/calendarList') return json(res, { items: cals });
   const m = /^\/calendar\/v3\/calendars\/([^/]+)\/events(?:\/([^/]+))?$/.exec(p);
@@ -52,4 +44,4 @@ http.createServer(async (req, res) => {
   if (req.method === 'PATCH') { const b = JSON.parse((await body(req)).toString() || '{}'); list[i] = { ...list[i], ...b, updated: new Date().toISOString() }; return json(res, list[i]); }
   if (req.method === 'DELETE') { list.splice(i, 1); res.writeHead(204); return res.end(); }
   return json(res, { error: { code: 405 } }, 405);
-}).listen(PORT, '127.0.0.1', () => console.log(`구글 흉내 서버 ${SELF}`));
+}).listen(PORT, '127.0.0.1', () => console.log(`캘린더 흉내 서버 ${SELF}`));

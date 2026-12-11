@@ -1,6 +1,4 @@
 // FairMate — 해시 라우터 · 틀(왼쪽 메뉴 · 위 줄 · 아래 탭) · 로그인 · 알림 · 첫 화면
-// 공식 주소는 fair.pages.kr 하나 — 구글 로그인 리디렉션도 여기만 등록돼 있다. 기본 주소(fairmate.pages.dev)로 오면 그쪽으로 보낸다
-if (location.hostname === 'fairmate.pages.dev') location.replace(`https://fair.pages.kr${location.pathname}${location.search}${location.hash}`);
 import { $, $$, esc, icon, h, toast, closeAll, overlay, GLOGO, LOGO } from './ui.js';
 import { load, DB, store, popularTerms, suggest, rememberSearch, diff, today } from './data.js';
 import { openEvent } from './parts.js';

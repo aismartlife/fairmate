@@ -46,6 +46,23 @@ for (const f of ['index.html', 'about.html', '404.html']) {
 if (!/web-log\.pages\.dev/.test(rd('_headers'))) bad('CSP 에 web-log.pages.dev 없음');
 for (const f of fs.readdirSync(P('js'))) if (/\b(alert|confirm|prompt)\s*\(/.test(rd('js/' + f).replace(/ev\['prompt'\]/g, ''))) bad(`네이티브 대화상자 ${f}`);
 
+// 화면 표준 — 화면에 RSS · 사이트맵 링크와 자료를 받은 날 · 갱신한 날을 두지 않는다(머리 태그 · robots.txt 는 무방). 기본 주소 넘기기는 쪽마다 host.js
+for (const f of ['index.html', 'about.html', '404.html', ...fs.readdirSync(P('js')).map((x) => 'js/' + x)]) {
+  const body = rd(f).replace(/<head>[\s\S]*?<\/head>/i, '');
+  if (/<a\b[^>]*href="\/(feed\.xml|rss(\.xml)?|sitemap\.xml)"/.test(body)) bad(`화면의 RSS · 사이트맵 링크 ${f}`);
+  if (/앱으로 설치<\/(a|button)>\s*<\/footer>/.test(body)) bad(`바닥글의 설치 링크 ${f}`);
+  if (/자료 갱신 \$\{|fetchedAt \? esc|\.slice\(0, 10\)\} 기준/.test(body)) bad(`자료를 받은 날 · 갱신한 날 표기 ${f}`);
+}
+for (const f of ['index.html', 'about.html', '404.html']) if (!rd(f).includes('<script src="/js/host.js"></script>')) bad(`host.js 없음 ${f}`);
+// 피드 — 사이트맵의 쪽이 모두 들어 있고, /rss 가 같은 파일로 열린다
+const feed = rd('feed.xml');
+for (const m of fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) if (!feed.includes(`<link>${m[1]}</link>`)) bad(`피드에 없는 쪽 ${m[1]}`);
+if (!/^\/rss\s+\/feed\.xml\s+200$/m.test(rd('_redirects'))) bad('/rss 넘김 없음');
+// 로그인 — 구글로 직접 가지 않는다(공통 로그인 · 토큰 중개)
+for (const f of ['src/services/account.js', 'src/lib/auth.js', 'functions/api/_middleware.js']) if (/accounts\.google\.com|oauth2\.googleapis\.com|GOOGLE_CLIENT/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))) bad(`구글 직접 로그인 코드 ${f}`);
+const wr = fs.readFileSync(path.join(ROOT, 'wrangler.toml'), 'utf8');
+if (!/binding = "DB"[\s\S]*smartlifeai_db/.test(wr) || !/binding = "SLA"\s+service = "backend"/.test(wr)) bad('wrangler.toml 에 공통 D1 · SLA 바인딩 없음');
+
 // 서비스 워커 · 설치 키트 버전
 const vs = new Set([...rd('index.html').matchAll(/pages-install\.js\?v=(\w+)/g)].map((m) => m[1]));
 if (vs.size !== 1) bad(`설치 키트 ?v= 가 하나가 아님 ${[...vs]}`);

@@ -5,9 +5,10 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
  * - 브라우저가 설치 창을 띄울 수 있으면(beforeinstallprompt) 붙잡아 두었다가 단추로 띄우고,
  *   못 띄우는 곳(iPhone · 삼성 인터넷 · Mac Safari · 다른 앱 안의 브라우저)에서는 단계마다 예시 그림과 함께 길을 알려 준다.
  * - 안내 창은 한 단계씩 넘겨 보고(이전 · 다음 · 점), 뒤로 가기는 창부터 닫고, 화면 밖으로 나가지 않는다.
- * - 설정: window.PagesInstallConfig = {name, icon, gains, accent, bar, link} 또는 <script src="/js/pages-install.js" defer data-name="PAGES Music" data-icon="/icons/icon-192.png"
- *          data-gains="좋은 점 하나|좋은 점 둘" data-accent="#3b82f6" data-bar="1" data-link="1"></script>
- *   · data-bar  아래쪽 안내 줄(휴대폰, 두 번째 방문부터) 켜기/끄기 (기본 켬)   · data-link 바닥글에 '앱으로 설치' 링크 (기본 켬)
+ * - 설정: window.PagesInstallConfig = {name, icon, gains, accent, bar} 또는 <script src="/js/pages-install.js" defer data-name="PAGES Music" data-icon="/icons/icon-192.png"
+ *          data-gains="좋은 점 하나|좋은 점 둘" data-accent="#3b82f6" data-bar="1"></script>
+ *   · data-bar  아래쪽 안내 줄(휴대폰, 두 번째 방문부터) 켜기/끄기 (기본 켬)
+ *   · 바닥글에는 설치 링크를 두지 않는다 — 설정 · 메뉴처럼 필요한 자리에 [data-install] 단추를 사이트가 직접 둔다.
  *   · [data-install] 이 붙은 요소를 누르면 안내 · 설치,  주소에 ?install=1 이 있으면 열 때 안내를 띄운다.
  *   · data-native="1" 이면 브라우저가 스스로 띄우는 설치 안내를 막지 않는다 (기본은 막고 안내 창 · 아래 줄로 대신한다)
  * - window.PagesInstall: info() · install() · open() · mount(el) · onChange(fn) · isApp()
@@ -23,7 +24,6 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
     accent: D.accent || (function () { var m = document.querySelector('meta[name="theme-color"]'); var c = m && m.content; return c && /^#[0-9a-f]{6}$/i.test(c) && lum(c) < 0.85 && lum(c) > 0.12 ? c : '#2563eb'; })(),
     gains: D.gains ? D.gains.split('|').filter(Boolean) : [],
     bar: D.bar !== '0',
-    link: D.link !== '0',
     native: D.native === '1',
     key: 'pi:' + location.host + ':'
   };
@@ -229,7 +229,6 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
     '.pi-bar{--pi:' + cfg.accent + ';position:fixed;left:10px;right:10px;bottom:calc(var(--tabs,0px) + env(safe-area-inset-bottom) + 10px);z-index:2147482000;margin:0 auto;max-width:520px;display:flex;align-items:center;gap:10px;padding:10px 8px 10px 12px;border-radius:16px;background:#fff;color:#111827;border:1px solid #e5e8ee;box-shadow:0 10px 34px rgba(20,30,60,.22);font:13px/1.4 system-ui,-apple-system,"Noto Sans KR",sans-serif;animation:pi-up .25s ease-out}' +
     '.pi-bar img{width:36px;height:36px;border-radius:9px;flex:none}.pi-bar span{flex:1;min-width:0}.pi-bar b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pi-bar small{display:block;color:#6b7280;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.pi-bar .go{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--pi);color:#fff;font:inherit;font-weight:700;cursor:pointer}.pi-bar .no{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#6b7280;font-size:18px;cursor:pointer}' +
-    '.pi-link{display:inline-flex;align-items:center;min-height:32px;vertical-align:middle;background:none;border:0;padding:0 4px;margin:0 0 0 8px;font:inherit;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}' +
     '.pi-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);z-index:2147483100;background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font:13px system-ui,-apple-system,"Noto Sans KR",sans-serif;max-width:90vw}' +
     '@keyframes pi-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes pi-pulse{0%,100%{opacity:1}50%{opacity:.25}}' +
     '@media (max-width:480px){.pi-ov{padding:0;align-items:flex-end}.pi-box{width:100%;max-height:100dvh;border-radius:18px 18px 0 0}}' +
@@ -384,14 +383,6 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
     b.querySelector('.no').addEventListener('click', function () { store.set('hide', now()); b.remove(); });
     document.body.appendChild(b);
   }
-  function link() {
-    if (!cfg.link || isApp() || info().state === 'none') return;
-    var f = document.querySelector('footer');
-    if (!f || f.querySelector('[data-install]')) return;
-    ensureStyle();
-    var a = document.createElement('button'); a.type = 'button'; a.className = 'pi-link'; a.setAttribute('data-install', ''); a.textContent = '앱으로 설치';
-    f.appendChild(a);
-  }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-install]');
     if (!t) return;
@@ -400,7 +391,6 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
   function start() {
     var q = new URLSearchParams(location.search);
     if (q.get('install') === '1' && !isApp()) { q.delete('install'); try { history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) { /* 그대로 */ } setTimeout(open, 400); }
-    link(); setTimeout(link, 1800);
     if (!store.get('seen', 0)) store.set('seen', now());
     if (cfg.bar) { setTimeout(bar, 2500); held.subs.push(function () { bar(); }); }
   }

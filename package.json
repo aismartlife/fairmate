@@ -9,7 +9,7 @@
     "validate": "node scripts/validate.mjs",
     "test": "node --test scripts/tests/*.test.mjs",
     "dev": "wrangler pages dev --port 8792",
-    "mock": "node scripts/mock-google.mjs",
+    "mock": "node scripts/mock-sla.mjs & node scripts/mock-calendar.mjs",
     "functions": "wrangler pages functions build --outdir /tmp/fairmate-fn"
   }
 }

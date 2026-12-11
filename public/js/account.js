@@ -1,4 +1,4 @@
-// 계정 — 구글 로그인(서버 /api/auth/*)과 지금 로그인한 이용자. 세션은 서버의 서명 쿠키, 이 쪽은 /api/auth/me 의 답만 들고 있는다.
+// 계정 — 구글 로그인(서버 /api/auth/* — PAGES 공통 로그인을 거친다)과 지금 로그인한 이용자. 세션은 서버의 서명 쿠키, 이 쪽은 /api/auth/me 의 답만 들고 있는다.
 export const me = { loaded: false, ready: false, user: null, calendar: false, api: 'https://www.googleapis.com' };
 const subs = new Set();
 export const onMe = (f) => { subs.add(f); return () => subs.delete(f); };

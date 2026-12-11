@@ -7,7 +7,7 @@ const POST = [/^\/api\/token$/, /^\/api\/auth\/logout$/];
 
 export async function onRequest({ request, next, env }) {
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
-  const mock = !!env.GOOGLE_MOCK && path.startsWith('/api/mock/');   // 로컬 흉내 서버로 가는 길은 캘린더 API 의 POST · PATCH · DELETE 도 지난다
+  const mock = env.SLA_MOCK === '1' && !!env.CALENDAR_MOCK && path.startsWith('/api/mock/');   // 로컬 흉내 서버로 가는 길은 캘린더 API 의 POST · PATCH · DELETE 도 지난다
   const post = request.method === 'POST' && POST.some((re) => re.test(path));
   if (request.method !== 'GET' && request.method !== 'HEAD' && !post && !mock) return new Response('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
   try {

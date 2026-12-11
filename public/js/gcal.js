@@ -1,5 +1,5 @@
 // 구글 캘린더 — 브라우저가 접근 토큰(/api/token)으로 본인 캘린더를 직접 읽고 쓴다. 서버에는 일정이 남지 않는다.
-import { me } from './account.js';
+import { me, loadMe } from './account.js';
 import { addDays } from './data.js';
 
 let tok = null;
@@ -8,7 +8,7 @@ export class CalError extends Error { constructor(code, msg) { super(msg || code
 async function token(force) {
   if (!force && tok && tok.exp > Date.now() + 60e3) return tok.t;
   const r = await fetch('/api/token', { method: 'POST', credentials: 'same-origin' });
-  if (r.status === 401) { tok = null; const j = await r.json().catch(() => ({})); throw new CalError(j.code || 'signin', j.error); }
+  if (r.status === 401) { tok = null; const j = await r.json().catch(() => ({})); if (me.calendar) loadMe(); throw new CalError(j.code || 'signin', j.error); }
   if (!r.ok) throw new CalError('google', '구글에서 답이 없어요');
   const j = await r.json();
   tok = { t: j.access_token, exp: j.exp };

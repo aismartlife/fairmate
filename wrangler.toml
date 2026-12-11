@@ -1,5 +1,17 @@
-# Cloudflare Pages `fairmate` (fair.pages.kr · fairmate.pages.dev · Cloudflare 계정 Smart Life AI) — 정적 파일(public/) + 로그인용 함수 functions/api/*(구글 로그인 · 접근 토큰, DB 없음). 비밀값: AUTH_SECRET · GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET.
-# 배포: main 에 push 하면 Pages Git 연결이 가져간다(빌드 명령 없음 — 자료는 collect 워크플로가 만들어 커밋). 로컬 확인: node scripts/mock-google.mjs (흉내 구글) + npx wrangler pages dev --port 8792 (.dev.vars 에 GOOGLE_MOCK)
+# Cloudflare Pages `fairmate` (fair.pages.kr · fairmate.pages.dev · Cloudflare 계정 Smart Life AI) — 정적 파일(public/) + 로그인용 함수 functions/api/*(공통 로그인 · 접근 토큰). 비밀값: AUTH_SECRET.
+# 배포: main 에 push 하면 Pages Git 연결이 가져간다(자료는 collect 워크플로가 만들어 커밋). 이 파일이 Pages 설정의 정본이라 바인딩도 여기에 적는다(대시보드 · API 로 건 값은 쓰이지 않는다).
+# 로컬 확인: node scripts/mock-sla.mjs (흉내 공통 로그인) + node scripts/mock-calendar.mjs (흉내 캘린더) + npx wrangler pages dev --port 8792 — README '로그인 · 구글 캘린더'
 name = "fairmate"
 compatibility_date = "2026-11-01"
 pages_build_output_dir = "./public"
+
+# 공통 계정 — 자매 사이트와 함께 쓰는 D1. 로그인해 돌아올 때 표(ticket)를 쓰고 계정을 읽는 데만 쓴다(사이트 전용 표 없음)
+[[d1_databases]]
+binding = "DB"
+database_name = "smartlifeai_db"
+database_id = "57644404-9faf-4519-8bec-d5e853f778d8"
+
+# 구글 접근 토큰을 내주는 Worker backend(sla.pages.kr 의 백엔드) — 갱신 토큰 · 클라이언트 비밀은 그쪽에만 있다
+[[services]]
+binding = "SLA"
+service = "backend"

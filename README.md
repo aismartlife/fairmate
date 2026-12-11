@@ -3,7 +3,7 @@
 박람회, 전시회, 학술대회, 컨퍼런스, 축제, 마켓까지 흩어진 행사 일정을 모아 **형식 · 분야 · 지역 · 대상**으로 나누고, 달력으로 보고, 나에게 맞는 행사를 추천하고, 관람 · 부스 참가 · 학술 발표 준비를 돕는 정적 사이트.
 
 - 주소: https://fair.pages.kr (기본 주소 fairmate.pages.dev · Cloudflare Pages · Smart Life AI 계정)
-- 저장소: `aismartlife/fairmate` · 정적 사이트 + 로그인용 Pages Functions(`functions/api/*`, DB 없음) · 이용자 기록은 브라우저(`localStorage fairmate.v1`)와, 구글로 로그인했을 때 본인 구글 캘린더에만.
+- 저장소: `aismartlife/fairmate` · 정적 사이트 + 로그인용 Pages Functions(`functions/api/*` — 공통 로그인, 사이트 전용 표 없음) · 이용자 기록은 브라우저(`localStorage fairmate.v1`)와, 구글로 로그인했을 때 본인 구글 캘린더에만.
 
 ## 화면
 
@@ -24,15 +24,17 @@
 
 ## 로그인 · 구글 캘린더
 
-photo(`workers/cdn-photo`)와 같은 구조 · 같은 구글 OAuth 클라이언트. 서버는 DB 없이 쿠키만 쓴다.
+Cloudflare 계정 Smart Life AI 의 공통 로그인을 쓴다 — 이 사이트는 구글로 직접 가지 않는다. 로그인과 구글 권한 동의는 sla.pages.kr 이 맡고, 계정은 함께 쓰는 D1 `smartlifeai_db` 의 공통 표에 있다(pages.kr 저장소 `workers/STRUCTURE.md`). 공통 연결 파일 `src/services/sla.js` 는 `workers/scripts/sla-kit.py` 가 넣는 사본이라 여기서 고치지 않는다.
 
-- `functions/api/auth/[[path]].js` — `/api/auth/me · google/begin · google/callback · logout`, `functions/api/token.js` — `POST /api/token`(한 시간짜리 접근 토큰), `functions/api/mock/[[path]].js` — 로컬 확인 전용(`GOOGLE_MOCK` 이 있을 때만).
-- 쿠키: `fm_s`(서명 세션) · `fm_r`(AES-GCM 으로 봉한 새로 고침 토큰, `/api` 에만) · `fm_u`(표시용).
-- 로그인 한 번에 받는 권한: `openid email profile` + `calendar.events`(일정 읽기 · 쓰기) + `calendar.calendarlist.readonly`(캘린더 목록). 목록 권한이 빠져도 기본 캘린더로 동작한다.
+- 흐름: `GET /api/auth/google/begin` → sla.pages.kr(`site=fair` · `scope=calendar`) → `GET /api/auth/sso?ticket=&state=[&granted=][&error=]` 에서 한 번 쓰는 표(ticket)를 지우며 계정을 받아 세션 쿠키를 굽는다. sla.pages.kr 에 로그인돼 있고 캘린더 권한도 받아 두었으면 구글 화면 없이 바로 돌아온다. 로그아웃한 브라우저는 다음 로그인에서 계정을 다시 고른다(`fm_o`).
+- `functions/api/auth/[[path]].js` — `/api/auth/me · google/begin · sso · logout`, `functions/api/token.js` — `POST /api/token`(한 시간짜리 접근 토큰), `functions/api/mock/[[path]].js` — 로컬 확인 전용(`SLA_MOCK=1` 과 `CALENDAR_MOCK` 이 있을 때만).
+- 쿠키: `fm_s`(서명 세션 — 공통 계정 id · 메일 · 이름 · 사진 · 캘린더 권한 여부) · `fm_u`(표시용) · `fm_o`(로그아웃 표시, `/api/auth` 에만). 요청마다 DB 를 읽지 않는다.
+- 청하는 권한: 서비스 이름 `calendar` = `calendar.events`(일정 읽기 · 쓰기) + `calendar.calendarlist.readonly`(캘린더 목록). 둘 가운데 하나라도 빼고 동의하면 로그인만 되고(`?login=nocal`) 설정의 '권한 다시 받기'로 다시 청한다.
+- 접근 토큰: 구글 갱신 토큰 · 클라이언트 비밀은 이 사이트에 오지 않는다. `/api/token` 이 서비스 바인딩 `SLA`(Worker `backend`)에서 접근 토큰을 받아 주고, 권한이 거둬졌으면(`no_grant` · `reconnect`) `401 relink` 와 함께 세션의 캘린더 표시를 내린다. '구글 연결 끊기'(`POST /api/auth/logout?revoke=1`)는 보관된 연결을 지우고 구글 쪽 권한도 거둔다.
 - 캘린더 API 는 브라우저가 접근 토큰으로 직접 부른다(`public/js/gcal.js`). 담은 행사는 `extendedProperties.private.fairmateId`, 내가 만든 일정은 `fairmatePersonal` 로 표시해 중복 · '담김'을 가린다.
-- 비밀 변수(Pages): `AUTH_SECRET`(사이트 전용) · `GOOGLE_CLIENT_ID` · `GOOGLE_CLIENT_SECRET`(공용) — `python3 ../scripts/cf-project.py fairmate secrets --new`.
-- 구글 콘솔: 승인된 리디렉션 URI 는 `https://fair.pages.kr/api/auth/google/callback` 하나(공식 주소 — 기본 주소 fairmate.pages.dev 로 오면 화면이 fair.pages.kr 로 보낸다), Calendar API 사용, 동의 화면에 위 두 캘린더 범위.
-- 로컬 확인: `node scripts/mock-google.mjs`(흉내 구글) + `npx wrangler pages dev --port 8792`(`.dev.vars` 에 `GOOGLE_MOCK=http://127.0.0.1:8799`, `AUTH_SECRET`, `GOOGLE_CLIENT_ID=mock`, `GOOGLE_CLIENT_SECRET=mock`).
+- 바인딩(`wrangler.toml` 이 정본): D1 `DB` = `smartlifeai_db`, 서비스 `SLA` = Worker `backend`. 비밀 변수(Pages): `AUTH_SECRET`(사이트 전용) — `python3 ../scripts/cf-project.py fairmate secrets --new`.
+- 주소: 대표 주소는 fair.pages.kr 하나(슬라 명부에 이 주소만 있다). 기본 주소 fairmate.pages.dev 로 오면 `public/js/host.js` 가 같은 경로로 넘긴다(`/api` · 자료 파일은 그대로).
+- 로컬 확인: `node scripts/mock-sla.mjs`(흉내 공통 로그인, 8843) + `node scripts/mock-calendar.mjs`(흉내 캘린더, 8799) + `npx wrangler pages dev --port 8792`. `.dev.vars` 에 `AUTH_SECRET=<아무 글>` · `SLA_MOCK=1` · `SLA_ORIGIN=http://localhost:8843` · `CALENDAR_MOCK=http://127.0.0.1:8799`. 로컬 D1 에는 공통 표가 있어야 한다 — `npx wrangler d1 execute smartlifeai_db --local --file ../smartlifeai/db/schema.sql`. 흐름 시험은 `npm test`(`scripts/tests/auth.test.mjs` — 서버 없이 돈다).
 
 ## 자료 흐름
 

@@ -19,7 +19,7 @@ export function notes() {
     const fresh = DB.events.filter((e) => e.end >= t && !known.has(e.id) && (e.topics.some((x) => I.topics.includes(x)) || I.forms.includes(e.form) || I.regions.includes(e.region)));
     if (fresh.length && known.size) out.push({ id: `new:${DB.updated.slice(0, 10)}:${fresh.length}`, kind: '신규 행사', icon: 'star', title: `관심 분야에 새 행사 ${fresh.length}건`, text: fresh.slice(0, 2).map((e) => e.title).join(' · '), href: '#/explore?new=1', w: 2 });
   }
-  if (S.upd && DB.updated && S.upd !== DB.updated) out.push({ id: `upd:${DB.updated}`, kind: '서비스', icon: 'info', title: '행사 자료가 새로 갱신됐어요', text: `${DB.events.length}건 · ${DB.updated.slice(0, 10)} 기준`, href: '#/explore', w: 1 });
+  if (S.upd && DB.updated && S.upd !== DB.updated) out.push({ id: `upd:${DB.updated}`, kind: '서비스', icon: 'info', title: '행사 자료가 새로 갱신됐어요', text: `행사 ${DB.events.length}건을 볼 수 있어요`, href: '#/explore', w: 1 });
   return out.sort((a, b) => b.w - a.w);
 }
 export const unread = () => { const r = new Set(store.get().notify.read); return notes().filter((n) => !r.has(n.id)); };
