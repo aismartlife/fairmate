@@ -1,3 +1,4 @@
 /rss  /feed.xml  200
 /rss.xml  /feed.xml  200
 /calendar.ics  /events.ics  200
+/e/*  /  200

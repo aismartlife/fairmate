@@ -20,7 +20,7 @@
 | `#/stats` | 전체 행사 통계(분포 · 월별 시계열 · 원천) · 내 활동 통계 |
 | `#/about` | 소개 · 이용 방법 · FAQ · 운영 정책 · 개인정보 처리 · 이용 약관 |
 | `#/settings` | 구글 로그인 · 구글 캘린더 연동(켜기 · 알림 · 볼 캘린더 · 보내기 · 가져오기) · 관심 분야 · 알림 · 앱 설치 · 기록 지우기 |
-| `#/e/<id>` | 행사 상세 — 내 캘린더에 담기 · 참여 상태 · 알림 · 메모 · 비슷한 행사 · 같은 지역 · 지도 · 공유 |
+| `/e/<id>` · `#/e/<id>` | 행사 상세(첫 화면 위의 창 — `/e/<id>` 는 `_redirects` 가 첫 화면으로 답하고, 창이 떠 있는 동안 주소 · 제목 · canonical 이 그 행사를 가리킨다. 피드와 공유 주소가 이 주소를 쓴다) — 내 캘린더에 담기 · 참여 상태 · 알림 · 메모 · 비슷한 행사 · 같은 지역 · 지도 · 공유 |
 
 ## 로그인 · 구글 캘린더
 
@@ -55,7 +55,7 @@ scripts/sources/*.mjs  →  collect.mjs  →  public/data/src/<id>.json
 ```bash
 npm run collect     # 원천 수집 (공공데이터는 공개 묶음 PUBLICDATA_DIR → public.pages.kr 순으로 읽음)
 npm run build       # events.json 등 만들기
-npm run validate    # 자료 · 문구 · 설치 키트 · web-log 검사
+npm run validate    # 자료 · 문구 · 설치 키트 · 머리 태그(방문 수집 · 광고 불러오기) · 피드 주소 검사
 npm test            # 단위 시험
 npm run mock && npm run dev   # 로컬 확인(흉내 구글 + Pages 개발 서버, 각각 다른 터미널)
 ```

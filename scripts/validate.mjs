@@ -19,6 +19,7 @@ const ev = js('data/events.json');
 const ids = new Set();
 for (const e of ev.events) {
   if (ids.has(e.id)) bad(`id 중복 ${e.id}`);
+  if (!/^[\w-]+$/.test(e.id)) bad(`id 글자 ${e.id}`);   // 행사 주소 /e/<id> 에 그대로 쓰인다
   ids.add(e.id);
   if (!e.title) bad(`제목 없음 ${e.id}`);
   if (!valid(e.start) || !valid(e.end) || e.end < e.start) bad(`날짜 ${e.id} ${e.start}~${e.end}`);
@@ -40,7 +41,9 @@ for (const e of ev.events) if (BANNED.test(`${e.title} ${e.summary || ''}`)) bad
 const TAG = '<script src="https://web-log.pages.dev/t.js" defer></script>';
 for (const f of ['index.html', 'about.html', '404.html']) {
   const h = rd(f);
-  if (!h.includes(TAG)) bad(`web-log 한 줄 없음 ${f}`);
+  // 머리 태그 표준 — 방문 수집 · 광고 불러오기 두 줄이 <head> 안에 한 번씩, 이 순서로(광고 태그는 쪽에 직접 적지 않는다)
+  const head = h.slice(0, h.indexOf('</head>')), iLog = head.indexOf(TAG), iAd = head.indexOf('<script src="/js/pages-ad.js" data-in="fm_u" async></script>');
+  if (iLog < 0 || iAd < iLog || h.split('web-log.pages.dev/t.js').length !== 2 || h.split('/js/pages-ad.js').length !== 2 || /adsbygoogle/.test(h)) bad(`머리 태그 표준(방문 수집 · 광고 불러오기 줄) ${f}`);
   if (!/user-scalable=no/.test(h)) bad(`핀치 확대 허용 ${f}`);
 }
 if (!/web-log\.pages\.dev/.test(rd('_headers'))) bad('CSP 에 web-log.pages.dev 없음');
@@ -58,6 +61,10 @@ for (const f of ['index.html', 'about.html', '404.html']) if (!rd(f).includes('<
 const feed = rd('feed.xml');
 for (const m of fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) if (!feed.includes(`<link>${m[1]}</link>`)) bad(`피드에 없는 쪽 ${m[1]}`);
 if (!/^\/rss\s+\/feed\.xml\s+200$/m.test(rd('_redirects'))) bad('/rss 넘김 없음');
+// 피드의 주소는 모두 이 사이트의 것 — 행사는 /e/<id>(첫 화면이 그 행사 창을 연다)
+for (const m of feed.matchAll(/<(link|guid)[^>]*>([^<]*)<\/\1>/g)) if (!m[2].startsWith('https://fair.pages.kr/')) bad(`피드의 바깥 주소 ${m[2].slice(0, 80)}`);
+for (const m of feed.matchAll(/<link>https:\/\/fair\.pages\.kr\/e\/([^<]*)<\/link>/g)) if (!/^[\w-]+$/.test(m[1])) bad(`피드의 행사 주소 ${m[1]}`);
+if (!/^\/e\/\*\s+\/\s+200$/m.test(rd('_redirects'))) bad('/e/* 넘김 없음');   // 받는 쪽은 / — /index.html 로 적으면 Pages 가 그 줄을 버린다
 // 로그인 — 구글로 직접 가지 않는다(공통 로그인 · 토큰 중개)
 for (const f of ['src/services/account.js', 'src/lib/auth.js', 'functions/api/_middleware.js']) if (/accounts\.google\.com|oauth2\.googleapis\.com|GOOGLE_CLIENT/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))) bad(`구글 직접 로그인 코드 ${f}`);
 const wr = fs.readFileSync(path.join(ROOT, 'wrangler.toml'), 'utf8');

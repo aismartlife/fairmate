@@ -121,8 +121,28 @@ let token = 0;
 // 마지막으로 그린 주소 — 창을 닫는 뒤로 가기처럼 주소가 그대로인 popstate 는 다시 그리지 않는다(쪽이 맨 위로 튀지 않게)
 const here = () => location.pathname + location.search + location.hash;
 let drawn = '';
+// 행사 주소 /e/<id> — 홈 위에 그 행사 창을 연다(#/e/<id> 와 같은 화면). 창이 떠 있는 동안만 주소 · 제목 · 대표 주소가 그 행사를 가리키고, 닫으면 첫 화면(/)으로 돌아온다
+const EV_PATH = /^\/e\/([^/]+)\/?$/;
+const HOME_TITLE = 'FairMate · 박람회 · 전시 · 축제 · 공모전 일정';
+function openEventPage(id) {
+  const e = DB.byId.get(id), l = openEvent(id);
+  if (!l) return;
+  const link = $('link[rel="canonical"]'), url = `/e/${encodeURIComponent(id)}`;
+  try { history.replaceState(history.state, '', url); } catch { /* 막힌 곳 */ }
+  document.title = `${e.title} — FairMate`;
+  if (link) link.href = `https://fair.pages.kr${url}`;
+  const close = l.close;
+  l.close = (p) => { document.title = HOME_TITLE; if (link) link.href = 'https://fair.pages.kr/'; close(p); };
+}
 async function route() {
   const my = ++token;
+  // 길은 해시로 간다 — 행사 주소로 들어왔으면 바닥 칸을 첫 화면(/)으로 바꿔 두고, 해시가 없을 때만 그 행사 창을 연다
+  const pe = EV_PATH.exec(location.pathname);
+  let pathId = '';
+  if (pe) {
+    if (!location.hash) { try { pathId = decodeURIComponent(pe[1]); } catch { /* 깨진 주소 */ } }
+    try { history.replaceState(null, '', '/' + location.search + location.hash); } catch { /* 막힌 곳 */ }
+  }
   drawn = here();
   closeAll();
   const raw = location.hash.replace(/^#\/?/, '') || 'home';
@@ -141,7 +161,8 @@ async function route() {
   main.classList.remove('busy');
   try { await fn(root, q); } catch (e) { console.error(e); root.innerHTML = '<div class="empty"><b>화면을 그리지 못했어요</b>잠시 뒤 다시 열어 주세요.<br><button type="button" class="btn pri" onclick="location.reload()">새로 고침</button></div>'; }
   if (!location.hash.includes('keep')) window.scrollTo(0, 0);
-  document.title = name === 'home' ? 'FairMate · 박람회 · 전시 · 축제 · 공모전 일정' : `${TITLE[name] || 'FairMate'} · FairMate`;
+  document.title = name === 'home' ? HOME_TITLE : `${TITLE[name] || 'FairMate'} · FairMate`;
+  if (pathId) openEventPage(pathId);
 }
 
 async function boot() {

@@ -31,7 +31,7 @@ test('구글에 넣는 모양: 하루 종일 · 끝 날짜는 다음 날 · 표�
   assert.equal(b.extendedProperties.private.fairmateId, 'a');
   assert.deepEqual(b.reminders, { useDefault: false, overrides: [{ method: 'popup', minutes: 900 }] });
   assert.equal(G.fairBody(D.DB.byId.get('a'), 0).reminders.overrides.length, 0);
-  assert.match(b.description, /fair\.pages\.kr\/#\/e\/a/);
+  assert.match(b.description, /fair\.pages\.kr\/e\/a\n/);
   const p = G.personalBody({ id: 'p1', title: '미팅', start: '2026-12-10', end: '2026-12-10', time: '10:00-11:00' }, 0);
   assert.equal(p.start.dateTime, '2026-12-10T10:00:00+09:00'); assert.equal(p.extendedProperties.private.fairmatePersonal, 'p1');
   const q = G.personalBody({ id: 'p2', title: '출장', start: '2026-12-10', end: '2026-12-11' });

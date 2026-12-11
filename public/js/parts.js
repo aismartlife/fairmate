@@ -113,7 +113,12 @@ export function openEvent(id, layer) {
     const c = ev.target.closest('[data-ev]');
     if (ev.target.closest('[data-save]')) { ev.stopPropagation(); const sv = ev.target.closest('[data-save]'); const on2 = toggleSave(sv.dataset.save); sv.classList.toggle('on', on2); return; }
     if (c) { openEvent(c.dataset.ev, l); return; }
-    if (ev.target.closest('[data-close]')) { l.close(); return; }
+    const go = ev.target.closest('a[data-close]');
+    if (go) {   // 창을 닫으며 다른 화면으로 — 창이 걸어 둔 칸을 그 화면의 주소로 바꾼다(닫는 뒤로 가기와 링크 이동이 엇갈리지 않게)
+      ev.preventDefault(); l.close(true);
+      try { history.replaceState(null, '', '/' + go.getAttribute('href')); } catch { /* 막힌 곳 */ }
+      window.dispatchEvent(new HashChangeEvent('hashchange')); return;
+    }
     const mn = ev.target.closest('[data-mine]');
     if (mn) { mn.disabled = true; await putMine(e.id, mn.dataset.mine); paint(); return; }
     if (ev.target.closest('[data-login]')) { login(`#/e/${e.id}`); return; }

@@ -95,11 +95,11 @@ for (const e of upcoming) cal.push('BEGIN:VEVENT', `UID:${e.id}@fair.pages.kr`, 
 cal.push('END:VCALENDAR');
 fs.writeFileSync(F('events.ics'), cal.join('\r\n') + '\r\n');
 
-// RSS — 사이트의 쪽(사이트맵과 같은 주소 · 분류 '메뉴')과 곧 시작하는 행사(가까운 순 60건)
+// RSS — 사이트의 쪽(사이트맵과 같은 주소 · 분류 '메뉴')과 곧 시작하는 행사(가까운 순 60건) — 행사의 주소는 사이트 안의 행사 주소(/e/<id>)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const PAGES = [['/', 'FairMate — 박람회 · 전시 · 축제 · 공모전 일정', '형식 · 분야 · 지역으로 찾는 행사 일정과 달력, 내 일정과 준비 계획'], ['/about', 'FairMate 소개', '서비스 안내와 자료를 모으는 방법']];
 const soon = upcoming.filter((e) => e.start >= today).slice(0, 60);
-fs.writeFileSync(F('feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>FairMate — 곧 열리는 행사</title><link>${SITE}/</link><description>박람회 · 전시회 · 학술 · 축제 일정</description><language>ko</language>\n${PAGES.map(([p, t, d]) => `<item><title>${esc(t)}</title><link>${SITE}${p}</link><guid>${SITE}${p}</guid><category>메뉴</category><description>${esc(d)}</description></item>`).join('\n')}\n${soon.map((e) => `<item><title>${esc(e.title)}</title><link>${esc(e.url)}</link><guid isPermaLink="false">${e.id}</guid><category>${esc((TAX.forms.find((x) => x.id === e.form) || {}).name || '행사')}</category><description>${esc(`${e.start}~${e.end} ${e.venue || ''}`.trim())}</description></item>`).join('\n')}\n</channel></rss>\n`);
+fs.writeFileSync(F('feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>FairMate — 곧 열리는 행사</title><link>${SITE}/</link><description>박람회 · 전시회 · 학술 · 축제 일정</description><language>ko</language>\n${PAGES.map(([p, t, d]) => `<item><title>${esc(t)}</title><link>${SITE}${p}</link><guid>${SITE}${p}</guid><category>메뉴</category><description>${esc(d)}</description></item>`).join('\n')}\n${soon.map((e) => `<item><title>${esc(e.title)}</title><link>${SITE}/e/${e.id}</link><guid>${SITE}/e/${e.id}</guid><category>${esc((TAX.forms.find((x) => x.id === e.form) || {}).name || '행사')}</category><description>${esc(`${e.start}~${e.end} ${e.venue || ''}`.trim())}</description></item>`).join('\n')}\n</channel></rss>\n`);
 
 // 사이트맵 — 화면 경로(해시 라우터라 대표 주소 하나와 안내 쪽)
 if (!OUT) fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(([p]) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);

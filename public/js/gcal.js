@@ -79,7 +79,7 @@ const reminders = (min) => ({ useDefault: false, overrides: min > 0 ? [{ method:
 export const fairBody = (e, remind = 900) => ({
   summary: e.title,
   location: [e.venue, e.addr].filter(Boolean).join(' '),
-  description: `${e.url}\n\nFairMate에서 담은 행사 · ${location.origin}/#/e/${e.id}\n일정과 장소는 바뀔 수 있어요. 가기 전에 공식 안내를 확인하세요.`,
+  description: `${e.url}\n\nFairMate에서 담은 행사 · ${location.origin}/e/${e.id}\n일정과 장소는 바뀔 수 있어요. 가기 전에 공식 안내를 확인하세요.`,
   start: { date: e.start }, end: { date: addDays(e.end, 1) },
   source: { title: 'FairMate', url: e.url },
   transparency: 'transparent',

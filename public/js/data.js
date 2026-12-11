@@ -164,7 +164,7 @@ export function toIcs(list, name = 'FairMate 내 일정') {
   L.push('END:VCALENDAR');
   return L.join('\r\n') + '\r\n';
 }
-export const shareUrl = (id) => `${location.origin}/#/e/${id}`;
+export const shareUrl = (id) => `${location.origin}/e/${id}`;
 
 // ── 검색 도우미 — 자동완성 · 인기 검색어(많이 모인 분야·지역·형식) · 최근 검색어 ──
 export function popularTerms(n = 8, t = today()) {
