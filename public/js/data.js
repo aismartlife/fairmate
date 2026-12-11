@@ -1,4 +1,6 @@
 // 자료 · 날짜(한국 시간) · 내 기록(localStorage) · 거르기 · 추천 · 캘린더 내보내기
+import { AI, fetchDaily, applyDaily } from './daily.js';
+
 export const DB = { tax: null, events: [], stats: null, sources: null, updated: '', byId: new Map() };
 
 async function j(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url); return r.json(); }
@@ -10,11 +12,18 @@ async function newer(name, stamp) {
   return !own || String(live[stamp] || '') > String(own[stamp] || '') ? live : own;
 }
 export async function load() {
+  const daily = fetchDaily().catch(() => null);   // 날마다 받는 AI 결과 — 자료와 함께 받는다
   const [tax, ev, st, so] = await Promise.all([j('/data/taxonomy.json'), newer('events.json', 'updated'), newer('stats.json', 'updated'), newer('sources.json', 'updated')]);
   DB.tax = tax; DB.events = ev.events; DB.updated = ev.updated; DB.stats = st; DB.sources = so;
   DB.byId = new Map(ev.events.map((e) => [e.id, e]));
+  for (const [from, to] of Object.entries(ev.same || {})) if (DB.byId.has(to) && !DB.byId.has(from)) DB.byId.set(from, DB.byId.get(to));   // 빌드가 합친 행사의 옛 id
   DB.form = Object.fromEntries(tax.forms.map((f) => [f.id, f]));
   DB.topic = Object.fromEntries(tax.topics.map((t) => [t.id, t]));
+  // AI 결과는 잠깐만 기다린다 — 늦게 오면 그때 얹고 화면에 알린다(fm:daily)
+  let late = false;
+  const got = await Promise.race([daily, new Promise((res) => { setTimeout(() => { late = true; res(undefined); }, 2500); })]);
+  if (got !== undefined) applyDaily(DB, got, today());
+  else daily.then((d) => { if (late && d) { applyDaily(DB, d, today()); window.dispatchEvent(new Event('fm:daily')); } });
   return DB;
 }
 
@@ -107,7 +116,8 @@ export function sortEvents(list, by = 'start', t = today()) {
   const a = list.slice();
   if (by === 'name') return a.sort((x, y) => x.title.localeCompare(y.title, 'ko'));
   if (by === 'date') return a.sort((x, y) => x.start.localeCompare(y.start) || x.end.localeCompare(y.end));
-  if (by === 'pop') return a.sort((x, y) => (y.srcs.length - x.srcs.length) || (+!!y.image - +!!x.image) || x.start.localeCompare(y.start));
+  const rk = (e) => (AI.rank.has(e.id) ? AI.rank.get(e.id) : 99);   // 눈여겨볼 행사로 고른 것이 먼저
+  if (by === 'pop') return a.sort((x, y) => rk(x) - rk(y) || (y.srcs.length - x.srcs.length) || (+!!y.image - +!!x.image) || x.start.localeCompare(y.start));
   const key = (e) => (e.end < t ? 2 : e.start <= t ? 0 : 1);
   return a.sort((x, y) => key(x) - key(y) || (key(x) === 1 ? x.start.localeCompare(y.start) : x.end.localeCompare(y.end)));
 }

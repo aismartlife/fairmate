@@ -1,7 +1,8 @@
 // 달력 — 월 · 주 · 일 · 타임라인 · 목록. 행사(형식 색)에 담은 것 · 내가 만든 일정 · 구글 캘린더 일정을 함께 얹고, '내 일정만'으로 내 것만 볼 수 있다.
 import { esc, icon, $, $$, overlay, toast } from './ui.js';
 import { DB, store, today, addDays, addMonth, monthStart, monthEnd, dow, DOW, diff, fmtDate, md, mineOf, isLong, status } from './data.js';
-import { evCard, bindCards, fc, openEvent, openPersonal, putMine } from './parts.js';
+import { evCard, bindCards, fillWhy, fc, openEvent, openPersonal, putMine } from './parts.js';
+import { AI } from './daily.js';
 import { me } from './account.js';
 import { gather, loadGoogle, feed, clashes, LEVEL } from './agenda.js';
 
@@ -55,8 +56,10 @@ export function calendar(root, q) {
   };
   const chipHtml = (x, n = 3) => `<span class="pl${cls(x)}" style="--fc:${colorOf(x)}" title="${esc(x.title)}">${esc(label(x))}</span>`;
 
-  // 한 칸에 셋만 보이니 내 것 → 그날 시작하는 짧은 행사 → 마감 표시 → 긴 행사 순
-  const prio = (x, y) => own(x) - own(y) || (x.deadline ? 1 : 0) - (y.deadline ? 1 : 0) || diff(x.start, x.end) - diff(y.start, y.end);
+  // 한 칸에 셋만 보이니 내 것 → 눈여겨볼 행사로 고른 차례 → 짧은 행사 → 마감 표시 → 긴 행사 순. 일정 확인이 필요한 행사는 맨 뒤
+  const low = (x) => (x.k === 'fair' && x.e.chk ? 1 : 0);
+  const rank = (x) => (x.k === 'fair' && AI.rank.has(x.e.id) ? AI.rank.get(x.e.id) : 99);
+  const prio = (x, y) => own(x) - own(y) || low(x) - low(y) || rank(x) - rank(y) || (x.deadline ? 1 : 0) - (y.deadline ? 1 : 0) || diff(x.start, x.end) - diff(y.start, y.end);
   const own = (x) => (x.k === 'fair' && !x.st ? 1 : 0);
   const dayItems = (items, d) => items.filter((x) => x.start <= d && x.end >= d);
   function monthHtml(items) {
@@ -94,7 +97,7 @@ export function calendar(root, q) {
     const its = dayItems(items, CS.sel).sort(prio), cl = clashes(its.filter((x) => own(x) === 0)), show = CS.all ? its : its.slice(0, 10);
     return `<aside class="card dayp" aria-live="polite"><div style="display:flex;align-items:center;gap:8px"><h3>${fmtDate(CS.sel)}</h3><span class="sp" style="flex:1"></span><button type="button" class="btn sm pri" data-addp="${CS.sel}">${icon('plus')}일정 추가</button></div>
       ${cl.length ? `<div class="notice" style="margin:8px 0">${icon('info')}<div>${cl.slice(0, 3).map((c) => `<div><b>${esc(LEVEL[c.level][0])}</b> · ${esc(c.a.title)} ↔ ${esc(c.b.title)}</div>`).join('')}</div></div>` : ''}
-      <div style="margin-top:10px">${its.length ? show.map((x) => (x.k === 'fair' ? `<div style="margin-bottom:10px">${evCard(x.e, { row: true })}<button type="button" class="btn sm ${x.st ? 'line' : 'pri'}" style="margin-top:6px;width:100%" data-put="${x.e.id}">${icon(x.st ? 'check' : 'calplus')}${x.st ? '내 캘린더에 담김 · 빼기' : '내 캘린더에 담기'}</button></div>` : rowHtml(x))).join('') + (its.length > show.length ? `<button type="button" class="btn sm" style="width:100%" data-all>나머지 ${its.length - show.length}건 더 보기</button>` : '') : '<p class="muted small">이 날 일정이 없어요.</p>'}</div></aside>`;
+      <div style="margin-top:10px">${its.length ? show.map((x) => (x.k === 'fair' ? `<div style="margin-bottom:10px">${evCard(x.e, { row: true, pick: true })}<button type="button" class="btn sm ${x.st ? 'line' : 'pri'}" style="margin-top:6px;width:100%" data-put="${x.e.id}">${icon(x.st ? 'check' : 'calplus')}${x.st ? '내 캘린더에 담김 · 빼기' : '내 캘린더에 담기'}</button></div>` : rowHtml(x))).join('') + (its.length > show.length ? `<button type="button" class="btn sm" style="width:100%" data-all>나머지 ${its.length - show.length}건 더 보기</button>` : '') : '<p class="muted small">이 날 일정이 없어요.</p>'}</div></aside>`;
   }
 
   function draw() {
@@ -112,6 +115,7 @@ export function calendar(root, q) {
      ${CS.only === false && !CS.forms.length ? '<p class="note">공모전은 접수 마감일에만 ⏰ 로 보여 주고, 45일을 넘게 이어지는 상시 · 장기 행사는 뺐어요. 위의 형식을 누르면 그 형식의 행사를 모두 볼 수 있어요.</p>' : ''}</div>
      ${CS.view === 'month' ? selPanel(items) : ''}</div>`;
     if (CS.view === 'month' && CS.sel && matchMedia('(max-width:1179px)').matches) { const p = $('.dayp', root); if (p) p.style.marginTop = '4px'; }
+    fillWhy(root);
   }
   draw();
   loadG();

@@ -69,6 +69,10 @@ label.f{display:block;font-size:12.5px;color:var(--sub);font-weight:700;margin:1
 .tag{display:inline-flex;align-items:center;gap:3px;padding:2px 10px;border-radius:999px;background:#eef0f8;color:var(--sub);font-size:12px;font-weight:700}
 .tag.live{background:#dff7ea;color:#0b7a45}.tag.soon{background:#fff0d6;color:#a35a00}.tag.up{background:var(--blue-l);color:#2552d8}.tag.end{background:#eef0f4;color:var(--mut)}.tag.f{color:#fff}.tag.my{background:var(--pri-l);color:var(--pri-d)}
 .tag.going{background:var(--pri);color:#fff}.tag.done{background:#dff7ea;color:#0b7a45}.tag.skip{background:#eef0f4;color:var(--mut)}
+.tag.chk{background:#fff0d6;color:#a35a00}.notice.chk{background:#fff6e5;color:#7a5200}
+/* AI 가 날마다 싣는 글 — 카드(홈 · 가이드)와 글 창 */
+.card.rd{display:flex;flex-direction:column;gap:6px;align-items:flex-start;color:inherit;text-decoration:none}.card.rd b{font-size:15.5px;line-height:1.4}.card.rd .small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card.rd .go{display:inline-flex;align-items:center;gap:2px;color:var(--pri);font-weight:700;font-size:13px}.card.rd .go svg{width:15px;height:15px}
+.art{font-size:15px;line-height:1.7;overflow-wrap:anywhere}.art .lead{margin:10px 0 4px;font-size:15px}.art h3{margin:18px 0 4px;font-size:16px}.art p{margin:6px 0}.art .tips{margin:14px 0 0;padding:12px 14px 12px 30px;background:var(--pri-ll);border-radius:14px}.art .tips li{margin:3px 0}.art .chips{margin-top:8px}.art a.chip{text-decoration:none}
 /* 포스터 카드 */
 .list{display:grid;gap:12px}.list.two{grid-template-columns:1fr}
 @media(min-width:700px){.list.two{grid-template-columns:repeat(2,1fr)}}

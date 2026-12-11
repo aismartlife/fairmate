@@ -1,5 +1,5 @@
 /* /api/* 공통 — 읽기는 GET·HEAD, 쓰기(POST)는 아래 목록의 주소만. 잡히지 않은 오류는 502 JSON 으로(원본 사정이 화면에 그대로 새지 않게 200자까지).
- * public/_routes.json 의 include 는 /api/* 뿐이라 정적 파일은 함수를 타지 않는다.
+ * public/_routes.json 의 include 는 /api/* 와 /ai-material.json(functions/ai-material.json.js) 뿐이라 그 밖의 정적 파일은 함수를 타지 않는다.
  */
 import { pj } from '../../src/lib/http.js';
 

@@ -4,6 +4,7 @@ import { DB, store, isSaved, toggleSave, status, dday, range, STATUS_LABEL, MINE
 import { me, login } from './account.js';
 import * as G from './gcal.js';
 import { gather, clashes, LEVEL } from './agenda.js';
+import { AI, chkText } from './daily.js';
 
 export const fc = (e) => `var(--f-${e.form})`;
 const formName = (id) => DB.form[id].name;
@@ -33,16 +34,21 @@ export async function putMine(id, st = 'going') {
 }
 
 // ── 카드 ──
-export function evCard(e, { why = '', row = false } = {}) {
+/** pick: 눈여겨볼 행사로 고른 까닭을 넣을 빈 줄을 둔다 — 글은 fillWhy 가 textContent 로 채운다 */
+export function evCard(e, { why = '', row = false, pick = false } = {}) {
   const f = DB.form[e.form], s = status(e), saved = isSaved(e.id), m = mineOf(e.id);
   const place = [e.region, e.venue].filter(Boolean).join(' · ');
   return `<div class="pc${row ? ' row' : ''}" data-ev="${e.id}" role="button" tabindex="0" style="--fc:${fc(e)}" aria-label="${esc(e.title)}">
   <div class="po"><span aria-hidden="true">${f.emoji}</span>${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span class="st tag ${s}">${esc(s === 'end' ? '종료' : s === 'live' ? '진행 중' : dday(e))}</span></div>
   <div class="bd"><div class="tt">${esc(e.title)}</div>
    <div class="mt">${icon('cal')}${esc(range(e))}</div><div class="mt">${icon('pin')}${esc(place || '장소 확인 필요')}</div>
-   ${why ? `<div class="why">${esc(why)}</div>` : ''}
-   <div class="tg"><span class="tag f" style="background:${fc(e)}">${esc(f.name)}</span>${e.topics.slice(0, 1).map((x) => `<span class="tag">${DB.topic[x].emoji} ${esc(DB.topic[x].name)}</span>`).join('')}${m ? `<span class="tag ${m}">${MINE_LABEL[m]}</span>` : ''}</div></div>
+   ${why ? `<div class="why">${esc(why)}</div>` : pick && AI.rank.has(e.id) ? '<div class="why" data-why></div>' : ''}
+   <div class="tg"><span class="tag f" style="background:${fc(e)}">${esc(f.name)}</span>${e.topics.slice(0, 1).map((x) => `<span class="tag">${DB.topic[x].emoji} ${esc(DB.topic[x].name)}</span>`).join('')}${m ? `<span class="tag ${m}">${MINE_LABEL[m]}</span>` : ''}${e.chk ? '<span class="tag chk">일정 확인 필요</span>' : ''}</div></div>
   <button type="button" class="heart${saved ? ' on' : ''}" data-save="${e.id}" aria-label="${saved ? '관심 행사에서 빼기' : '관심 행사로 담기'}" aria-pressed="${saved}">${icon('heart')}</button></div>`;
+}
+/** 눈여겨볼 행사 카드의 까닭 줄을 채운다 */
+export function fillWhy(root) {
+  for (const el of $$('[data-why]', root)) { const c = el.closest('[data-ev]'), x = AI.picks && c ? AI.picks.list[AI.rank.get(c.dataset.ev)] : null; if (x && x.why) el.textContent = x.why; else el.remove(); }
 }
 /** 카드 · 하트 클릭을 한 번에 받는다(목록을 다시 그려도 그대로) */
 export function bindCards(root, { onSave } = {}) {
@@ -73,6 +79,7 @@ export function eventBody(e) {
    ${e.region ? `<dt>지역</dt><dd>${esc(e.region)}</dd>` : ''}${e.host ? `<dt>주최</dt><dd>${esc(e.host)}</dd>` : ''}
    <dt>분야</dt><dd>${e.topics.map((x) => `<span class="tag" style="margin:0 4px 4px 0">${DB.topic[x].emoji} ${esc(DB.topic[x].name)}</span>`).join('')}</dd>
    <dt>출처</dt><dd>${e.srcs.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a>`).join(' · ')}</dd></dl>
+   ${e.chk ? `<div class="notice chk" style="margin-top:12px">${icon('info')}<div><b>일정을 다시 확인해 주세요</b> <span data-chk></span></div></div>` : ''}
    <div class="warn">일정·장소·참가 방법은 바뀔 수 있어요. 가기 전에 <b>원문(공식 안내)</b>에서 꼭 다시 확인하세요. 신청이 필요하면 공식 홈페이지에서 해요.</div>
    <div class="acts">
     <a class="btn pri" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${icon('ext')}공식 안내 · 신청</a>
@@ -102,7 +109,7 @@ export function openEvent(id, layer) {
   const e = DB.byId.get(id);
   if (!e) { toast('이 행사를 찾을 수 없어요'); return; }
   const l = layer || overlay({ title: '행사 정보', body: '' });
-  const paint = () => { const y = l.body.scrollTop; l.body.innerHTML = eventBody(e); l.body.scrollTop = y; };
+  const paint = () => { const y = l.body.scrollTop; l.body.innerHTML = eventBody(e); const c = $('[data-chk]', l.body); if (c) c.textContent = chkText(e); l.body.scrollTop = y; };
   paint();
   if (l.bound) return l;
   l.bound = true;

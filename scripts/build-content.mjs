@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // 원천(public/data/src/*.json)을 합쳐 화면용 자료를 만든다 — 같은 입력이면 같은 출력(시각은 원천의 수집 시각만 쓴다).
 //   public/data/events.json  public/data/sources.json  public/data/stats.json  public/data/history.json
-//   public/events.ics  public/feed.xml  public/sitemap.xml
+//   public/events.ics  public/feed.xml  public/sitemap.xml  public/ai-material.json('매일 만들기'의 재료 — scripts/lib/aimat.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { classify, regionOf, isNoise, TAX } from './lib/classify.mjs';
 import { addDays, kstToday } from './lib/dates.mjs';
+import { mergeClear, markClear, buildMaterial } from './lib/aimat.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // 로컬 worker 는 FAIRMATE_OUT(데이터 볼륨 fairmate/)에 쓴다 — 저장소 public/ 은 건드리지 않는다
@@ -55,7 +56,7 @@ for (const s of srcs) {
 for (const k of Object.keys(seen)) if (k.split('|').pop() < KEEP_SEEN) delete seen[k];   // 마감이 오래 지난 기록은 버린다
 fs.writeFileSync(seenFile, JSON.stringify(Object.fromEntries(Object.entries(seen).sort())) + '\n');
 
-const events = [...byKey.values()].map((r) => {
+const rows = [...byKey.values()].map((r) => {
   const c = classify(r);
   const region = r.region && TAX.regions.includes(r.region) ? r.region : (regionOf(r.addr, r.venue, r.title) || (r.category === '해외' ? '해외' : ''));
   const e = { id: 'e' + crypto.createHash('sha1').update(keyOf(r)).digest('hex').slice(0, 9), title: cleanTitle(r.title), start: r.start, end: r.end, venue: r.venue || '', region: r.category === '해외' || r.region === '해외' ? '해외' : region, form: c.form, aud: c.audience, topics: c.topics, url: r.url, srcs: r.srcs.slice(0, 4) };
@@ -65,9 +66,17 @@ const events = [...byKey.values()].map((r) => {
   if (r.online) e.online = true;
   return e;
 }).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title, 'ko'));
+// 제목 글자만 다른 분명한 겹침은 하나로(남는 쪽의 id 는 그대로 · 사라진 id 는 same 으로 이어 준다), 기간이 분명히 이상한 행사는 chk 로 표시한다
+const { events, same } = mergeClear(rows);
+markClear(events);
+events.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title, 'ko'));
 
 const updated = srcs.map((s) => s.fetchedAt).filter(Boolean).sort().pop() || '';
-fs.writeFileSync(D('events.json'), JSON.stringify({ updated, today, count: events.length, events }) + '\n');
+fs.writeFileSync(D('events.json'), JSON.stringify({ updated, today, count: events.length, events, same }) + '\n');
+
+// AI 재료 — 곧 열리는 행사 · 형식/분야 안내와, 글자 · 날짜로 고른 같은 행사 후보 짝 · 일정 의심 후보(애매한 것만)
+const material = buildMaterial(events, { today, at: updated || `${today}T00:00:00Z`, tax: TAX });
+fs.writeFileSync(F('ai-material.json'), JSON.stringify(material) + '\n');
 
 // 원천 현황
 const srcInfo = srcs.map((s) => ({ id: s.id, label: s.label, group: s.group, home: s.home, count: s.count, fetchedAt: s.fetchedAt, stale: s.stale || null, kept: events.filter((e) => e.srcs.some((x) => x.id === s.id)).length }));
@@ -104,4 +113,4 @@ fs.writeFileSync(F('feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss ve
 // 사이트맵 — 화면 경로(해시 라우터라 대표 주소 하나와 안내 쪽)
 if (!OUT) fs.writeFileSync(path.join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map(([p]) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 
-console.log(`행사 ${events.length}건 (진행·예정 ${stats.upcoming}) · 원천 ${srcs.length}개 · 갱신 ${updated || '-'}`);
+console.log(`행사 ${events.length}건 (진행·예정 ${stats.upcoming}) · 원천 ${srcs.length}개 · 갱신 ${updated || '-'} · 겹침 합침 ${Object.keys(same).length} · AI 재료 ${material.items.length}건(같은 행사 후보 ${material.cases.same.length} · 일정 의심 ${material.cases.dates.length})`);

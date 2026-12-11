@@ -1,8 +1,41 @@
 // 유용 가이드 — 읽을거리 · 유형 가이드 · 준비 체크리스트 · 용어 사전. 글은 이 사이트가 쓰고, 일정과 장소는 원문에서 확인하도록 안내한다.
+// 읽을거리 아래에는 AI 가 날마다 쓰는 글(준비 길잡이 · 행사 알아보기)이 이어진다 — 글마다 주소 /?d=<id>, 받지 못했으면 그 자리가 없다.
 import { esc, icon, $, $$, overlay, toast } from './ui.js';
 import { DB, store, today, addDays, emptyFilter } from './data.js';
 import { evCard, bindCards, FS } from './parts.js';
 import { prepare } from './prepare.js';
+import { AI } from './daily.js';
+
+const SITE = 'https://fair.pages.kr';
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+/** AI 글 한 편을 창으로 연다 — 창이 떠 있는 동안 주소 · 제목 · 대표 주소가 그 글(/?d=<id>)을 가리키고, 닫으면 돌아온다. 없는 글이면 null */
+export function openArticle(id) {
+  const a = AI.articles.find((x) => x.id === id);
+  if (!a) return null;
+  const body = el('div', '', 'art');
+  body.appendChild(el('span', a.label, 'tag my'));
+  if (a.lead) body.appendChild(el('p', a.lead, 'lead'));
+  for (const s of a.sections) { if (s.h) body.appendChild(el('h3', s.h)); body.appendChild(el('p', s.p)); }
+  if (a.tips.length) { const ul = el('ul', '', 'tips'); for (const t of a.tips) ul.appendChild(el('li', t)); body.appendChild(ul); }
+  if (a.refs.length) { body.appendChild(el('h3', '이어서 보기')); const box = el('div', '', 'chips wrap'); for (const r of a.refs) { const l = el('a', r.t, 'chip'); l.href = r.u; box.appendChild(l); } body.appendChild(box); }
+  if (AI.note) body.appendChild(el('p', AI.note, 'note'));
+  const l = overlay({ title: a.title, body });
+  const link = $('link[rel="canonical"]'), was = { title: document.title, href: link ? link.href : '' }, url = `/?d=${encodeURIComponent(a.id)}`;
+  try { history.replaceState(history.state, '', url + location.hash); } catch { /* 막힌 곳 */ }
+  document.title = `${a.title} — FairMate`;
+  if (link) link.href = SITE + url;
+  const close = l.close;
+  l.close = (p) => { document.title = was.title; if (link) link.href = was.href; close(p); };
+  // 이어서 보기 — 이 화면 안의 길(#/… · 행사 주소)은 창을 닫으며 그리로 간다(창이 걸어 둔 칸을 그 주소로 바꾼다)
+  body.addEventListener('click', (e) => {
+    const go = e.target.closest('a.chip');
+    if (!go || !/^\/(#\/|e\/)/.test(go.getAttribute('href'))) return;
+    e.preventDefault(); l.close(true);
+    try { history.replaceState(null, '', go.getAttribute('href')); } catch { /* 막힌 곳 */ }
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+  return l;
+}
 
 const ARTICLES = [
   { id: 'visit', cat: '관람', t: '박람회 · 전시회 관람 가이드', s: '처음 가는 사람을 위한 하루 동선', body: ['가기 전에 공식 안내에서 <b>기간 · 운영 시간 · 휴관일</b>부터 확인해요. 같은 행사도 요일마다 운영 시간이 다를 수 있어요.', '업계 대상 행사는 <b>사전 등록</b>이 필요한 경우가 많아요. 등록한 확인 메일이나 QR을 휴대폰에 저장해 두면 입구에서 빨라요.', '행사장은 넓어요. 배치도를 보고 꼭 볼 곳 <b>3~5곳</b>을 먼저 정하고, 남는 시간에 둘러보면 덜 지쳐요.', '편한 신발, 보조 배터리, 가벼운 가방이 기본이에요. 큰 짐은 보관함이 있는지 미리 확인해요.'] },
@@ -31,7 +64,19 @@ export function guide(root, q) {
      <div class="sec"><div class="hd"><h2>분야</h2></div><div class="chips wrap">${DB.tax.topics.map((x) => `<button type="button" class="chip" data-t="${x.id}"><span aria-hidden="true">${x.emoji}</span>${esc(x.name)}<i>${cnt((e) => e.topics.includes(x.id))}</i></button>`).join('')}</div></div>`;
     const list = ARTICLES.filter((a) => hit(a.t + a.s + a.body.join('')));
     return `<div class="grid g3">${list.map((a) => `<div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="tag my" style="align-self:flex-start">${a.cat}</span><b>${esc(a.t)}</b><span class="muted small" style="flex:1">${esc(a.s)}</span><div style="display:flex;gap:6px"><button type="button" class="btn sm pri" data-a-open="${a.id}">읽기</button><button type="button" class="btn sm${fav().includes(a.id) ? ' line' : ''}" data-fav="${a.id}" aria-pressed="${fav().includes(a.id)}">${icon('star')}${fav().includes(a.id) ? '저장함' : '저장'}</button></div></div>`).join('') || '<div class="empty"><b>찾는 글이 없어요</b></div>'}</div>
-     ${fav().length ? `<p class="note">저장한 글 ${fav().length}개 — 이 기기에 저장돼요.</p>` : ''}`;
+     ${fav().length ? `<p class="note">저장한 글 ${fav().length}개 — 이 기기에 저장돼요.</p>` : ''}
+     <div id="dlist"></div>`;
+  }
+  // AI 가 날마다 쓰는 글 — 손으로 쓴 읽을거리 아래에 새것부터
+  function daily() {
+    const box = $('#dlist', root), list = AI.articles.filter((a) => hit(a.title + a.lead + a.label));
+    if (!box || !list.length) return;
+    const sec = el('div', '', 'sec'), hd = el('div', '', 'hd'), grid = el('div', '', 'grid g3');
+    hd.appendChild(el('h2', '날마다 한 편')); sec.appendChild(hd);
+    for (const a of list) { const c = el('a', '', 'card rd'); c.href = `/?d=${encodeURIComponent(a.id)}`; c.dataset.read = a.id; c.appendChild(el('span', a.label, 'tag my')); c.appendChild(el('b', a.title)); c.appendChild(el('span', a.lead || a.sections[0].p, 'muted small')); grid.appendChild(c); }
+    sec.appendChild(grid);
+    if (AI.note) sec.appendChild(el('p', AI.note, 'note'));
+    box.appendChild(sec);
   }
   function draw() {
     root.innerHTML = `<div class="ph"><h1>유용 가이드</h1></div><p class="lead">행사에 가기 전에 알아 두면 좋은 정보를 모았어요. 일정과 신청은 항상 공식 안내를 따라 주세요.</p>
@@ -39,12 +84,14 @@ export function guide(root, q) {
      <div class="chips" role="tablist">${TABS.map(([id, n]) => `<button type="button" class="chip${TAB === id ? ' on' : ''}" data-tab="${id}" role="tab" aria-selected="${TAB === id}">${n}</button>`).join('')}</div>
      <div style="margin-top:10px">${body()}</div>`;
     if (TAB === 'check') { const p = $('#prep', root); prepare(p, q); }
+    if (TAB === 'read') daily();
     const i = $('#gk', root); if (kw) { i.focus(); i.setSelectionRange(kw.length, kw.length); }
   }
   draw();
   root.addEventListener('input', (e) => { if (e.target.matches('#gk')) { kw = e.target.value; draw(); } });
   root.addEventListener('click', (e) => {
     const tb = e.target.closest('[data-tab]'); if (tb) { TAB = tb.dataset.tab; kw = ''; draw(); return; }
+    const rd = e.target.closest('[data-read]'); if (rd) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openArticle(rd.dataset.read); return; }
     const g = e.target.closest('[data-g]'); if (g) { const d = g.nextElementSibling; d.hidden = !d.hidden; g.setAttribute('aria-expanded', !d.hidden); return; }
     const fv = e.target.closest('[data-fav]'); if (fv) { const id = fv.dataset.fav, cur = fav(); store.set({ gfav: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] }); draw(); return; }
     const ao = e.target.closest('[data-a-open]');

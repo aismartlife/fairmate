@@ -1,7 +1,8 @@
-// 홈 — 개인화 대시보드: 환영 배너 · 내 숫자 · 지금 진행 중 · 곧 시작 · 맞춤 추천 · 한눈에 · 빠른 실행 · (오른쪽) 미니 달력 · 오늘의 일정
+// 홈 — 개인화 대시보드: 환영 배너 · 내 숫자 · 지금 진행 중 · 눈여겨볼 행사(AI 가 고른 차례) · 곧 시작 · 맞춤 추천 · 새 읽을거리(AI 글) · 한눈에 · 빠른 실행 · (오른쪽) 미니 달력 · 오늘의 일정
 import { esc, icon, $, $$ } from './ui.js';
 import { DB, store, today, addDays, addMonth, monthStart, monthEnd, dow, DOW, diff, status, isLong, fmtDate, md, recommend, mineList, dday } from './data.js';
-import { evCard, bindCards, fc, openEvent } from './parts.js';
+import { evCard, bindCards, fillWhy, fc, openEvent } from './parts.js';
+import { AI } from './daily.js';
 import { me } from './account.js';
 import { gather, loadGoogle, clashes } from './agenda.js';
 import { donut, hbars } from './charts.js';
@@ -13,15 +14,16 @@ export function home(root) {
   const t = today(), S = store.get();
   const nonLong = (e) => !isLong(e);
   const isContest = (e) => e.form === 'contest';
-  const live = DB.events.filter((e) => status(e, t) === 'live' && nonLong(e) && !isContest(e)).sort((a, b) => a.end.localeCompare(b.end));
-  const soon = DB.events.filter((e) => e.start > t && diff(t, e.start) <= 45 && !isContest(e)).sort((a, b) => a.start.localeCompare(b.start));
+  const low = (e) => (e.chk ? 1 : 0);   // 일정 확인이 필요한 행사는 뒤로
+  const live = DB.events.filter((e) => status(e, t) === 'live' && nonLong(e) && !isContest(e)).sort((a, b) => low(a) - low(b) || a.end.localeCompare(b.end));
+  const soon = DB.events.filter((e) => e.start > t && diff(t, e.start) <= 45 && !isContest(e)).sort((a, b) => low(a) - low(b) || a.start.localeCompare(b.start));
   const due = DB.events.filter((e) => isContest(e) && e.end >= t && diff(t, e.end) <= 30).sort((a, b) => a.end.localeCompare(b.end));   // 접수 마감이 가까운 공모전·대회
   const rec = recommend(8, t);
   const monthCount = DB.events.filter((e) => e.end >= monthStart(t.slice(0, 7)) && e.start <= monthEnd(t.slice(0, 7)) && nonLong(e)).length;
   const dt = new Date(Date.now() + 9 * 3600e3);
   const greet = me.user ? `${esc((me.user.name || '').split(' ')[0] || '회원')}님, 어서 오세요` : '가고 싶은 행사를 찾아보세요';
   // 배너 — 환영 한 장 + 눈에 띄는 행사 몇 장(그림이 있는 진행 중 · 곧 시작)
-  const feat = [...live, ...soon].filter((e) => e.image).slice(0, 3);
+  const feat = [...live, ...soon].filter((e) => e.image && !e.chk).slice(0, 3);
   const slides = [{ k: 'hi' }, ...feat.map((e) => ({ k: 'ev', e }))];
   let cur = 0, timer = 0;
   const slideHtml = (s) => {
@@ -45,15 +47,32 @@ export function home(root) {
     <div class="stats" id="stats"></div>
     <section class="sec">${head('지금 진행 중', ['#/explore?when=today', '전체 보기'])}${live.length ? `<div class="hrow">${live.slice(0, 10).map((e) => evCard(e)).join('')}</div>` : '<div class="empty"><b>지금 진행 중인 행사가 없어요</b>곧 시작하는 행사를 둘러보세요.</div>'}</section>
     ${due.length ? `<section class="sec">${head('마감 임박 공모전·대회', ['#/explore?f=contest', `전체 ${DB.events.filter(isContest).length}건`])}<div class="hrow">${due.slice(0, 12).map((e) => evCard(e)).join('')}</div></section>` : ''}
+    <section class="sec" id="aipicks" hidden></section>
     <section class="sec">${head('곧 시작해요', ['#/explore?when=d30', '전체 보기'])}${soon.length ? `<div class="hrow">${soon.slice(0, 12).map((e) => evCard(e)).join('')}</div>` : '<div class="empty"><b>45일 안에 시작하는 행사가 없어요</b></div>'}</section>
     <section class="sec">${head(rec.personal ? '나를 위한 추천' : '이런 행사는 어때요', ['#/settings', rec.personal ? '관심 분야 바꾸기' : '관심 분야 고르기'])}
      ${rec.items.length ? `<div class="hrow">${rec.items.map((x) => evCard(x.e, { why: x.why.join(' · ') })).join('')}</div>` : '<div class="empty"><b>추천할 행사가 아직 없어요</b></div>'}
      ${rec.personal ? '' : '<p class="note">관심 분야를 고르거나 행사를 담으면 이유와 함께 맞춤 추천이 나와요.</p>'}</section>
+    <section class="sec" id="airead" hidden></section>
     <section class="sec">${head('행사 한눈에', ['#/stats', '통계 더 보기'])}<div class="grid gm2" id="ins"></div></section>
     <section class="sec">${head('빠른 실행')}<div class="quick"><a href="#/explore?focus=1">${icon('search')}행사 검색하기</a><a href="#/mine">${icon('heart')}내 일정 확인</a><a href="#/mine?tab=saved">${icon('star')}관심 행사 보기</a><a href="#/stats">${icon('chart')}통계 확인</a></div></section>
    </div>
    <aside class="side-col" aria-label="달력과 오늘 일정"><div class="card mini" id="mini"></div><div class="insight"><small>이번 달</small><b>${monthCount}건의 행사가 열려요.<br>${me.calendar ? '담은 행사는 내 캘린더에 함께 보여요.' : '구글 캘린더와 이으면 내 일정과 함께 볼 수 있어요.'}</b><a class="btn sm" href="${me.calendar ? '#/calendar' : '#/settings'}">${me.calendar ? '달력 보기' : '연동하러 가기'}</a></div></aside></div>`;
   bindCards(root, { onSave: paintStats });
+
+  // AI 가 날마다 싣는 것 — 눈여겨볼 행사(고른 차례 · 까닭 한 줄)와 새 읽을거리 한 편. 받지 못했으면 자리를 숨긴다. 글은 textContent 로 넣는다
+  function paintDaily() {
+    const ps = $('#aipicks', root), rd = $('#airead', root), a = AI.articles[0];
+    ps.hidden = !AI.picks; rd.hidden = !a;
+    ps.innerHTML = AI.picks ? `${head(esc(AI.picks.label), ['#/calendar', '달력에서 보기'])}<div class="hrow">${AI.picks.list.map((x) => evCard(x.e, { pick: true })).join('')}</div><p class="note" data-note></p>` : '';
+    rd.innerHTML = a ? `${head('새 읽을거리', ['#/guide?tab=read', '모아 보기'])}<a class="card rd" href="/?d=${encodeURIComponent(a.id)}" data-read="${esc(a.id)}"><span class="tag my" data-l></span><b data-t></b><span class="muted small" data-s></span><span class="go">읽기 ${icon('right')}</span></a><p class="note" data-note></p>` : '';
+    if (AI.picks) fillWhy(ps);
+    if (a) { $('[data-l]', rd).textContent = a.label; $('[data-t]', rd).textContent = a.title; $('[data-s]', rd).textContent = a.lead || a.sections[0].p; }
+    for (const n of $$('[data-note]', root)) { if (AI.note) n.textContent = AI.note; else n.remove(); }
+  }
+  paintDaily();
+  const onDaily = () => { if (root.isConnected) paintDaily(); else window.removeEventListener('fm:daily', onDaily); };
+  window.addEventListener('fm:daily', onDaily);
+  root.addEventListener('click', (e) => { const r = e.target.closest('[data-read]'); if (r && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); import('./guide.js').then((m) => m.openArticle(r.dataset.read)); } });
 
   // 배너 넘기기 — 눈에 띄는 움직임을 줄이는 설정이면 자동으로 넘기지 않는다
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;

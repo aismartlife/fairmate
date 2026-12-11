@@ -143,6 +143,9 @@ async function route() {
     if (!location.hash) { try { pathId = decodeURIComponent(pe[1]); } catch { /* 깨진 주소 */ } }
     try { history.replaceState(null, '', '/' + location.search + location.hash); } catch { /* 막힌 곳 */ }
   }
+  // 글 주소 /?d=<id> — 바닥 칸에서는 ?d 를 떼어 두고, 화면을 그린 뒤 그 글 창을 연다(행사 주소와 같은 방식)
+  const sp = new URLSearchParams(location.search), readId = sp.get('d') || '';
+  if (readId) { sp.delete('d'); const rest = sp.toString(); try { history.replaceState(null, '', location.pathname + (rest ? `?${rest}` : '') + location.hash); } catch { /* 막힌 곳 */ } }
   drawn = here();
   closeAll();
   const raw = location.hash.replace(/^#\/?/, '') || 'home';
@@ -163,7 +166,12 @@ async function route() {
   if (!location.hash.includes('keep')) window.scrollTo(0, 0);
   document.title = name === 'home' ? HOME_TITLE : `${TITLE[name] || 'FairMate'} · FairMate`;
   if (pathId) openEventPage(pathId);
+  else if (readId) openRead(readId);
 }
+// AI 글 — 결과가 늦게 오면(fm:daily) 그때 한 번 더 연다
+let waitRead = '';
+async function openRead(id) { const m = await import('./guide.js'); waitRead = m.openArticle(id) ? '' : id; }
+window.addEventListener('fm:daily', () => { if (waitRead) openRead(waitRead); });
 
 async function boot() {
   try { await load(); } catch (e) {
