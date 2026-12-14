@@ -95,7 +95,7 @@ export function samePairs(list, formName) {
 }
 
 /**
- * 재료 — items: 곧 열리거나 열리고 있는 행사(g soon) + 형식 · 분야 안내(g type), cases: same(같은 행사 후보 짝) · dates(일정 의심 후보)
+ * 재료 — items: 곧 열리거나 열리고 있는 행사(g soon) + 형식 · 분야 안내(g type) + 행사 용어(g term), cases: same(같은 행사 후보 짝) · dates(일정 의심 후보)
  * @param {object[]} events 화면용 행사(합치기 · 표시가 끝난 것)
  */
 export function buildMaterial(events, { today, at, tax }) {
@@ -115,10 +115,12 @@ export function buildMaterial(events, { today, at, tax }) {
     { id: 'guide-terms', t: '행사 용어 사전', d: '사전 등록 · 바이어 · 초록 · 포스터 발표처럼 행사에서 쓰는 말 풀이', u: '/#/guide?tab=terms', g: 'type' },
     { id: 'calendar', t: '행사 달력', d: '월 · 주 · 일 · 타임라인으로 보는 행사 일정과 내 일정', u: '/#/calendar', g: 'type' },
   ];
+  // 행사 용어 풀이의 재료 — 가이드의 용어 사전(taxonomy glossary) 그대로(g term, 글 한 편에 16개까지)
+  const term = (tax.glossary || []).slice(0, 16).map((g, i) => ({ id: `term-${i + 1}`, t: cut(g.t, 40), d: cut(g.d, LIMIT.d), u: '/#/guide?tab=terms', g: 'term' }));
   const near90 = up.filter((e) => e.start <= addDays(today, 90));
   const dates = near90.map((e) => ({ e, why: doubt(e) })).filter((x) => x.why).sort((a, b) => a.e.start.localeCompare(b.e.start) || a.e.id.localeCompare(b.e.id))
     .map(({ e, why }) => ({ id: e.id, text: `${line(e, formName)} — 의심: ${why}` }));
-  const mat = { at, items: [...soon, ...type].slice(0, LIMIT.items), cases: { same: samePairs(near90, formName).slice(0, LIMIT.cases), dates: dates.slice(0, LIMIT.cases) } };
+  const mat = { at, items: [...soon, ...type, ...term].slice(0, LIMIT.items), cases: { same: samePairs(near90, formName).slice(0, LIMIT.cases), dates: dates.slice(0, LIMIT.cases) } };
   // 크기 한도 — 넘치면 뒤쪽(덜 급한 것)부터 덜어 낸다
   while (bytes(mat) > LIMIT.bytes) {
     const big = [mat.cases.same, mat.cases.dates].sort((a, b) => b.length - a.length)[0];

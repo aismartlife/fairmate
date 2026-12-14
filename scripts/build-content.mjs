@@ -64,6 +64,7 @@ const rows = [...byKey.values()].map((r) => {
   if (r.summary && !BAN.test(r.summary)) e.summary = r.summary;
   if (r.lat) { e.lat = r.lat; e.lng = r.lng; }
   if (r.online) e.online = true;
+  if (r.startOpen) { e.so = 1; e.lc = today; }   // 시작일을 모르는 원천 — start 는 처음 본 날로 두고 화면에는 최종 확인한 날만 보인다
   return e;
 }).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title, 'ko'));
 // 제목 글자만 다른 분명한 겹침은 하나로(남는 쪽의 id 는 그대로 · 사라진 id 는 same 으로 이어 준다), 기간이 분명히 이상한 행사는 chk 로 표시한다
@@ -97,10 +98,9 @@ fs.writeFileSync(D('stats.json'), JSON.stringify(stats) + '\n');
 // ICS — 앞으로 180일 안에 시작하거나 진행 중인 행사
 const ics = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 const dt = (d) => d.replace(/-/g, '');
-const stamp = (updated || `${today}T00:00:00Z`).replace(/[-:]|\.\d+/g, '').slice(0, 15) + 'Z';
 const upcoming = events.filter((e) => e.end >= today && e.start <= addDays(today, 180));
 const cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//FairMate//KR//', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:FairMate 행사 일정', 'X-WR-TIMEZONE:Asia/Seoul'];
-for (const e of upcoming) cal.push('BEGIN:VEVENT', `UID:${e.id}@fair.pages.kr`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${dt(e.start)}`, `DTEND;VALUE=DATE:${dt(addDays(e.end, 1))}`, `SUMMARY:${ics(e.title)}`, `LOCATION:${ics([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
+for (const e of upcoming) cal.push('BEGIN:VEVENT', `UID:${e.id}@fair.pages.kr`, `DTSTAMP:${dt(e.start)}T000000Z`, `DTSTART;VALUE=DATE:${dt(e.start)}`, `DTEND;VALUE=DATE:${dt(addDays(e.end, 1))}`, `SUMMARY:${ics(e.title)}`, `LOCATION:${ics([e.venue, e.addr].filter(Boolean).join(' '))}`, `URL:${e.url}`, 'END:VEVENT');
 cal.push('END:VCALENDAR');
 fs.writeFileSync(F('events.ics'), cal.join('\r\n') + '\r\n');
 

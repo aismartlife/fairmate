@@ -60,10 +60,11 @@ scripts/sources/*.mjs  →  collect.mjs  →  public/data/src/<id>.json
 | 눈여겨볼 행사 고르기 | `picks` | 날마다 | 홈 '눈여겨볼 행사'(고른 차례 · 까닭 한 줄) · 달력 칸과 그날 목록의 차례 · 찾기의 추천순 |
 | 같은 행사 확인 | `same`(judge) | 날마다 30짝 | yes 인 짝은 한 행사로 — 내용이 풍부한 쪽이 남고(같으면 id 가 앞선 쪽) 출처가 모인다. 사라진 id 는 남은 행사로 이어지고, 두 쪽의 날짜가 다르면 '일정 확인 필요' |
 | 일정 확인 | `dates`(judge) | 날마다 30건 | yes(잘못 잡힌 것 같다)인 행사에 '일정 확인 필요'와 까닭 — 원천 값은 고치지 않고, 홈 · 달력에서 뒤로 보낸다 |
-| 준비 길잡이 | `guide`(article) | 월 · 수 · 금 | 홈 '새 읽을거리' · 가이드 읽을거리 아래 '날마다 한 편' · 글 주소 `/?d=<id>` |
+| 준비 길잡이 | `guide`(article) | 월 · 수 · 목 · 금 | 홈 '새 읽을거리' · 가이드 읽을거리 아래 '날마다 한 편' · 글 주소 `/?d=<id>` |
 | 행사 알아보기 | `intro`(article) | 화 · 토 | 위와 같음 |
+| 행사 용어 풀이 | `term`(article, 재료 `g: term`) | 일 · 금 | 위와 같음 — 용어는 가이드의 용어 사전(`taxonomy.json` glossary)에서 |
 
-- `public/ai-brief.json`(손으로) — 말투 · 지킬 것 · 위 다섯 가지의 지시. `public/ai-material.json`(빌드가 만든다 — `scripts/lib/aimat.mjs`) — 곧 열리는 행사(`g: soon`, 주소 `/e/<id>`) · 형식/분야 안내(`g: type`)와, 글자 · 날짜로 고른 같은 행사 후보 짝(`cases.same`, id 는 두 행사 id 를 정렬한 `a~b`) · 일정 의심 후보(`cases.dates`, id 는 행사 id). 분명한 것은 빌드가 정하고 애매한 것만 묻는다.
+- `public/ai-brief.json`(손으로) — 말투 · 지킬 것 · 위 여섯 가지의 지시. `public/ai-material.json`(빌드가 만든다 — `scripts/lib/aimat.mjs`) — 곧 열리는 행사(`g: soon`, 주소 `/e/<id>`) · 형식/분야 안내(`g: type`) · 행사 용어(`g: term`)와, 글자 · 날짜로 고른 같은 행사 후보 짝(`cases.same`, id 는 두 행사 id 를 정렬한 `a~b`) · 일정 의심 후보(`cases.dates`, id 는 행사 id). 분명한 것은 빌드가 정하고 애매한 것만 묻는다.
 - 재료의 새것은 로컬 수집이 올린다(data.pages.kr/data/fairmate/ai-material.json). 엔진이 읽는 `fair.pages.kr/ai-material.json` 은 함수(`functions/ai-material.json.js`)가 저장소 것과 그것 가운데 새것(`at`)을 준다.
 - 화면은 `public/js/daily.js` 가 결과 사본(data.pages.kr/data/daily/fair.json — 36시간보다 오래됐거나 없으면 sla.pages.kr/ai/fair.json)을 자료와 함께 받아 얹는다. 받지 못하면 아무것도 바꾸지 않고 자리도 숨는다. 받은 글은 `textContent` 로만 넣고, 글의 링크는 사이트 안의 경로만 쓴다. 손으로 쓴 읽을거리가 늘 먼저다.
 - 화면 검사: `python3 scripts/tests/ui-daily.py http://127.0.0.1:8797` — 결과 주소를 가로채 시험용 결과를 준다(있을 때 · 없을 때 · 오래된 사본 · 합치기 · 차례 · 글 열기/뒤로 가기 · 360×640 · 740×360).

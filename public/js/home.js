@@ -1,6 +1,6 @@
 // 홈 — 개인화 대시보드: 환영 배너 · 내 숫자 · 지금 진행 중 · 눈여겨볼 행사(AI 가 고른 차례) · 곧 시작 · 맞춤 추천 · 새 읽을거리(AI 글) · 한눈에 · 빠른 실행 · (오른쪽) 미니 달력 · 오늘의 일정
 import { esc, icon, $, $$ } from './ui.js';
-import { DB, store, today, addDays, addMonth, monthStart, monthEnd, dow, DOW, diff, status, isLong, fmtDate, md, recommend, mineList, dday } from './data.js';
+import { DB, store, today, addDays, addMonth, monthStart, monthEnd, dow, DOW, diff, status, isLong, fmtDate, md, recommend, mineList, dday, confirmedSpan } from './data.js';
 import { evCard, bindCards, fillWhy, fc, openEvent } from './parts.js';
 import { AI } from './daily.js';
 import { me } from './account.js';
@@ -38,9 +38,9 @@ export function home(root) {
       <h1 style="font-size:clamp(22px,5.4vw,32px)">${esc(e.title)}</h1><p>${esc(range2(e))}${e.region ? ` · ${esc(e.region)}` : ''}${e.venue ? ` · ${esc(e.venue)}` : ''}</p>
       <button type="button" class="btn pri" data-open="${e.id}">자세히 보기 ${icon('right')}</button></div>
       <div class="poster"><img src="${esc(e.image)}" alt="" referrerpolicy="no-referrer"></div>
-      <div class="fl" style="pointer-events:none"><span class="ico">${icon('pin')}</span><span><small>${esc(e.region || '장소')}</small><b>${esc(md(e.start))}${e.start === e.end ? '' : `~${esc(md(e.end))}`}</b></span></div>`;
+      <div class="fl" style="pointer-events:none"><span class="ico">${icon('pin')}</span><span><small>${esc(e.region || '장소')}</small><b>${e.so ? esc(confirmedSpan(e)) : `${esc(md(e.start))}${e.start === e.end ? '' : `~${esc(md(e.end))}`}`}</b></span></div>`;
   };
-  const range2 = (e) => `${fmtDate(e.start)}${e.start === e.end ? '' : ` ~ ${md(e.end)}`}`;
+  const range2 = (e) => e.so ? confirmedSpan(e) : `${fmtDate(e.start)}${e.start === e.end ? '' : ` ~ ${md(e.end)}`}`;
 
   root.innerHTML = `<div class="hgrid"><div style="min-width:0">
     <section class="hero" id="hero" aria-roledescription="carousel" aria-label="추천 배너"><div id="slide">${slideHtml(slides[0])}</div><div class="dots" role="tablist">${slides.map((_, i) => `<button type="button" role="tab" data-s="${i}" aria-label="${i + 1}번째 배너" class="${i === 0 ? 'on' : ''}"></button>`).join('')}</div></section>

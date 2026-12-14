@@ -1,6 +1,6 @@
 // 여러 화면이 같이 쓰는 조각 — 포스터 카드 · 내 캘린더에 담기 · 거르기 창 · 행사 상세 · 내 일정 편집
 import { $, $$, esc, h, icon, overlay, toast, ask, download } from './ui.js';
-import { DB, store, isSaved, toggleSave, status, dday, range, STATUS_LABEL, MINE_LABEL, mineOf, setMine, addPersonal, removePersonal, emptyFilter, filterCount, mapUrl, gcalUrl, toIcs, shareUrl, similar, nearby, fmtDate, today, addDays, ALARMS, alarmMinutes, alarmOf } from './data.js';
+import { DB, store, isSaved, toggleSave, status, dday, range, confirmedSpan, STATUS_LABEL, MINE_LABEL, mineOf, setMine, addPersonal, removePersonal, emptyFilter, filterCount, mapUrl, gcalUrl, toIcs, shareUrl, similar, nearby, fmtDate, today, addDays, ALARMS, alarmMinutes, alarmOf } from './data.js';
 import { me, login } from './account.js';
 import * as G from './gcal.js';
 import { gather, clashes, LEVEL } from './agenda.js';
@@ -74,7 +74,7 @@ export function eventBody(e) {
    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag ${s}">${STATUS_LABEL[s]} · ${esc(dday(e))}</span><span class="tag f" style="background:${fc(e)}">${f.emoji} ${esc(f.name)}</span><span class="tag">${esc(AUD(e))}</span>${e.online ? '<span class="tag">온라인 병행</span>' : ''}${m ? `<span class="tag ${m}">${MINE_LABEL[m]}</span>` : ''}</div>
    <h2 style="font-size:21px;margin:0 0 4px;line-height:1.3">${esc(e.title)}</h2>
    ${e.summary ? `<p class="muted" style="margin:4px 0 0">${esc(e.summary)}</p>` : ''}
-   <dl class="kv"><dt>기간</dt><dd>${esc(fmtDate(e.start))}${e.start === e.end ? '' : ` ~ ${esc(fmtDate(e.end))}`}</dd>
+   <dl class="kv"><dt>기간</dt><dd>${e.so ? esc(confirmedSpan(e)) : `${esc(fmtDate(e.start))}${e.start === e.end ? '' : ` ~ ${esc(fmtDate(e.end))}`}`}</dd>
    <dt>장소</dt><dd>${esc([e.venue, e.addr].filter(Boolean).join(' · ') || '원문에서 확인하세요')}</dd>
    ${e.region ? `<dt>지역</dt><dd>${esc(e.region)}</dd>` : ''}${e.host ? `<dt>주최</dt><dd>${esc(e.host)}</dd>` : ''}
    <dt>분야</dt><dd>${e.topics.map((x) => `<span class="tag" style="margin:0 4px 4px 0">${DB.topic[x].emoji} ${esc(DB.topic[x].name)}</span>`).join('')}</dd>
