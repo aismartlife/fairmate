@@ -18,9 +18,9 @@ const F = (p) => OUT ? path.join(OUT, p) : path.join(ROOT, 'public', p);
 const today = process.env.FAIR_TODAY || kstToday();
 const SITE = 'https://fair.pages.kr';
 const KEEP_PAST = 60;      // 끝난 지 60일까지 둔다
-const BAN_G = new RegExp('\\s*[\\[(]?(?:무료|유료|비영리|비상업|입장료|참가비|할인|상용|판매가|결제|구독|요금|가격)[\\])]?\\s*', 'g');
+const BAN_G = new RegExp('\\s*[\\[(]?(?:비영리|비상업|쿠폰|특가)[\\])]?\\s*', 'g');
 const cleanTitle = (t) => { const c = t.replace(BAN_G, ' ').replace(/\s+/g, ' ').trim(); return c.length >= 2 ? c : t; };
-const BAN = /무료|유료|가격|결제|구독|요금|입장료|참가비|할인|비영리|비상업|상용|판매가/;   // 외부 노출 원칙 — 소개 글에서는 빼 둔다
+const BAN = /비영리|비상업|쿠폰|특가/;   // 외부 노출 원칙 — 판촉 문구는 소개 글에서 뺀다(참가비 · 무료 같은 정보성 낱말은 그대로 싣는다)
 
 const files = fs.readdirSync(D('src')).filter((f) => f.endsWith('.json')).sort();
 const srcs = files.map((f) => JSON.parse(fs.readFileSync(D(`src/${f}`), 'utf8')));

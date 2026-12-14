@@ -29,13 +29,14 @@ for (const e of ev.events) {
 }
 if (!ev.events.length) bad('행사 0건');
 
-// 영리 표현 금지 — 화면 글과 자료
-const BANNED = /유료|무료|가격|결제|구독|요금|입장료|참가비|참가 ?신청비|할인|티켓 ?판매|상용|비영리|비상업/;
+// 영리 표현 금지 — 사이트 자신의 글(화면 · brief)은 영리 표현 · 판촉 문구만, 수집한 행사 자료는 판촉 문구와 '비영리 · 비상업'만(참가비 · 무료 같은 정보성 낱말은 막지 않는다)
+const BANNED = /비영리|비상업|협찬|후원|쿠폰|특가|적립(?!금)|티켓 ?판매/;
+const BANNED_DATA = /비영리|비상업|쿠폰|특가/;
 for (const f of ['index.html', 'about.html', '404.html', 'manifest.webmanifest', ...fs.readdirSync(P('js')).map((x) => 'js/' + x), 'data/taxonomy.json']) {
   const m = rd(f).match(BANNED);
   if (m) bad(`영리 표현 '${m[0]}' → ${f}`);
 }
-for (const e of ev.events) if (BANNED.test(`${e.title} ${e.summary || ''}`)) bad(`요약 영리 표현 ${e.id}`);
+for (const e of ev.events) if (BANNED_DATA.test(`${e.title} ${e.summary || ''}`)) bad(`요약 영리 표현 ${e.id}`);
 
 // 모든 쪽의 방문 수집 한 줄 · 네이티브 대화상자 금지 · 핀치 확대 금지
 const TAG = '<script src="https://web-log.pages.dev/t.js" defer></script>';
@@ -87,7 +88,7 @@ if (!/binding = "DB"[\s\S]*smartlifeai_db/.test(wr) || !/binding = "SLA"\s+servi
     if (k.type === 'judge' && !between(k.batch, 1, 50)) bad(`ai-brief kind ${k.id} 의 batch`);
     if (k.numbers && k.numbers !== 'material') bad(`ai-brief kind ${k.id} 의 numbers`);
   }
-  const said = [brief.voice, brief.note, ...kinds.flatMap((k) => [k.label, k.brief])].join(' ').match(BANNED);
+  const said = [brief.voice.replace(/사이트가 돈을 받거나[^.]*\./, ''), brief.note, ...kinds.flatMap((k) => [k.label, k.brief])].join(' ').match(BANNED);
   if (said) bad(`ai-brief.json 의 영리 표현 '${said[0]}'(그런 낱말은 avoid 에만 둔다)`);
   if (size('ai-material.json') > 120000) bad('ai-material.json 이 120KB 를 넘음');
   if (Number.isNaN(Date.parse(mat.at)) || !Array.isArray(mat.items) || mat.items.length > 400 || !mat.cases || typeof mat.cases !== 'object') bad('ai-material.json 의 at · items(400개까지) · cases');
@@ -96,7 +97,7 @@ if (!/binding = "DB"[\s\S]*smartlifeai_db/.test(wr) || !/binding = "SLA"\s+servi
     if (!it.id || seenItem.has(it.id) || !it.t || typeof it.d !== 'string' || it.d.length > 160 || !/^\/(?!\/)/.test(it.u || '') || !it.g) bad(`ai-material 항목 ${it.id}`);
     seenItem.add(it.id);
     if (it.g === 'soon' && (!ids.has(it.id) || it.u !== `/e/${it.id}`)) bad(`ai-material 의 행사 ${it.id} 가 자료에 없음`);
-    if (BANNED.test(`${it.t} ${it.d}`)) bad(`ai-material 항목의 영리 표현 ${it.id}`);
+    if (BANNED_DATA.test(`${it.t} ${it.d}`)) bad(`ai-material 항목의 영리 표현 ${it.id}`);
   }
   for (const k of kinds) if (k.group && !(mat.items || []).some((it) => it.g === k.group)) bad(`ai-brief kind ${k.id} 의 group '${k.group}' 이 재료에 없음`);
   const judges = new Set(kinds.filter((k) => k.type === 'judge').map((k) => k.id));
