@@ -44,7 +44,7 @@ for (const f of ['index.html', 'about.html', '404.html']) {
   const h = rd(f);
   // 머리 태그 표준 — 방문 수집 · 광고 불러오기 두 줄이 <head> 안에 한 번씩, 이 순서로(광고 태그는 쪽에 직접 적지 않는다)
   const head = h.slice(0, h.indexOf('</head>')), iLog = head.indexOf(TAG), iAd = head.indexOf('<script src="/js/pages-ad.js" data-in="fm_u" async></script>');
-  if (iLog < 0 || iAd < iLog || h.split('web-log.pages.dev/t.js').length !== 2 || h.split('/js/pages-ad.js').length !== 2 || /adsbygoogle/.test(h)) bad(`머리 태그 표준(방문 수집 · 광고 불러오기 줄) ${f}`);
+  if (iLog < 0 || iAd < iLog || h.split('web-log.pages.dev/t.js').length !== 2 || h.split('web-log.pages.dev/ga.js').length !== 2 || h.split('/js/pages-ad.js').length !== 2 || /adsbygoogle/.test(h)) bad(`머리 태그 표준(방문 수집 · 광고 불러오기 줄) ${f}`);
   if (!/user-scalable=no/.test(h)) bad(`핀치 확대 허용 ${f}`);
 }
 if (!/web-log\.pages\.dev/.test(rd('_headers'))) bad('CSP 에 web-log.pages.dev 없음');

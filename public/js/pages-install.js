@@ -8,6 +8,7 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
  * - 설정: window.PagesInstallConfig = {name, icon, gains, accent, bar} 또는 <script src="/js/pages-install.js" defer data-name="PAGES Music" data-icon="/icons/icon-192.png"
  *          data-gains="좋은 점 하나|좋은 점 둘" data-accent="#3b82f6" data-bar="1"></script>
  *   · data-bar  아래쪽 안내 줄(휴대폰, 두 번째 방문부터) 켜기/끄기 (기본 켬)
+ *     화면 아래에 고정 광고(Google 앵커)가 떠 있으면 줄을 그 위로 올린다 — 광고가 접히거나 닫히면 제자리로.
  *   · 바닥글에는 설치 링크를 두지 않는다 — 설정 · 메뉴처럼 필요한 자리에 [data-install] 단추를 사이트가 직접 둔다.
  *   · [data-install] 이 붙은 요소를 누르면 안내 · 설치,  주소에 ?install=1 이 있으면 열 때 안내를 띄운다.
  *   · data-native="1" 이면 브라우저가 스스로 띄우는 설치 안내를 막지 않는다 (기본은 막고 안내 창 · 아래 줄로 대신한다)
@@ -382,6 +383,27 @@ window.PagesInstallConfig={"name": "FairMate", "icon": "/icons/icon-192.png", "g
     b.querySelector('.go').addEventListener('click', function () { install().then(function (ok) { if (ok) b.remove(); }); });
     b.querySelector('.no').addEventListener('click', function () { store.set('hide', now()); b.remove(); });
     document.body.appendChild(b);
+    var seen = '', timer = setInterval(lift, 1000);
+    function lift() {
+      if (!b.isConnected) { clearInterval(timer); window.removeEventListener('resize', lift); return; }
+      var ad = document.querySelector('ins.adsbygoogle[data-anchor-status="displayed"]'), r = ad && ad.getBoundingClientRect();
+      var key = r ? [Math.round(r.top), Math.round(r.height), innerHeight].join() : '';
+      if (key === seen) return;
+      seen = key;
+      var up = adCover(ad, r);
+      b.style.bottom = up ? 'calc(' + up + 'px + 10px)' : '';
+    }
+    window.addEventListener('resize', lift);
+    lift();
+  }
+  /* 화면 아래에 붙은 고정 광고가 덮는 높이(px) — 광고 상자의 빈 자리는 빼고, 실제로 눌리는 데까지만 잰다 */
+  function adCover(ad, r) {
+    var H = innerHeight;
+    if (!ad || r.height < 10 || r.bottom < H - 2) return 0;
+    var W = innerWidth, xs = [28, W / 2, W - 28];   // 왼쪽 · 오른쪽 끝도 잰다 — 광고의 접기 손잡이가 한쪽에 붙어 있다
+    function inAd(y) { for (var i = 0; i < xs.length; i++) { var e = document.elementFromPoint(xs[i], y); if (e && ad.contains(e)) return true; } return false; }
+    for (var y = H - 4; y > H * 0.3; y -= 12) if (!inAd(y)) return H - y;
+    return Math.round(H * 0.7);
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-install]');
