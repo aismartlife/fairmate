@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: 수집
-        run: node scripts/collect.mjs
+        run: node scripts/collect.mjs --direct
       - name: 만들기
         run: node scripts/build-content.mjs
       - name: 검사
