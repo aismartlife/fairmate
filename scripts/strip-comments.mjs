@@ -2,7 +2,7 @@
 /**
  * 배포 사본에서 주석을 걷어 낸다 — '소스 보기'에 내부 설명이 드러나지 않게(본 프로젝트 vite.config.ts 의 stripHtmlComments 와 같은 기준).
  * 원본(저장소의 public/)은 그대로 두고, Cloudflare Pages 빌드 안에서(CF_PAGES=1)만 제자리에서 고친다. 정본은 workers/scripts/ — 각 저장소
- * scripts/ 에 같은 파일을 두고 `python3 workers/scripts/strip-comments.py sync` 로 맞춘다.
+ * scripts/ 에 같은 파일을 두고 `python3 workers/scripts/ai-kit.py sync` 로 맞춘다. 끝에 같은 폴더의 ai-policy.mjs(AI 이용 알림)를 이어 돌린다.
  *
  *   node scripts/strip-comments.mjs                    # 빌드 안(CF_PAGES=1)이면 public/ 을 제자리에서, 아니면 아무것도 안 한다
  *   node scripts/strip-comments.mjs --dir public --out /tmp/pub   # 사본을 만들어 거기서 고친다(로컬 확인용)
@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const args = process.argv.slice(2);
@@ -89,3 +90,8 @@ if (!inPlace) fs.mkdirSync(out, { recursive: true });
 walk(dir, inPlace ? dir : path.resolve(out));
 const kb = (n) => (n / 1024).toFixed(0);
 console.log(`주석 걷어 내기: ${stats.files}개 파일 ${kb(stats.before)}KB → ${kb(stats.after)}KB${failed.length ? ` · 읽지 못해 그대로 둠 ${failed.length}: ${failed.slice(0, 5).join(', ')}` : ''}`);
+
+const next = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ai-policy.mjs');
+if (fs.existsSync(next)) {
+  try { (await import(pathToFileURL(next).href)).run(inPlace ? dir : path.resolve(out)); } catch (e) { console.log(`AI 이용 알림: 넣지 못함 — ${e.message}`); }
+}
