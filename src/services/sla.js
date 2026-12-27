@@ -17,6 +17,8 @@ const te = new TextEncoder();
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const sha = async (s) => b64u(await crypto.subtle.digest('SHA-256', te.encode(s)));
 const mockOn = (env) => env.SLA_MOCK === '1';
+// 로컬 확인에서 그림 대신 돌려주는 64px JPEG
+const MOCK_JPEG = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDoSKYRUxFMIrdM9ibISKYRUxFMIrRM5psiIphFTEUwitUzlmyEimEVMRTCK0TOabNcimEVMRTCK4Ez2JshIphFTEU0itEzmmyEimEVMRTCK1TOWbISKYRUxFMIrRM5ps1yKYRUxFMIrgTPYmyEimkVKRTSK1TOWbISKYRUxFMIrRM5pshIphFTEUwitEzmmzXIphFTEUwiuBM9ibISKaRUpFNIrVM5ZshIphFTEUwitEzmmyEimEVMRTCK0TOabP/Z';
 
 /** 관리자 — Google 이 확인한 메일이 @pages.kr 인 계정 */
 export const isAdmin = (email) => String(email || '').toLowerCase().split('@')[1] === 'pages.kr';
@@ -78,11 +80,14 @@ export async function googleRevoke(env, { site, userId }) {
 }
 
 /** AI 한 번 — { status, body }. 200 body: { text, model, provider, own, usage: { neurons }, quota }. 그 밖: 401 signin · 429 used · 503 quota | ai | off · 400 input | key
- *  req: { messages: [{ role, content }], kind: 'text' | 'vision', label, max_tokens, temperature, own }
- *  own: 없으면 자기 키가 있을 때 그 키로, false 면 키가 있어도 하루 몫으로, 'only' 면 키로만(없으면 429 used — 사이트의 자기 한도를 넘긴 사람에게) */
+ *  req: { messages: [{ role, content }], kind: 'text' | 'vision', label, max_tokens, temperature, own, limit }
+ *  own: 없으면 자기 키가 있을 때 그 키로, false 면 키가 있어도 하루 몫으로, 'only' 면 키로만(없으면 429 used — 사이트의 자기 한도를 넘긴 사람에게)
+ *  그림: { kind: 'image', prompt — 영어 8~2000자, label } → 200 body: { image(base64 JPEG 1024px), mime, model, usage } · 만들 수 없는 설명이면 400 refused
+ *  limit: 'site' — 한 사람의 하루 몫을 관문이 막지 않고 사이트가 맡는다(자기 기준의 횟수 · 관리자 예외를 둘 때). 사이트 상한 · 관문 전체 한도는 그대로 걸리고 쓴 양도 적힌다 */
 export async function ai(env, { site, userId, ...req }) {
   if (mockOn(env)) {
     const n = JSON.stringify(req.messages || '').length;
+    if (req.kind === 'image') return { status: 200, body: { image: MOCK_JPEG, mime: 'image/jpeg', model: 'mock', provider: 'workers-ai', own: false, usage: { neurons: 1 }, quota: {} } };
     if (req.own === 'only') return { status: 429, body: { error: '오늘 쓸 수 있는 AI 를 다 썼어요. 오전 9시(한국 시간) 이후에 다시 쓸 수 있어요.', code: 'used' } };
     return { status: 200, body: { text: `[흉내 답] ${req.label || req.kind || 'text'} · ${n}자`, model: 'mock', provider: 'workers-ai', own: false, usage: { neurons: 1 }, quota: {} } };
   }
