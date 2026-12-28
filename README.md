@@ -40,7 +40,7 @@ Cloudflare 계정 Smart Life AI 의 공통 로그인을 쓴다 — 이 사이트
 ## 자료 흐름
 
 ```
-scripts/sources/*.mjs  →  collect.mjs  →  public/data/src/<id>.json
+묶음(fair_event · 축제)  →  collect.mjs  →  public/data/src/<id>.json
                                       →  build-content.mjs  →  events.json · stats.json · sources.json · history.json
                                                               events.ics · feed.xml · sitemap.xml · ai-material.json
 ```
@@ -83,7 +83,7 @@ npm run mock && npm run dev   # 로컬 확인(흉내 구글 + Pages 개발 서�
 
 - **평소 수집은 로컬**: 본 프로젝트의 beat · worker(`satellite.collect fairmate`, 6시간마다 5분)가 `collect → build-content → validate` 를 `FAIRMATE_OUT=data/fairmate` 로 돌려 data.pages.kr/data/fairmate/ 로 올린다(커밋 · 빌드 없음). 화면은 저장소 자료와 그것 가운데 새것을 읽는다.
 - data.go.kr 축제(TourAPI · 전국문화축제표준데이터)는 스마트라이프 공공데이터 수집기가 모아 공개 데이터 묶음(public.pages.kr)으로 내보낸 것을 읽는다(`scripts/lib/publicdata.mjs`).
-- 전시장 · 공모전 · 문화포털은 본 프로젝트의 수집기 `fair_event`(하루 네 번, `app/publicdata/sources/site_seed.py`)가 원천마다 `scripts/emit.mjs <원천>` 을 불러 공개 묶음으로 모은다. 원천을 켜고 끄는 것도 그 수집기 설정에서 한다. 새 어댑터는 `scripts/sources/` 에 두고 수집기의 어댑터 목록에 한 줄 넣는다.
+- 전시장 · 공모전 · 문화포털은 본 프로젝트의 수집기 `fair_event`(하루 네 번, `app/publicdata/sources/site_seed.py`)가 공개 묶음으로 모은다. 읽는 법 · 원천을 켜고 끄기 · 새 원천은 그 수집기 설정(누리집 읽기)에서 하고, `scripts/sources/` 에는 이름표(`id` · `label` · `group` · `home`)와 손으로 돌리는 예비(`--direct`)가 쓰는 읽기 코드를 둔다.
 - `.github/workflows/collect.yml` — 손으로만 돌리는 예비(workflow_dispatch). 로컬에서 원천이 막혔을 때 `--direct` 로 원천을 직접 읽는다.
 - `.github/workflows/ci.yml` — push · PR 마다 문법 · 시험 · 검사.
 

@@ -1,4 +1,4 @@
-// 원천이 준 행을 한 모양으로 다듬는다 — 수집(collect) · 내놓기(emit)가 함께 쓴다.
+// 원천이 준 행을 한 모양으로 다듬는다 — collect 가 쓴다.
 import { valid } from './dates.mjs';
 
 const t = (s, n = 200) => (s == null ? '' : String(s).replace(/\s+/g, ' ').trim().slice(0, n));
