@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - name: 문법
-        run: for f in public/js/*.js public/sw.js scripts/*.mjs scripts/lib/*.mjs scripts/sources/*.mjs; do node --check "$f"; done
+        run: for f in public/js/*.js public/sw.js scripts/*.mjs scripts/lib/*.mjs; do node --check "$f"; done
       - name: 단위 시험
         run: npm test
       - name: 검사

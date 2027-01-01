@@ -49,7 +49,7 @@ Cloudflare 계정 Smart Life AI 의 공통 로그인을 쓴다 — 이 사이트
 - 원천 하나가 실패하거나 비면 이전 파일을 두고 `stale` 로 표시한다. 사실을 지어내지 않는다(날짜 · 주소 · 이름은 원천 값 그대로).
 - 분류의 정본은 `public/data/taxonomy.json` 하나(수집기와 화면이 함께 읽는다).
 - 같은 제목 + 시작일은 하나로 합치고(원천 목록은 `srcs`), 회차 · 괄호만 다른 분명한 겹침도 하나로 한다(남는 쪽의 id 는 그대로, 사라진 id 는 `events.json` 의 `same` 으로 이어진다). 기간이 십 년을 넘는 행사는 `chk` 로 표시해 화면이 '일정 확인 필요'로 보인다. 끝난 지 60일이 넘은 행사는 뺀다. 180일 넘게 이어지는 상시 · 장기 행사는 달력 칸 대신 목록에서만 보인다.
-- 요청: 호스트별 0.9초 간격 · 일반 크롬 브라우저 UA(`scripts/lib/http.mjs` `UA`) · robots.txt 로 거르지 않는다. 원천 추가 방법은 `scripts/sources/README.md`.
+- 이 저장소는 원천을 직접 부르지 않는다. 원천의 이름표는 `scripts/sources.mjs`, 읽는 법은 본 프로젝트 수집기 `fair_event` 설정에 있다.
 
 ## 매일 만들기 — AI 가 날마다 확인하고 쓰는 것
 
@@ -72,7 +72,7 @@ Cloudflare 계정 Smart Life AI 의 공통 로그인을 쓴다 — 이 사이트
 ## 명령
 
 ```bash
-npm run collect     # 모은 묶음(fair_event · 축제)을 원천별 파일로 (PUBLICDATA_DIR → public.pages.kr 순으로 읽음, --direct 는 원천을 직접)
+npm run collect     # 모은 묶음(fair_event · 축제)을 원천별 파일로 (PUBLICDATA_DIR → public.pages.kr 순으로 읽음)
 npm run build       # events.json · ai-material.json 등 만들기
 npm run validate    # 자료 · 문구 · 설치 키트 · 머리 태그(방문 수집 · 광고 불러오기) · 피드 주소 · AI 지시/재료의 모양과 한도 검사
 npm test            # 단위 시험
@@ -83,8 +83,8 @@ npm run mock && npm run dev   # 로컬 확인(흉내 구글 + Pages 개발 서�
 
 - **평소 수집은 로컬**: 본 프로젝트의 beat · worker(`satellite.collect fairmate`, 6시간마다 5분)가 `collect → build-content → validate` 를 `FAIRMATE_OUT=data/fairmate` 로 돌려 data.pages.kr/data/fairmate/ 로 올린다(커밋 · 빌드 없음). 화면은 저장소 자료와 그것 가운데 새것을 읽는다.
 - data.go.kr 축제(TourAPI · 전국문화축제표준데이터)는 스마트라이프 공공데이터 수집기가 모아 공개 데이터 묶음(public.pages.kr)으로 내보낸 것을 읽는다(`scripts/lib/publicdata.mjs`).
-- 전시장 · 공모전 · 문화포털은 본 프로젝트의 수집기 `fair_event`(하루 네 번, `app/publicdata/sources/site_seed.py`)가 공개 묶음으로 모은다. 읽는 법 · 원천을 켜고 끄기 · 새 원천은 그 수집기 설정(누리집 읽기)에서 하고, `scripts/sources/` 에는 이름표(`id` · `label` · `group` · `home`)와 손으로 돌리는 예비(`--direct`)가 쓰는 읽기 코드를 둔다.
-- `.github/workflows/collect.yml` — 손으로만 돌리는 예비(workflow_dispatch). 로컬에서 원천이 막혔을 때 `--direct` 로 원천을 직접 읽는다.
+- 전시장 · 공모전 · 문화포털은 본 프로젝트의 수집기 `fair_event`(하루 네 번, `app/publicdata/sources/site_seed.py`)가 공개 묶음으로 모은다. 읽는 법 · 원천을 켜고 끄기 · 새 원천은 그 수집기 설정(누리집 읽기)에서 하고, 새 원천이면 `scripts/sources.mjs` 에 이름표(`id` · `label` · `group` · `home`) 한 줄을 더한다.
+- `.github/workflows/collect.yml` — 손으로만 돌리는 예비(workflow_dispatch). 로컬 worker 가 오래 멈췄을 때 마지막으로 공개된 묶음(public.pages.kr)으로 일정을 다시 만든다.
 - `.github/workflows/ci.yml` — push · PR 마다 문법 · 시험 · 검사.
 
 ## 배포

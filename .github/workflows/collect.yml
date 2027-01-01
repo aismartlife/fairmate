@@ -1,6 +1,6 @@
 # 수집 — 손으로만 돈다(workflow_dispatch). 평소 수집은 로컬 beat · worker(satellite.collect fairmate, 6시간마다)가 하고
 # 결과를 data.pages.kr/data/fairmate/ 로 올린다 — Actions 한도와 Pages 빌드 횟수를 쓰지 않는다. 로컬이 오래 멈췄을 때의 예비다.
-# 공공데이터(축제)는 키 없이 public.pages.kr 의 공개 묶음을 읽는다.
+# 원천은 부르지 않는다 — 수집기가 공개한 묶음(public.pages.kr)만 키 없이 읽는다.
 name: collect
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: 수집
-        run: node scripts/collect.mjs --direct
+        run: node scripts/collect.mjs
       - name: 만들기
         run: node scripts/build-content.mjs
       - name: 검사
